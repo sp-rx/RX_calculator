@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en" data-mode="glasses">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RX calculator</title>
+<meta name="claude:search" content="An RX calculator that adds a crossed sphero-cylinder to the left and right eye prescriptions using J0 and J45 power vectors. Enter sphere, cylinder and axis or pick from a fan chart, use one shared vector or one per eye, and compare current and final results with spherical equivalents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef2f4;--card:#fff;--ink:#14242e;--mute:#546873;--line:#c6d2d9;--acc:#0b6477;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f191f;--card:#18262e;--ink:#e6eef2;--mute:#9db0ba;--line:#31454f;--acc:#62c4d6;--on:#08222a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f191f;--card:#18262e;--ink:#e6eef2;--mute:#9db0ba;--line:#31454f;--acc:#62c4d6;--on:#08222a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:12px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif}
+html{font-size:12px}
+button{min-height:36px}
+main{margin:0;padding:20px 5% 32px}
+h1{font-size:1.35rem;margin:0 0 16px}
+h2{font-size:1.35rem;margin:24px 0 8px}
+h3{font-size:1.35rem;margin:0 -8px 4px;padding:10px 8px;text-align:center}
+:root{--lbg:#fff;--lhd:#1d7a8c;--rbg:#fff;--rhd:#083a46;--hdink:#fff}
+.eye-l input,.eye-l button,.eye-r input,.eye-r button{background:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lbg:#18262e;--lhd:#a5e1ec;--rbg:#18262e;--rhd:#3f97a8;--hdink:#0f191f}}
+:root[data-theme="dark"]{--lbg:#18262e;--lhd:#a5e1ec;--rbg:#18262e;--rhd:#3f97a8;--hdink:#0f191f}
+.eye-l{background:var(--lbg)}.eye-r{background:var(--rbg)}
+.eye-l h3{background:var(--lhd);color:var(--hdink)}.eye-r h3{background:var(--rhd);color:var(--hdink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border-radius:14px;padding:0 8px 12px;min-width:0;overflow:hidden}
+label{display:block;font-size:1rem;color:var(--mute);margin-top:8px}
+.in{display:flex;gap:3px;flex-wrap:wrap}
+.in button{flex:none;width:34px;padding:6px 0;font-size:1.35rem;touch-action:manipulation}
+.in input{text-align:center;padding:8px 2px;flex:1 1 60px}
+.in .stp{width:auto;min-width:44px;padding:6px 6px;font-size:1rem;font-weight:700}
+.swapped .two>:first-child{order:2}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:8px;padding:8px}
+input{width:100%;min-width:0;font-size:1.35rem;font-variant-numeric:tabular-nums}
+input.bad{border-color:#d0453a;border-width:2px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+:root{--neg:#c62828}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--neg:#ff7b72}}
+:root[data-theme="dark"]{--neg:#ff7b72}
+input.neg,.neg{color:var(--neg)}
+.rx{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.sub{font-size:1rem;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
+.out .rx{text-align:center;padding-top:8px}
+.se{text-align:center;margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+.rows .two{grid-template-columns:1fr}
+.rows #bin{width:100%}
+.rows section[data-group],.rows #bin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;align-content:start}
+.rows [data-group]>h3,.rows [data-group]>.se,.rows [data-group]>.dial{grid-column:1/-1}
+.rows [data-group]>.aprow{grid-column:1/-1;grid-row:4}
+.rows [data-group]>label{grid-row:2;text-align:center}
+.rows [data-group]>.in{grid-row:3}
+.rows [data-group]>label:nth-of-type(1),.rows [data-group]>.in:nth-of-type(1){grid-column:1}
+.rows [data-group]>label:nth-of-type(2),.rows [data-group]>.in:nth-of-type(2){grid-column:2}
+.rows [data-group]>label:nth-of-type(3),.rows [data-group]>.in:nth-of-type(3){grid-column:3}
+@media (max-width:480px){.rows .in button{width:28px}}
+#vec{display:grid;grid-template-columns:minmax(0,1fr)}
+#vec>*{grid-area:1/1;align-self:stretch}
+main:has(#mon[hidden]) #copy{opacity:.4;pointer-events:none}
+#bin,main:not(.rows) #vec>#bin[hidden]{display:flow-root!important}
+.rows #bin{display:grid!important}
+main:not(.rows) #mon>section{display:flow-root}
+@media (min-width:600px){
+  .rows #bin{grid-template-rows:1fr auto auto auto auto 1fr}
+  .rows #bin>h3{grid-row:1/-1}
+  .rows #bin>label{grid-row:2}
+  .rows #bin>.in{grid-row:3}
+  .rows #bin>.aprow,.rows #bin>.dial{grid-row:4}
+  .rows #bin>.se{grid-row:5}
+}
+#vec>[hidden]{display:grid!important;visibility:hidden}
+@media (min-width:600px){
+  .rows section[data-group],.rows #bin{grid-template-columns:96px repeat(3,minmax(0,1fr));padding-bottom:6px}
+  .rows [data-group]>h3{grid-column:1;grid-row:1/4;margin:0 0 -6px -8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px}
+  .rows [data-group]>h3 button.x{position:static;transform:none}
+  .rows [data-group]>label{grid-row:1;margin-top:4px}
+  .rows [data-group]>.in{grid-row:2}
+  .rows [data-group]>label:nth-of-type(1),.rows [data-group]>.in:nth-of-type(1){grid-column:2}
+  .rows [data-group]>label:nth-of-type(2),.rows [data-group]>.in:nth-of-type(2){grid-column:3}
+  .rows [data-group]>label:nth-of-type(3),.rows [data-group]>.in:nth-of-type(3){grid-column:4}
+  .rows [data-group]>.se{grid-column:2/-1;grid-row:3;align-self:center;margin-top:6px}
+  .rows [data-group]:has(.dial)>.se{grid-column:2/4}
+  .rows [data-group]>.dial{grid-column:4;grid-row:3;margin-top:6px}
+  .rows [data-group]>.aprow{grid-column:2/-1;grid-row:3;margin-top:6px}
+  .rows [data-group]:has(.aprow)>h3{grid-row:1/5}
+  .rows [data-group]:has(.aprow)>.se{grid-row:4}
+  .rows .out{display:grid;grid-template-columns:96px minmax(0,1fr);padding-bottom:0}
+  .rows .out h3{margin:0 0 0 -8px;display:flex;align-items:center;justify-content:center;padding:4px}
+  .rows .out>div{padding:6px 20px 10px 20px}
+  .rows .out .pr{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:12px;align-items:center;margin-top:6px}
+  .rows .out .pr .sub{margin:0;text-align:left}
+  .rows .out .pr .cur,.rows .out .pr .rx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left;padding:4px 14px}
+  .rows .out .pr .inse{margin-left:0}
+  .rows .out .pr .rec{margin:0;padding:8px 14px}
+  .rows .out .note{text-align:left;margin:4px 0 0 calc(8em + 12px);padding-left:14px}
+}
+.eq{align-content:start}
+.fan line.mark{stroke:#5aa9e6;stroke-opacity:.35;stroke-width:16;stroke-linecap:round}
+#dials{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+#dials section[data-g="B"]{grid-column:1/-1}
+#dials .name{display:block;margin:0 auto 4px;font-weight:700;background:var(--bg);min-height:30px;padding:3px 16px}
+#dials .name[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.off .body{opacity:.4;filter:grayscale(1)}
+.off .radios label:has(:disabled){opacity:1}
+[data-g="B"] .fan{max-width:min(31vh,70vw)}
+[data-g="VL"] .fan,[data-g="VR"] .fan{max-width:min(22vh,42vw)}
+.picked{text-align:center;font-weight:700;margin:2px 0;min-height:1.4em}
+.card.eye-l h3,.card.eye-r h3{font-size:1.35rem;font-weight:700;letter-spacing:.02em}
+.inse{display:inline-block;margin-left:10px;font-size:1rem;font-weight:400;white-space:nowrap}
+.out .sub{text-align:center}
+input:disabled{opacity:.65;-webkit-text-fill-color:currentColor}
+button:disabled,select:disabled{opacity:.4;cursor:default}
+.dial{width:100%;margin-top:10px}
+.eye-l .dial,.eye-r .dial,#bin .dial{background:var(--bg)}
+.fan{display:block;width:100%;max-width:44vh;margin:0 auto;touch-action:manipulation}
+.fan circle{fill:var(--bg)}
+.fan .ln{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.fan line.glow{stroke:transparent;stroke-width:16;stroke-linecap:round}
+.fan .hit{fill:transparent}
+.fan line{stroke:var(--ink);stroke-width:3}
+.fan .ln.sel line.glow{stroke:#5aa9e6;stroke-opacity:.35;stroke-width:16}
+.fan .ln:focus-visible line.glow{stroke:#5aa9e6;stroke-opacity:.35}
+.fan .ln:focus{outline:none}
+.fan text{fill:var(--ink);font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dialbar{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.dialbar button{background:var(--bg);padding:4px 14px;min-height:30px}
+#picked{text-align:center;font-weight:700;margin:8px 0}
+.radios{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:420px;margin:auto;text-align:center}
+.radios label{margin:0;padding:6px 0;color:var(--ink);background:var(--bg);border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.radios label:has(:disabled){opacity:.4}
+.radios input{width:14px;height:14px;margin:0 2px 0 0;vertical-align:-2px}
+#closeInfo{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:12px 16px;width:92vw;max-width:92vw;max-height:96vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{margin:0 0 2px}
+dialog p{margin:2px 0 6px}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px}
+tr:nth-child(even){background:var(--bg)}
+[data-group] h3{position:relative;padding-left:6px;padding-right:34px;font-size:1.35rem}
+h3 button.x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;background:transparent;color:inherit}
+.cur{text-align:center;font-size:1.35rem;font-variant-numeric:tabular-nums}
+#bin{width:calc(50% - 5px);margin:0 auto;background:var(--card)}
+#bin h3{background:var(--ink);color:var(--bg)}
+#bin input,#bin .in button{background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:14px}
+[hidden]{display:none!important}
+
+.top{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin-bottom:6px}
+.top label{margin-top:0}
+.agebar{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;gap:6px 14px;align-items:center;margin:6px 0 0}
+.agebar label{margin:0;color:var(--ink)}
+#ageInfo{white-space:nowrap;font-weight:700}
+.vbar{display:flex;gap:6px;margin-top:6px}
+.vbar button{flex:1;min-height:30px;padding:4px 8px}
+.pctbar{display:grid;grid-template-columns:8.5em minmax(60px,1fr) 7.5em 4em;gap:6px 10px;align-items:center;margin:0 0 10px}
+.pctbar label{margin:0;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+#pctRec,#pctRecA{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+#pctAuto,#pctAutoA{min-height:30px;padding:4px 0;width:100%}
+.aprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:8px}
+.rows .aprow{column-gap:8px}
+.apl{grid-column:1/-1;font-size:1rem;color:var(--mute)}
+.rows .apl{text-align:center}
+.ap{display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 0;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--acc) 22%,var(--card));font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+.addbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.addbar label{margin:0;color:var(--ink)}
+.addbar .in{max-width:300px;flex-wrap:nowrap}
+.addc{background:var(--card)}
+.addc h3{background:var(--ink);color:var(--bg)}
+input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--acc);height:28px}
+#pct{-webkit-appearance:none;appearance:none;cursor:pointer}
+#pctA{-webkit-appearance:none;appearance:none;cursor:pointer}
+#pct::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--acc) var(--rec,0%),var(--line) var(--rec,0%))}
+#pctA::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--acc) var(--rec,0%),var(--line) var(--rec,0%))}
+#pct::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--acc) var(--rec,0%),var(--line) var(--rec,0%))}
+#pctA::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--acc) var(--rec,0%),var(--line) var(--rec,0%))}
+#pct::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}
+#pctA::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}
+#pct::-moz-range-thumb{box-sizing:border-box;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}
+#pctA::-moz-range-thumb{box-sizing:border-box;width:18px;height:18px;border-radius:50%;background:var(--ink);border:2px solid var(--card)}
+.rec{font-weight:700;background:var(--bg);border-radius:8px;padding:6px 4px;margin:2px 8px}
+.top input{background:var(--card)}
+#lensBtn,#curBtn{flex:1 1 0}
+.curbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#curBtn{min-height:46px;font-weight:700;font-size:1.35rem}
+#curRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#curRx h2{margin:0 0 14px;font-size:1.3rem}#curRx .panel{padding:16px;margin-top:6px!important}#curRx .two{gap:22px}#curRx main:not(.rows) section[data-group],#curRx section[data-group]{gap:16px 10px;padding-bottom:16px}#curRx .addbar{margin-top:22px;padding:12px 16px}#curX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
+.dlgnote{margin:14px 0 0;text-align:center;color:var(--mute);font-size:.85rem}
+#lensBtn{background:var(--acc);color:var(--on);font-weight:700;font-size:1.35rem;min-height:46px}
+@media (max-width:600px){.pctbar{gap:6px 8px}}
+:root[data-mode="glasses"]{--bg:#f4eee7;--card:#fff;--ink:#2b2018;--mute:#7a6a5b;--line:#d9ccbf;--acc:#8a5a2b;--on:#fff;--lhd:#a2672f;--rhd:#4a2a12;--hdink:#fff}
+@media (prefers-color-scheme:dark){:root[data-mode="glasses"]:not([data-theme="light"]){--bg:#1c1510;--card:#2a2019;--ink:#f0e6dc;--mute:#b8a594;--line:#4a3a2e;--acc:#d9a066;--on:#2a1a0c;--lbg:#2a2019;--rbg:#2a2019;--lhd:#e7c19a;--rhd:#b98250;--hdink:#1c1510}}
+:root[data-mode="glasses"][data-theme="dark"]{--bg:#1c1510;--card:#2a2019;--ink:#f0e6dc;--mute:#b8a594;--line:#4a3a2e;--acc:#d9a066;--on:#2a1a0c;--lbg:#2a2019;--rbg:#2a2019;--lhd:#e7c19a;--rhd:#b98250;--hdink:#1c1510}
+.panel{background:color-mix(in srgb,var(--ink) 9%,var(--bg));border-radius:16px;padding:8px}
+.panel .addbar,.addf{margin-top:8px;padding:6px 10px;background:var(--card);border-radius:10px}
+.panel .addbar{display:flex;justify-content:center}
+.panel .addbar .in{width:260px}
+.addf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.addf>b{font-size:1.35rem}
+#oA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#oA>.sub{grid-column:1/-1}
+#oA .sub{margin:0;text-align:center}
+#oA .cur,#oA .rx{text-align:center;margin:0;padding:2px}
+#bin,.rows #bin{width:100%}
+[data-group] .in .ap{flex:1 0 58px;margin-left:8px;padding:4px}
+[data-group^="V"] .in,[data-group="B"] .in{row-gap:6px}
+[data-group^="V"] .in button,[data-group="B"] .in button{width:30px}
+[data-group^="V"] .in .stp,[data-group="B"] .in .stp{width:auto;min-width:40px}
+[data-group^="V"] .in input,[data-group="B"] .in input{flex-basis:48px}
+.ap{font-size:1rem}
+[data-group] .in .ap{flex:0 0 46px;align-self:center;height:26px;margin-left:6px;padding:0;font-size:1rem}
+@media (min-width:700px){
+  main{padding:8px 16px 12px}
+  h1{margin:0 0 4px;font-size:1.15rem}
+  h2{margin:6px 0 3px;font-size:1.1rem}
+  .top{margin:0}.agebar{margin:0}
+  main h3,main .card h3{padding-top:4px;padding-bottom:4px}
+  main:not(.rows) section[data-group],main:not(.rows) #bin{display:grid!important;grid-template-columns:4.2em minmax(0,1fr);gap:3px 4px;align-content:start;padding-bottom:4px}
+  main:not(.rows) [data-group]>h3,main:not(.rows) [data-group]>.se{grid-column:1/-1;margin-top:0}
+  main:not(.rows) [data-group]>label{margin:0;align-self:center}
+  [data-group] .in{flex-wrap:nowrap}
+  [data-group] .in input{flex:1 1 40px;padding:4px 2px}
+  [data-group] .in button,[data-group^="V"] .in button,[data-group="B"] .in button{width:28px}
+  [data-group] .in .stp,[data-group^="V"] .in .stp,[data-group="B"] .in .stp{width:auto;min-width:38px;padding:2px}
+  .panel{padding:5px}.panel .addbar,.addf{margin-top:4px;padding:2px 8px}
+  .tabs{margin-bottom:4px}.tabs button,.row button{min-height:30px;padding:3px 8px}
+  .vbar{margin-top:4px}.pctbar{margin:0 0 4px}.row{margin-top:6px}
+  .out .sub{margin-top:2px}.out .rec{padding:2px 4px}.out .rx{padding-top:2px}
+}
+@media (min-width:1000px) and (orientation:landscape){
+  main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:14px;align-content:start}
+  main>h1,main>.top,main>.agebar{grid-column:1/-1}
+}
+#duo h2{margin:0 0 8px}
+#duoX{float:right}
+#duo{max-width:720px}
+#duos{display:grid;grid-template-columns:1fr 1fr;gap:14px;clear:both}
+.duo[data-g="B"]{grid-column:1/-1;width:calc(50% - 7px);min-width:260px;justify-self:center}
+.duohd{display:flex;gap:6px;align-items:center;justify-content:center}
+.duohd b{min-width:3em;font-size:1.2rem}.duohd input{width:5.5em;text-align:center;background:var(--bg)}.duohd button{width:44px;background:var(--bg);font-size:1.35rem}
+.scale{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:16px;background:#fff;color:#000;font-weight:700;text-align:center}
+.side{display:grid;gap:14px;padding:14px 0;white-space:pre;overflow:hidden;background:#f34041}.side+.side{background:#3ef2f2}
+.side span:nth-child(1){font-size:2.4rem}.side span:nth-child(2){font-size:1.7rem}.side span:nth-child(3){font-size:1.15rem}
+.side{transition:filter .15s}
+.scale i{position:absolute;top:-14px;margin-left:-8px;width:16px;height:14px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+.duo p{text-align:center;font-weight:700;margin:4px 0}
+/* roomier, easier to read */
+@media (min-width:700px){
+  html{font-size:13.5px}body{font-size:13.5px}
+  main{padding:10px 20px 16px}
+  main>h1,main h2{display:block}
+  h1{margin:0 0 6px}main h2{margin:12px 0 6px}
+  .panel{padding:8px;margin-top:6px!important}
+  main:not(.rows) section[data-group],main:not(.rows) #bin{gap:7px 6px;padding-bottom:8px}
+  main h3,main .card h3{padding-top:4px!important;padding-bottom:4px!important}
+  main [data-group] .in button,main [data-group] .in input,main .panel .addbar .in>*,main .tabs button,main .vbar button{min-height:34px;height:34px}
+  .panel .addbar,.addf{margin-top:8px;padding:5px 10px}
+  .vbar,.row{margin-top:10px;gap:8px}
+  main .out .pr{display:block;margin-top:8px}
+  main .out .pr .sub{text-align:center}
+}
+@media (min-width:700px){
+  main .out .pr{display:grid;margin-top:6px}
+  main .out .pr .sub{text-align:left}
+}
+@media (min-width:1000px) and (orientation:landscape){
+  main{display:block}
+  .colA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start;align-items:start;grid-template-rows:auto auto auto 1fr}
+  .colA>:nth-child(1){grid-area:1/1}.colA>:nth-child(2){grid-area:2/1/5/2}
+  .colA>:nth-child(3){grid-area:1/2}.colA>:nth-child(4){grid-area:2/2}.colA>:nth-child(5){grid-area:3/2}.colA>:nth-child(6){grid-area:4/2}
+  main:not(.rows) section[data-group],main:not(.rows) #bin{grid-template-columns:3.6em minmax(0,1fr)}
+  .colB .pctbar{margin-top:0}
+}
+@media (min-width:700px){main>:not(dialog){zoom:var(--z,.7)}}
+.agebar{grid-template-columns:auto minmax(80px,1fr) auto}
+/* three distinct areas (Current Rx, Vector, Final) with space between them; tight inside each. The script below sizes the page to the screen. */
+@media (min-width:700px){
+  h1{margin:0 0 8px}
+  main h2{margin:0 0 8px}
+  .agebar{margin:8px 0 18px}
+  .curbar{margin-top:8px}
+  .colA>:nth-child(3),.colB{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+  .panel{padding:8px;margin-top:6px!important}
+  main:not(.rows) section[data-group],main:not(.rows) #bin{gap:7px 6px;padding-bottom:8px}
+  .panel .addbar,.addf{margin-top:8px;padding:5px 10px}
+  .tabs{margin-bottom:6px}
+  .vbar,.row{margin-top:10px;gap:8px}
+  .pctbar{margin:0 0 8px}
+  main .out .pr{margin-top:8px}
+}
+@media (min-width:1000px) and (orientation:landscape){
+  .colA{column-gap:56px;position:relative}
+  .colA::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--line)}
+  .colA>:nth-child(3){margin-top:0;padding-top:0;border-top:0}
+}
+/* Final (full) is for the practitioner: small and quiet */
+.pr.full{margin-top:4px!important;opacity:.75}
+.pr.full .sub{font-size:.78rem}
+.pr.full .rx,.pr.full .cur{font-size:.95rem!important;font-weight:500!important;padding:1px 4px!important}
+.pr.full .inse{font-size:.8rem}
+/* rows layout: the - + step buttons sit underneath each input */
+.rows [data-group] .in{display:grid!important;grid-template-columns:1fr 1fr auto;gap:4px}
+.rows [data-group] .in input{grid-column:1/-1;width:100%}
+.rows [data-group] .in .ap{grid-column:1/-1;margin:0;flex:none;width:auto}
+/* a little breathing room around text and boxes */
+@media (min-width:700px){
+  main{padding:14px 24px 18px}
+  .top,.agebar,.curbar,.tabs,.vbar,.row,.pctbar{padding-left:4px;padding-right:4px}
+  .panel{padding:12px!important}
+  main .card{padding-left:10px;padding-right:10px}
+  main h3,main .card h3{padding-left:10px;padding-right:10px}
+  .panel .addbar,.addf{padding:8px 14px}
+  main [data-group] .in button,main [data-group] .in input,main .panel .addbar .in>*,main .tabs button,main .vbar button{min-height:38px;height:38px}
+  main .out>div{padding-left:8px;padding-right:8px}
+  main .out .rec{padding:8px 12px}
+  .pctbar{padding-top:2px;padding-bottom:2px}
+  .colB .row button,.curbar button{padding-left:14px;padding-right:14px}
+}
+dialog{padding:24px 28px 18px}
+.dlgnote{padding:0 6px}
+/* airy layout: white space around and between the boxes, inputs and buttons */
+@media (min-width:700px){
+  main{padding:18px 32px 24px}
+  .panel{padding:20px!important}
+  main .card{padding:6px 18px 10px}
+  .two{gap:28px}
+  main #bin,main [data-group^="V"],main [data-group="L"],main [data-group="R"]{padding:10px 22px 20px!important}
+  main:not(.rows) #bin,main:not(.rows) [data-group]{gap:22px 18px!important}
+  main.rows #bin,main.rows [data-group]{column-gap:24px!important;row-gap:14px!important}
+  main [data-group] .in{gap:12px}
+  main [data-group] .in input{padding-left:12px;padding-right:12px}
+  main [data-group]>.se{padding:10px 6px 2px}
+  main #bin>label,main [data-group]>label{padding:0 6px}
+  .panel .addbar,.addf{padding:12px 20px!important;margin-top:18px!important}
+  main .out>div{padding:8px 18px 12px}
+  main .out .rec{padding:10px 18px}
+  .tabs{margin-bottom:14px}.tabs,.vbar,.row,.curbar{gap:14px}
+  .vbar,.row{margin-top:20px}
+  .pctbar{margin:0 0 16px;gap:8px 18px}
+  .colA>:nth-child(3),.colB{margin-top:42px;padding-top:26px}
+}
+@media (min-width:1000px) and (orientation:landscape){
+  .colA{column-gap:72px}
+  .colA>:nth-child(3){margin-top:0;padding-top:0}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>RX calculator</h1>
+<div class="top">
+  <div><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Patient name"></div>
+  <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
+</div>
+<div class="agebar">
+  <label for="age">Age <b id="ageVal">30</b></label>
+  <input id="age" type="range" min="5" max="80" value="30">
+  <span id="ageInfo"></span>
+</div>
+
+
+
+<div class="colA">
+<h2>Current prescription</h2>
+<div class="curbar">
+  <button id="lensBtn" aria-pressed="false">Glasses RX (tap for contact lens)</button>
+  <button id="curBtn" type="button">Edit current Rx</button>
+</div>
+
+<h2>Vector</h2>
+<div class="tabs">
+  <button id="bBin" aria-pressed="true">Binocular vector</button>
+  <button id="bMon" aria-pressed="false">Monocular vector</button>
+</div>
+<div class="panel">
+<div id="vec" class="eq">
+<div id="bin" class="card" data-group="B"><h3>Both</h3></div>
+<div id="mon" class="two" hidden>
+  <section class="card eye-l" data-group="VL"><h3>Left</h3></section>
+  <section class="card eye-r" data-group="VR"><h3>Right</h3></section>
+</div>
+</div>
+<div class="addbar"><label for="addV">Add (D)</label><div class="in"><input id="addV" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"><button type="button" data-step="-1" data-for="addV" aria-label="Decrease Add">−</button><button type="button" data-step="1" data-for="addV" aria-label="Increase Add">+</button><button type="button" class="stp" data-stp="addV" aria-label="Change step size for Add"></button></div></div>
+<div id="addNote" class="sub" aria-live="polite"></div>
+</div>
+<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="copy">Copy to both eyes</button></div>
+
+</div>
+<div class="colB">
+<h2>Final prescription</h2>
+<div class="pctbar">
+  <label for="pct">Far <b id="pctVal">—</b></label>
+  <input id="pct" type="range" min="0" max="100" step="1" value="0">
+  <span id="pctRec"></span>
+  <button type="button" id="pctAuto">Auto</button>
+</div>
+<div class="pctbar">
+  <label for="pctA">Add <b id="pctValA">—</b></label>
+  <input id="pctA" type="range" min="0" max="100" step="1" value="0">
+  <span id="pctRecA"></span>
+  <button type="button" id="pctAutoA">Auto</button>
+</div>
+<div class="panel">
+<div class="two eq" aria-live="polite">
+  <section class="card out eye-l"><h3>Left</h3><div id="oL"></div></section>
+  <section class="card out eye-r"><h3>Right</h3><div id="oR"></div></section>
+</div>
+<div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div>
+</div>
+<div class="row">
+  <button id="swap">Order: Left | Right </button>
+  <button id="layout">Layout: columns</button>
+  <button id="lock">Lock</button>
+  <button id="clear">Clear all</button>
+</div>
+</div>
+<dialog id="guide" aria-labelledby="gt">
+  <button id="closeInfo" aria-label="Close">✕</button>
+  <h2 id="gt">Which lines are darker?</h2>
+  <p><b>Note:</b> perform this when the duochrome shows red clearer, by adding fogging lenses. Tap the darker line, then pick a plus cyl power. It fills in automatically.</p>
+  <div id="dials"></div>
+  <div class="dialbar"><button id="hl">Highlight: on</button><button id="reset">Reset</button></div>
+<p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
+</dialog>
+<dialog id="curRx" aria-labelledby="curT">
+  <button type="button" id="curX" aria-label="Close">✕</button>
+  <h2 id="curT">Current prescription</h2>
+<div class="panel">
+<div class="two eq">
+  <section class="card eye-l" data-group="L"><h3>Left</h3></section>
+  <section class="card eye-r" data-group="R"><h3>Right</h3></section>
+</div>
+
+<div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"><button type="button" data-step="-1" data-for="addC" aria-label="Decrease Add">−</button><button type="button" data-step="1" data-for="addC" aria-label="Increase Add">+</button><button type="button" class="stp" data-stp="addC" aria-label="Change step size for Add"></button></div></div>
+</div>
+<p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
+</dialog>
+</main>
+<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b><button type="button" data-d="-1" aria-label="Both minus">−</button><input id="duoB" aria-label="Both SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Both plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b><button type="button" data-d="-1" aria-label="Left minus">−</button><input id="duoVL" aria-label="Left SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Left plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b><button type="button" data-d="-1" aria-label="Right minus">−</button><input id="duoVR" aria-label="Right SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Right plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p></div></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-group]').forEach(box=>{
+  const g=box.dataset.group;
+  const h=box.querySelector('h3');
+  h.insertAdjacentHTML('beforeend',`<button type="button" class="x" data-clear="${g}" aria-label="Clear ${h.textContent}">✕</button>`);
+  [['s','Sph (D)','0.00'],['c','Cyl (D)','0.00'],['a','Axis (°)','0']].forEach(([k,name,ph])=>{
+    const id=g+k;
+    const btn=(d,t,word)=>`<button type="button" data-step="${d}" data-for="${id}" aria-label="${word} ${name}">${t}</button>`;
+    box.insertAdjacentHTML('beforeend',`<label for="${id}">${name}</label><div class="in"><input id="${id}" data-kind="${k}" placeholder="${ph}" autocomplete="off" inputmode="${k==='a'?'numeric':'text'}">${btn(-1,'−','Decrease')}${btn(1,'+','Increase')}<button type="button" class="stp" data-stp="${id}" aria-label="Change step size for ${name}"></button></div>`);
+  });
+  if(/^[BV]/.test(g))['s','c','a'].forEach(k=>$(g+k).parentNode.insertAdjacentHTML('beforeend',`<span class="ap" id="ap${g}${k}" title="Adjustment Rx">${k==='a'?'0':'0.00'}</span>`));
+  box.insertAdjacentHTML('beforeend',`<div class="se" id="se${g}"></div>`);
+});
+
+// Blank fields count as 0. Returns {err} if invalid, otherwise the power vector
+function read(g){
+  const els=['s','c','a'].map(k=>$(g+k));
+  els.forEach(e=>e.classList.remove('bad'));
+  const raw=els.map(e=>e.value.trim().replace(',','.').replace('−','-'));
+  if(/^(pl|plano)$/i.test(raw[0]))raw[0]='0';
+  const [s,c,a]=raw.map(v=>v===''?0:Number(v));
+  const fail=(i,msg)=>{els[i].classList.add('bad');return{err:msg}};
+  if(!isFinite(s))return fail(0,'Sph must be a number.');
+  if(!isFinite(c))return fail(1,'Cyl must be a number.');
+  if(!(a>=0&&a<=180))return fail(2,'Axis must be 0 to 180.');
+  const t=2*a*Math.PI/180;
+  return{M:s+c/2,J0:-(c/2)*Math.cos(t),J45:-(c/2)*Math.sin(t),s,c,a};
+}
+
+const sign=v=>{const t=Math.abs(v).toFixed(2);return t==='0.00'?t:(v<0?'−':'+')+t};
+const q=v=>Math.round(v*4)/4;
+
+function toRx(v){
+  let c=-2*Math.hypot(v.J0,v.J45);
+  let a=Math.atan2(v.J45,v.J0)*90/Math.PI;
+  if(lens==='cl'){
+    const cc=-snapCyl(c),s=q(v.M-cc/2);
+    lastSE=s+cc/2;
+    return cc?`${sign(s)} / ${sign(cc)} × ${snapAxis(a)}`:sign(s);
+  }
+  c=q(c);
+  const s=q(v.M-c/2);
+  lastSE=s+c/2;
+  a=Math.round(((a%180)+180)%180)%180||180;
+  const sph=sign(s);
+  if(Math.abs(c)<0.005)return sph;
+  return`${sph} / ${sign(c)} × ${a}`;
+}
+
+let lastSE=0;
+const seText=v=>{
+  const t=Math.abs(v).toFixed(2);
+  return'SE '+(t==='0.00'?t:v<0?`<span class="neg">−${t}</span>`:'+'+t);
+};
+// Reserve = Hofstetter average amplitude; take off 2 D, and 10% of what is left is the age-based limit
+function ageLimit(){
+  const age=Number($('age').value),amp=Math.max(0,18.5-0.3*age);
+  return{age,amp,lim:Math.max(0.12,Math.round(Math.max(0,amp-2)*10)/100)};
+}
+// Steps of 0.25 in the order cyl, sph, cyl, cyl, sph, cyl, ... Two checks apply together.
+// Size: every step spends the limit by its size, regardless of sign (sph 0.25 D, cyl 0.12 D). Either kind may overshoot by one step, then it stops.
+// SE: the signed SE shift is tracked as well (sph full, cyl half). A step that pushes SE further from zero is blocked once SE is at the limit; a step toward zero is not blocked by the SE check.
+function compromise(vs,vc,lim){
+  const hund=x=>Math.round(Math.abs(x)*100);
+  let remS=hund(vs),remC=hund(vc),tS=0,tC=0,se=0,n=0,left=Math.round(lim*100);
+  const ss=Math.sign(vs),sc=Math.sign(vc),L=Math.round(lim*100);
+  const order=['c','s','c'];
+  const step=k=>{const st=Math.min(25,k==='s'?remS:remC);return{k,st,d:k==='s'?ss*st:sc*st*0.48,cost:k==='s'?st:Math.round(st*0.48)}};
+  const ok=x=>left>0&&(Math.abs(se+x.d)<=Math.abs(se)||Math.abs(se)<L);
+  while(remS>0||remC>0){
+    let pick=order[n++%3];
+    if(pick==='s'&&remS===0)pick='c';
+    else if(pick==='c'&&remC===0)pick='s';
+    let x=step(pick);
+    if(!ok(x)){
+      const o=pick==='s'?'c':'s';
+      if((o==='s'?remS:remC)===0)break;
+      x=step(o);
+      if(!ok(x))break;
+    }
+    if(x.k==='s'){remS-=x.st;tS+=x.st}else{remC-=x.st;tC+=x.st}
+    se+=x.d;left-=x.cost;
+  }
+  return{s:ss*tS/100,c:sc*tC/100,full:remS===0&&remC===0};
+}
+let farManual=null,addManual=null,farMax=0,addMax=0;
+const plusCyl=r=>r.err||!(r.c<0)?r:{...r,s:r.s+r.c,c:-r.c,a:(r.a+90)%180||180};
+function toForm(g,plus){
+  const c=num($(g+'c')),s=num($(g+'s')),a=num($(g+'a'));
+  if(!c||!isFinite(c+s+a)||(c>0)===plus)return;
+  $(g+'s').value=dioptre(s+c)||'0.00';$(g+'c').value=dioptre(-c);$(g+'a').value=(a+90)%180||180;
+}
+const plusForm=()=>false;
+function applyForm(){(lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR']).forEach(g=>toForm(g,plusForm()))}
+function calc(){
+  if(typeof fit==='function'&&document.documentElement.scrollHeight>innerHeight+2)requestAnimationFrame(fit);
+  const{age,amp,lim}=ageLimit();
+  $('ageVal').textContent=age;
+  $('ageInfo').textContent=`(${sign(lim)} D)`;
+  ['L','R','B','VL','VR'].forEach(g=>{const r=read(g);$('se'+g).innerHTML=r.err?'SE —':seText(r.M)});
+  document.querySelectorAll('input:not([data-kind="a"])').forEach(i=>i.classList.toggle('neg',/^\s*[-−]/.test(i.value)));
+  const mono=!$('mon').hidden;
+  const sizes=['L','R'].map(e=>{const a=plusCyl(read(mono?'V'+e:'B'));return a.err?0:Math.abs(a.s)+0.48*Math.abs(a.c)}).filter(x=>x>0);
+  const vvN=Number($('addV').value.trim().replace(',','.').replace('\u2212','-'));
+  // Far and Add sliders are in dioptres, in 0.125 D steps (0.12, 0.25, 0.37, 0.50 ...). The top of each scale is the full vector, so it changes with every patient.
+  const STEP=0.125,dfmt=v=>(Math.floor(v*100+1e-6)/100).toFixed(2);
+  const setBar=(sl,valEl,recEl,autoEl,full,recD,manual)=>{
+    const K=Math.max(1,Math.ceil(full/STEP-1e-9)),D=full?(manual===null?recD:Math.min(manual,full)):0;
+    sl.max=K;sl.disabled=!full;sl.value=Math.round(D/STEP);
+    sl.style.setProperty('--rec',Math.min(100,recD/STEP/K*100)+'%');
+    valEl.textContent=full?dfmt(D)+' D':'—';recEl.textContent=full?`Rec. ${dfmt(recD)} D`:'';
+    autoEl.style.visibility=manual===null?'hidden':'visible';
+    return D;
+  };
+  farMax=sizes.length?Math.max(...sizes):0;
+  const recD=Math.min(farMax,lim),D=setBar($('pct'),$('pctVal'),$('pctRec'),$('pctAuto'),farMax,recD,farManual);
+  const pct=farMax?D/farMax*100:100;
+  // Add: the Add accepts double the SE acceptance (at least 0.25 D), never more than the vector Add
+  addMax=isFinite(vvN)?Math.abs(vvN):0;
+  const recDA=Math.min(addMax,Math.max(2*lim,0.25)),DA=setBar($('pctA'),$('pctValA'),$('pctRecA'),$('pctAutoA'),addMax,recDA,addManual);
+  const pctA=addMax?DA/addMax*100:100;
+  ['B','VL','VR'].forEach(g=>{
+    const a=plusCyl(read(g)),has=!a.err&&(a.s||a.c),z=has?Math.abs(a.s)+0.48*Math.abs(a.c):0,r=has?compromise(a.s,a.c,pct>=100?Infinity:z*pct/100):null;
+    if(r&&!plusForm()&&r.c){r.s+=r.c;r.c=-r.c;a.a=(a.a+90)%180||180}
+    const sE=$('ap'+g+'s'),cE=$('ap'+g+'c'),aE=$('ap'+g+'a');
+    sE.textContent=r?sign(r.s):'0.00';sE.classList.toggle('neg',!!r&&r.s<0);
+    cE.textContent=r?sign(r.c):'0.00';cE.classList.toggle('neg',!!r&&r.c<0);
+    aE.textContent=r&&r.c?String(a.a):'0';
+  });
+  const seSum={};
+  ['L','R'].forEach(eye=>{
+    const base=read(eye),add=plusCyl(read(mono?'V'+eye:'B')),out=$('o'+eye);
+    const err=(base&&base.err)||(add&&add.err);
+    if(err){out.innerHTML=`<div>${err}</div>`;return}
+    if(!base){out.innerHTML='<div class="sub">Enter this eye’s prescription.</div>';return}
+    const v={M:base.M,J0:base.J0,J45:base.J45};
+    if(add){v.M+=add.M;v.J0+=add.J0;v.J45+=add.J45}
+    const sz=Math.abs(add.s)+0.48*Math.abs(add.c),rec=compromise(add.s,add.c,pct>=100?Infinity:sz*pct/100),t=2*add.a*Math.PI/180;
+    const vr={M:base.M+rec.s+rec.c/2,J0:base.J0-(rec.c/2)*Math.cos(t),J45:base.J45-(rec.c/2)*Math.sin(t)};
+    const none=!add.s&&!add.c;toRx(base);seSum[eye]={c:lastSE};toRx(vr);seSum[eye].r=lastSE;toRx(v);seSum[eye].f=lastSE;
+    
+    const red=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
+    out.innerHTML=`<div class="pr"><div class="sub">Current</div><div class="cur"><span>${red(toRx(base))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
+      <div class="pr"><div class="sub">${farManual===null?'Recommended':'Adjusted '+dfmt(D)+' D'}</div><div class="cur rec"><span>${red(toRx(vr))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
+      
+      <div class="pr full"><div class="sub">Final (full)</div><div class="rx"><span>${red(toRx(v))}</span> <span class="inse">${seText(lastSE)}</span></div></div>`;
+  });
+  updateAdd(seSum,addManual===null?'Recommended':'Adjusted '+dfmt(DA)+' D',pctA);
+}
+
+const NEAR=3; // near demand, same at every age (33 cm)
+// Add (one value for both eyes) = current Add + the Add slider's percentage of the vector Add (recommended = double the SE acceptance, capped at the vector Add). Final = all of it. The age formula only gives the note in the vector area.
+// The age formula (3 D near demand minus reserve, plus any minus SE shift) only gives the note in the vector area: the extra Add estimated needed on top of the current Add.
+// The age needs Add only when the reserve (half the amplitude) cannot cover the near demand plus any minus SE shift from the vector.
+// If the reserve covers it, or the current Add already does, nothing is added. A plus SE shift never lowers the current Add. Add is not scaled by the adjustment slider.
+function updateAdd(se,label,pct){
+  const n=id=>{const t=$(id).value.trim().replace(',','.').replace('\u2212','-');return t===''?0:Number(t)};
+  const c=n('addC'),vv=n('addV'),out=$('oA');
+  if(!isFinite(c)||!isFinite(vv)){out.innerHTML='<div class="sub">Add must be a number.</div>';return}
+  const eyes=Object.values(se);
+  const shift=k=>eyes.length?eyes.reduce((t,e)=>t+(e.c-e[k]),0)/eyes.length:0; // positive = SE went more minus
+  const fmt=v=>sign(q(v));
+  const age=ageLimit().age,amp=age<=40?Math.max(0,18.5-0.3*age):Math.max(0,6.5-0.36*(age-40)),reserve=amp/2; // Hofstetter average to 40, then a steeper fall to 0 at 58, so older eyes get more Add
+  // Add the age needs = near demand + minus SE shift - reserve, rounded up to 0.25; zero while the reserve is enough
+  const need=k=>Math.ceil(Math.max(0,NEAR+Math.max(0,shift(k))-reserve)*4-1e-9)/4;
+  const take=k=>k==='f'?vv:vv*pct/100; // Final = all of the vector Add; otherwise the Add slider's percentage
+  const rec=k=>Math.max(0,c+take(k));
+  out.innerHTML=`<div class="pr"><div class="sub">Current</div><div class="cur"><span>${fmt(c)}</span></div></div>
+    <div class="pr"><div class="sub">${label}</div><div class="cur rec"><span>${fmt(rec('r'))}</span></div></div>
+    <div class="pr full"><div class="sub">Final (full)</div><div class="rx"><span>${fmt(rec('f'))}</span></div></div>
+`;
+  const est=Math.max(0,need('r')-c),nt=$('addNote');if(nt)nt.textContent=`Age guide: ${sign(Math.ceil(est*4-1e-9)/4)} estimated needed`;
+}
+
+function mode(mono){
+  $('mon').hidden=!mono;$('bin').hidden=mono;
+  $('bMon').setAttribute('aria-pressed',mono);$('bBin').setAttribute('aria-pressed',!mono);
+  calc();
+}
+$('bBin').onclick=()=>mode(false);
+$('bMon').onclick=()=>mode(true);
+document.addEventListener('input',calc);
+$('copy').onclick=()=>{
+  ['s','c','a'].forEach(k=>{$('VL'+k).value=$('VR'+k).value=$('B'+k).value});
+  $('VLa').dataset.dial=$('VRa').dataset.dial=$('Ba').dataset.dial||'';
+  calc();
+};
+document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-clear]');
+  if(!x)return;
+  ['s','c','a'].forEach(k=>{const i=$(x.dataset.clear+k);i.value='';i.classList.remove('bad')});
+  calc();
+});
+let locked=false;
+$('lock').onclick=()=>{
+  locked=!locked;
+  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','closeInfo','curX','curBtn'].includes(el.id))el.disabled=locked});
+  $('lock').textContent=locked?'Unlock':'Lock';
+};
+// One dial for binocular, two for monocular, always reflecting the inputs
+const hour=i=>Math.floor(i/2)%12||12;
+const lineName=i=>{const t=n=>hour(n)+(n%2?':30':'');return`${t(i)}–${t(i+12)}`};
+let dials=[],hlOn=true;
+function makeDial(g,title){
+  const box=document.createElement('section');
+  const half=r=>`<g transform="rotate(${r} 200 200)"><path class="hit" d="M194.8 160.3L178.5 36.4A165 165 0 0 1 221.5 36.4L205.2 160.3Z"/><line x1="200" y1="155" x2="200" y2="56"/></g>`;
+  let lines='',nums='';
+  for(let i=0;i<12;i++)lines+=`<g class="ln" data-line="${i}" tabindex="0" role="button" aria-label="${lineName(i)}">${half(i*15)}${half(i*15+180)}</g>`;
+  for(let i=0;i<24;i+=2){const t=i*Math.PI/12;nums+=`<text x="${200+181*Math.sin(t)}" y="${200-181*Math.cos(t)}">${hour(i)}</text>`}
+  const mark='<line class="mark" x1="200" y1="155" x2="200" y2="56"/><line class="mark" x1="200" y1="245" x2="200" y2="344"/>';
+  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="radios">${['0','+0.25','+0.50','+0.75','+1.00'].map(c=>`<label><input type="radio" name="pick${g}" value="${Number(c)}">${c}</label>`).join('')}</div></div>`;
+  box.dataset.g=g;
+  const d={g,title,box,axis:null,cyl:null,sign:1,on:false,dirty:false,note:''};
+  // A dial counts as done when its panel already has a cyl
+  const A=num($(g+'a')),C=num($(g+'c'));
+  if(isFinite(A)&&isFinite(C)&&A>=0&&A<=180&&C!==0){
+    d.on=true;d.sign=C<0?-1:1;d.cyl=Math.abs(C);d.axis=C<0?(((A+90)%180)||180):(A||180);
+  }
+  box.querySelector('.name').addEventListener('click',()=>{d.on=!d.on;draw(d);if(d.on)syncMode(d)});
+  const choose=e=>{
+    const line=e.target.closest('.ln');
+    if(!line)return;
+    e.preventDefault();
+    d.axis=(90+line.dataset.line*15)%180||180;d.dirty=true;d.note='';draw(d);apply(d);
+  };
+  const svg=box.querySelector('svg');
+  svg.addEventListener('click',choose);
+  svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')choose(e)});
+  box.querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{d.cyl=Number(r.value);d.dirty=true;draw(d);apply(d)}));
+  return d;
+}
+// Using a dial switches the page to the matching mode so its values are visible
+function syncMode(d){
+  const want=d.g!=='B';
+  if((!$('mon').hidden)!==want)mode(want);
+}
+// The highlight sits at the exact axis, even between lines
+function draw(d){
+  const on=d.axis!==null,marks=d.box.querySelector('.marks');
+  d.box.classList.toggle('off',!d.on);
+  const nm=d.box.querySelector('.name');nm.setAttribute('aria-pressed',d.on);nm.textContent=d.title+(d.on?' ✓':'');
+  d.box.querySelector('.body').inert=!d.on;
+  marks.style.display=on&&hlOn?'':'none';
+  if(on)marks.setAttribute('transform',`rotate(${d.axis-90} 200 200)`);
+  const k=on&&d.cyl!==null?Math.min(.86,d.cyl<=.25?d.cyl*1.4:.35+(d.cyl-.25)*.68):0;
+  d.box.querySelectorAll('.ln').forEach(l=>{
+    const diff=(90+l.dataset.line*15-d.axis)*Math.PI/180;
+    l.style.opacity=on?1-k*Math.sin(diff)**2:1;
+  });
+  d.box.querySelectorAll('input').forEach(r=>{r.disabled=!on;r.checked=on&&d.cyl===Number(r.value)});
+  d.box.querySelector('.picked').textContent=!d.on?'':d.note||(on?`${d.sign<0?'Plus eq. a':'A'}xis ${d.axis}${d.cyl===null?'':`, +${d.cyl.toFixed(2)}`}`:'Tap a line');
+}
+$('dialBtn').onclick=()=>{
+  const eyes=[['VL','Left'],['VR','Right']];
+  if(main.classList.contains('swapped'))eyes.reverse();
+  dials=[['B','Both'],...eyes].map(([g,t])=>makeDial(g,t));
+  $('dials').replaceChildren(...dials.map(d=>d.box));
+  dials.forEach(draw);
+  $('guide').showModal();
+};
+// Duochrome: the value is the SE of that vector; minus means the current Rx is clearer on red
+const vecSE=g=>{const r=read(g);return r.err?NaN:r.M};
+function drawDuo(typing){
+  document.querySelectorAll('.duo').forEach(box=>{
+    const g=box.dataset.g,v=vecSE(g),i=box.querySelector('input'),p=box.querySelector('p'),ok=isFinite(v);
+    if(i!==typing)i.value=ok?sign(v).replace('−','-'):'';
+    const n=ok?Math.abs(v)/0.25:0,blur=`blur(${Math.min(n,8)*1.1}px)`;
+    box.querySelectorAll('.side').forEach((side,k)=>side.style.filter=(k===0?v>0:v<0)?blur:'none');
+    box.querySelector('i').style.left=50+(ok?Math.max(-2,Math.min(2,v)):0)*25+'%';
+    p.textContent=!ok?'Check the vector numbers.':n?`${v<0?'Red':'Blue'} clearer by ${+n.toFixed(1)} step${n===1?'':'s'}`:'Balanced';
+  });
+}
+// Writing the SE back into the vector sphere, keeping its cyl and axis
+function setSE(g,sph){
+  $(g+'s').value=dioptre(sph)||'0.00';
+  syncMode({g});calc();
+}
+$('duoBtn').onclick=()=>{drawDuo();$('duo').showModal()};
+$('duoX').onclick=()=>$('duo').close();
+$('duo').addEventListener('input',e=>{
+  const g=e.target.closest('.duo').dataset.g,t=e.target.value.trim().replace(',','.').replace('−','-'),v=Number(t),r=read(g);
+  if(t!==''&&isFinite(v)&&!r.err){setSE(g,q(v-r.c/2));drawDuo(e.target)}
+});
+$('duo').addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]');
+  if(b){const g=b.closest('.duo').dataset.g;setSE(g,(num($(g+'s'))||0)+Number(b.dataset.d)*0.25);drawDuo();return}
+  if(e.target!==$('duo'))return;
+  const r=$('duo').getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('duo').close();
+});
+// Sph moves 0.25 against every full 0.50 of cyl, so the SE is held
+const comp=c=>Math.sign(c)*0.25*Math.floor(Math.abs(c)/0.5+1e-9);
+function setCyl(g,c){
+  const s=num($(g+'s'))||0,old=num($(g+'c'))||0;
+  $(g+'s').value=dioptre(s+comp(old)-comp(c))||'0.00';
+  $(g+'c').value=c?dioptre(c):'0.00';
+}
+// Every tap fills the panel straight away
+function apply(d){
+  if(d.axis===null||d.cyl===null)return;
+  toForm(d.g,d.sign>0);
+  $(d.g+'a').value=d.sign<0?((d.axis+90)%180||180):d.axis;
+  setCyl(d.g,d.sign*d.cyl);
+  toForm(d.g,plusForm());
+  syncMode(d);
+  calc();
+}
+$('hl').onclick=()=>{
+  hlOn=!hlOn;$('hl').textContent=`Highlight: ${hlOn?'on':'off'}`;dials.forEach(draw);
+};
+$('guide').addEventListener('click',e=>{
+  if(e.target!==$('guide'))return;
+  const r=$('guide').getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('guide').close();
+});
+$('reset').onclick=()=>{
+  dials.filter(d=>d.on).forEach(d=>{
+    d.on=false;
+    $(d.g+'a').value='0';delete $(d.g+'a').dataset.dial;setCyl(d.g,0);
+    d.axis=null;d.cyl=null;d.sign=1;d.dirty=false;d.note='';draw(d);
+  });
+  calc();
+};
+document.addEventListener('input',e=>{delete e.target.dataset.dial},true);
+$('closeInfo').onclick=()=>$('guide').close();
+$('curBtn').onclick=()=>$('curRx').showModal();
+$('curX').onclick=()=>$('curRx').close();
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{
+  if(e.target!==d)return;
+  const r=d.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+}));
+const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
+const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(2);
+const isEye=id=>/^[LR][sca]$/.test(id);
+const steps={};
+function stepVal(id){
+  const k=id.slice(-1),i=steps[id]?1:0;
+  if(k==='a')return(lens==='cl'&&isEye(id)?[10,30]:[5,30])[i];
+  return[0.25,1][i];
+}
+function refreshSteps(){
+  document.querySelectorAll('.stp').forEach(b=>{
+    const id=b.dataset.stp,v=stepVal(id);
+    b.textContent=id.slice(-1)==='a'?v+'°':v.toFixed(2);
+  });
+}
+document.addEventListener('click',e=>{
+  const st=e.target.closest('[data-stp]');
+  if(st){const id=st.dataset.stp;steps[id]=!steps[id];refreshSteps();return}
+  const b=e.target.closest('[data-step]');
+  if(!b)return;
+  const id=b.dataset.for,el=$(id),d=Number(b.dataset.step),v=num(el)||0,k=el.dataset.kind;
+  if(k==='a'){
+    const stp=stepVal(id),a=el.value.trim()===''?(d>0?stp:180):v+d*stp;
+    el.value=((a-1)%180+180)%180+1;
+    delete el.dataset.dial;
+  }else if(k==='c'&&lens==='cl'&&isEye(id)){
+    const m=stepCylCL(Math.abs(v),-d*stepVal(id));
+    el.value=m?dioptre(-m):'0.00';
+  }else el.value=dioptre(q(v)+d*stepVal(id));
+  calc();
+});
+document.addEventListener('change',e=>{
+  const el=e.target,k=el.dataset.kind;
+  if(!k||el.value.trim()===''||!isFinite(num(el)))return;
+  const cl=isEye(el.id)&&lens==='cl';
+  if(k==='a'){if(cl)el.value=snapAxis(num(el))}
+  else if(k==='c'&&cl){const c=snapCyl(num(el));el.value=c?dioptre(-c):'0.00'}
+  else el.value=dioptre(q(num(el)));
+  calc();
+});
+// Adjustment slider: moving it takes manual control, Auto returns to the age-based recommendation
+$('pct').addEventListener('input',()=>{farManual=Math.min(Number($('pct').value)*0.125,farMax);calc()});
+$('pctAuto').onclick=()=>{farManual=null;calc()};
+$('pctA').addEventListener('input',()=>{addManual=Math.min(Number($('pctA').value)*0.125,addMax);calc()});
+$('pctAutoA').onclick=()=>{addManual=null;calc()};
+// Right eye starts on top in rows; left starts on the left in columns
+const main=document.querySelector('main'),rightFirst={cols:false,rows:true};
+const view=()=>main.classList.contains('rows')?'rows':'cols';
+function applyOrder(){
+  const s=rightFirst[view()];
+  main.classList.toggle('swapped',s);
+  $('swap').textContent=`Order: ${s?'Right | Left':'Left | Right'}`;
+}
+// Give each section the taller of its two layout heights so switching never jumps
+function equalize(){
+  const boxes=[...document.querySelectorAll('.eq')].filter(b=>!b.closest('dialog')),was=main.classList.contains('rows'),y=window.scrollY;
+  // measure in the same units min-height uses, whatever the page zoom is
+  const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;width:1px;height:100px';
+  document.querySelector('.colA').appendChild(probe);const u=(probe.offsetHeight||100)/100;probe.remove();
+  boxes.forEach(b=>b.style.minHeight='');
+  const h=[false,true].map(r=>{main.classList.toggle('rows',r);return boxes.map(b=>b.offsetHeight/u)});
+  main.classList.toggle('rows',was);
+  boxes.forEach((b,i)=>b.style.minHeight=Math.max(h[0][i],h[1][i])+'px');
+  window.scrollTo(window.scrollX,y);
+}$('layout').onclick=()=>{
+  const rows=main.classList.toggle('rows');
+  $('layout').textContent=rows?'Layout: rows':'Layout: columns';
+  applyOrder();
+};
+$('swap').onclick=()=>{rightFirst[view()]=!rightFirst[view()];applyOrder()};
+['click','input','change'].forEach(t=>document.addEventListener(t,()=>requestAnimationFrame(equalize)));
+window.addEventListener('resize',equalize);
+window.addEventListener('load',equalize);
+document.fonts.ready.then(equalize);
+document.fonts.ready.then(()=>setTimeout(()=>{if(typeof fit==='function')fit()},150));
+$('clear').onclick=()=>{
+  document.querySelectorAll('input:not([type=radio]):not([type=range])').forEach(i=>i.value='');
+  $('age').value=30;farManual=null;addManual=null;
+  store.glasses=null;store.cl=null;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  calc();
+};
+
+// ---- Glasses and contact lens modes, each with its own saved data
+let lens='glasses';
+// Contact lens cyl: none below 0.50, then 0.75, 1.25, 1.75, 2.25 ... with no upper limit (ties go lower)
+const snapCyl=c=>{
+  const a=Math.abs(c);
+  return a<0.5?0:0.75+0.5*Math.max(0,Math.ceil((a-0.75)/0.5-0.5-1e-9));
+};
+// Stepping lands on stocked powers: moving away from zero rounds up, toward zero rounds down
+function stepCylCL(m,delta){
+  const t=m+delta;
+  if(delta>0)return 0.75+0.5*Math.max(0,Math.ceil((t-0.75)/0.5-1e-9));
+  return t<0.75-1e-9?0:0.75+0.5*Math.floor((t-0.75)/0.5+1e-9);
+}
+// Contact lens axis in steps of 10: toward 180 (0 to 45, 135 to 180), toward 90 in between
+function snapAxis(a){
+  a=Math.round(((a%180)+180)%180)||180;
+  let r;
+  if(a<=45)r=Math.floor(a/10)*10;
+  else if(a>=135)r=Math.ceil(a/10)*10;
+  else r=a<90?Math.ceil(a/10)*10:Math.floor(a/10)*10;
+  return r===0?180:Math.min(r,180);
+}
+const VD=0.012;
+// null = blank eye, undefined = still being typed
+function parseEye(o,g){
+  const raw=k=>(o[g+k]||'').trim().replace(',','.').replace('−','-');
+  if(!['s','c','a'].some(k=>raw(k)!==''))return null;
+  const p=k=>raw(k)===''?0:Number(raw(k));
+  const r={s:p('s'),c:p('c'),a:p('a')};
+  return[r.s,r.c,r.a].every(isFinite)?r:undefined;
+}
+// Split sph and cyl into the two principal meridian powers, convert each, then join them back
+function convertEye(o,g,toCL){
+  const r=parseEye(o,g);
+  if(!r)return r;
+  let{s,c,a}=r;
+  if(c>0){s+=c;c=-c;a+=90}
+  let P1=s,P2=s+c;
+  if(Math.max(Math.abs(P1),Math.abs(P2))>=4){
+    const f=toCL?P=>P/(1-VD*P):P=>P/(1+VD*P);
+    P1=f(P1);P2=f(P2);
+  }
+  P1=q(P1);P2=q(P2);
+  let cc=P2-P1,sph=P1;
+  if(toCL){const se=P1+cc/2;cc=-snapCyl(cc);sph=q(se-cc/2)}
+  const ax=cc?String(toCL?snapAxis(a):Math.round(((a%180)+180)%180)||180):'';
+  return{[g+'s']:dioptre(sph),[g+'c']:cc?dioptre(cc):'0.00',[g+'a']:ax};
+}
+const IDS=['L','R','B','VL','VR'].flatMap(g=>['s','c','a'].map(k=>g+k)).concat(['addC','addV']);
+const store={glasses:null,cl:null},KEY='rx-calculator-v1';
+const snap=()=>{const o=Object.fromEntries(IDS.map(id=>[id,$(id).value]));return IDS.every(id=>!o[id])?null:o};
+const fill=o=>IDS.forEach(id=>{$(id).value=(o&&o[id])||'';delete $(id).dataset.dial});
+function save(){
+  try{
+    store[lens]=snap();
+    localStorage.setItem(KEY,JSON.stringify({name:$('nm').value,phone:$('ph').value,age:$('age').value,dFar:farManual,dAdd:addManual,lens,store}));
+  }catch(e){}
+}
+function showLens(){
+  document.documentElement.dataset.mode=lens;
+  $('lensBtn').setAttribute('aria-pressed',lens==='cl');
+  $('lensBtn').textContent=lens==='cl'?'Contact lens RX (tap for glasses)':'Glasses RX (tap for contact lens)';
+  refreshSteps();
+}
+let skipSync=false;
+// Whatever you edit, the other mode is recalculated from it (vectors are shared)
+function syncOther(){
+  if(skipSync)return;
+  const cur=Object.fromEntries(IDS.map(id=>[id,$(id).value]));
+  const other=lens==='cl'?'glasses':'cl',o={...(store[other]||{})};
+  ['B','VL','VR'].forEach(g=>['s','c','a'].forEach(k=>o[g+k]=cur[g+k]));
+  o.addC=cur.addC;o.addV=cur.addV;
+  ['L','R'].forEach(g=>{
+    const r=convertEye(cur,g,lens==='glasses');
+    if(r===undefined)return;
+    ['s','c','a'].forEach(k=>o[g+k]=r?r[g+k]:'');
+  });
+  store[other]=IDS.every(id=>!o[id])?null:o;
+}
+$('lensBtn').onclick=()=>{
+  skipSync=true;setTimeout(()=>{skipSync=false},0);
+  store[lens]=snap();
+  lens=lens==='cl'?'glasses':'cl';
+  fill(store[lens]);
+  showLens();applyForm();calc();save();
+};
+['input','change','click'].forEach(t=>document.addEventListener(t,syncOther));
+let saveTimer;
+['click','input','change'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,250)}));
+window.addEventListener('pagehide',save);
+try{
+  const o=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(o){
+    $('nm').value=o.name||'';$('ph').value=o.phone||'';if(o.age)$('age').value=o.age;if(typeof o.dFar==='number')farManual=o.dFar;if(typeof o.dAdd==='number')addManual=o.dAdd;
+    Object.assign(store,o.store||{});
+    lens=o.lens==='cl'?'cl':'glasses';
+  }
+}catch(e){}
+fill(store[lens]);
+syncOther();
+showLens();
+applyForm();
+calc();
+
+// Fit to the screen: pick the largest page scale (0.5 to 0.8) at which everything fits the window height, so a tablet needs no scrolling.
+function fit(){
+  const root=document.documentElement,main=document.querySelector('main');
+  if(innerWidth<700){root.style.removeProperty('--z');return}
+  const kids=[...main.children].filter(e=>e.tagName!=='DIALOG'),last=kids[kids.length-1];
+  const need=()=>last.getBoundingClientRect().bottom+scrollY+(parseFloat(getComputedStyle(main).paddingBottom)||0);
+  const goal=innerHeight*0.98;
+  const cur=parseFloat(getComputedStyle(root).getPropertyValue('--z'))||0.8,h0=need();
+  if(h0<=goal&&(h0>=goal*0.92||cur>=0.799))return;
+  let z=0.8;
+  for(let i=0;i<8;i++){
+    root.style.setProperty('--z',z.toFixed(3));
+    const h=need(),nz=Math.min(0.8,Math.max(0.45,z*goal/h));
+    if(Math.abs(nz-z)<0.004){z=Math.min(z,nz);break}
+    z=nz;
+  }
+  root.style.setProperty('--z',z.toFixed(3));
+  if(Math.abs(z-cur)>0.004&&typeof equalize==='function')requestAnimationFrame(equalize);
+  if(need()>goal&&z>0.45)root.style.setProperty('--z',Math.max(0.45,z*goal/need()-0.005).toFixed(3));
+}
+let fitW=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==fitW){fitW=innerWidth;fit()}});
+addEventListener('orientationchange',()=>setTimeout(fit,200));
+addEventListener('load',fit);
+document.addEventListener('click',e=>{if(e.target.closest('#bBin,#bMon,#swap,#layout,#clear,#lensBtn,#curBtn'))setTimeout(fit,120)});
+fit();
+</script>
+</body>
+</html>
