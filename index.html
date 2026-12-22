@@ -238,7 +238,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   .colB .pctbar{margin-top:0}
 }
 /* zoom out: change 0.75 to resize the whole page; width 130% is the 30% wider layout, kept centred */
-main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top center}
+main{width:130%;margin-left:-15%;transform:scale(0.70);transform-origin:top center}
 .agebar{grid-template-columns:auto minmax(80px,1fr) auto}
 /* Final (full) is for the practitioner: small and quiet */
 .pr.full{margin-top:4px!important;opacity:.75}
@@ -473,10 +473,10 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
   :root main [data-group="B"] .in .stp,:root main [data-group]:not([data-group="B"]) .in .stp{min-width:42px}
   :root main [data-group="B"] .in .ap,:root main [data-group]:not([data-group="B"]) .in .ap{flex-basis:44px;width:44px}
 }
-/* all prompt windows use the same 0.75 zoom as the page, and one size (visual 85% wide, 83% high) */
+/* all prompt windows use the same 0.75 zoom as the page, and one size (visual 72% wide, 71% high) */
 dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
-#manRx{width:calc(min(94vw,820px)/.75)}
-#guide,#duo,#quick,#curRx{box-sizing:border-box;width:calc(min(85vw,810px)/.75);max-width:calc(85vw/.75);height:calc(83dvh/.75);max-height:calc(83dvh/.75);overflow:auto}
+#manRx{width:calc(min(79.9vw,697px)/.75)}
+#guide,#duo,#quick,#curRx{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(70.55dvh/.75);max-height:calc(70.55dvh/.75);overflow:auto}
 #curRx{padding:12px 16px}#curRx h2{margin:0 0 6px}
 .swapbtn,#swapV{min-height:38px;font-weight:700}
 .swapbtn{display:block;margin:0 auto 8px;padding:6px 18px;background:var(--bg)}
