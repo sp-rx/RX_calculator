@@ -48,57 +48,15 @@ input.neg,.neg{color:var(--neg)}
 .sub{color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
 .out .rx{text-align:center;padding-top:8px}
 .se{text-align:center;margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
-.rows .two{grid-template-columns:1fr}
-.rows #bin{width:100%}
-.rows section[data-group],.rows #bin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;align-content:start}
-.rows [data-group]>h3,.rows [data-group]>.se,.rows [data-group]>.dial{grid-column:1/-1}
-.rows [data-group]>.aprow{grid-column:1/-1;grid-row:4}
-.rows [data-group]>label{grid-row:2;text-align:center}
-.rows [data-group]>.in{grid-row:3}
-.rows [data-group]>label:nth-of-type(1),.rows [data-group]>.in:nth-of-type(1){grid-column:1}
-.rows [data-group]>label:nth-of-type(2),.rows [data-group]>.in:nth-of-type(2){grid-column:2}
-.rows [data-group]>label:nth-of-type(3),.rows [data-group]>.in:nth-of-type(3){grid-column:3}
-@media (max-width:480px){.rows .in button{width:28px}}
+
 #vec{display:grid;grid-template-columns:minmax(0,1fr)}
 #vec>*{grid-area:1/1;align-self:stretch}
-main:has(#mon[hidden]) #copy{opacity:.4;pointer-events:none}
-#bin,main:not(.rows) #vec>#bin[hidden]{display:flow-root!important}
-.rows #bin{display:grid!important}
-main:not(.rows) #mon>section{display:flow-root}
-@media (min-width:700px){
-  .rows #bin{grid-template-rows:1fr auto auto auto auto 1fr}
-  .rows #bin>h3{grid-row:1/-1}
-  .rows #bin>label{grid-row:2}
-  .rows #bin>.in{grid-row:3}
-  .rows #bin>.aprow,.rows #bin>.dial{grid-row:4}
-  .rows #bin>.se{grid-row:5}
-}
+main:has(#mon[hidden]) #copy,main:has(#mon[hidden]) #swapV{opacity:.4;pointer-events:none}
+
+:root main #mon>section{display:flow-root}
+
 #vec>[hidden]{display:grid!important;visibility:hidden}
-@media (min-width:700px){
-  .rows section[data-group],.rows #bin{grid-template-columns:96px repeat(3,minmax(0,1fr));padding-bottom:6px}
-  .rows [data-group]>h3{grid-column:1;grid-row:1/4;margin:0 0 -6px -8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px}
-  .rows [data-group]>h3 button.x{position:static;transform:none}
-  .rows [data-group]>label{grid-row:1;margin-top:4px}
-  .rows [data-group]>.in{grid-row:2}
-  .rows [data-group]>label:nth-of-type(1),.rows [data-group]>.in:nth-of-type(1){grid-column:2}
-  .rows [data-group]>label:nth-of-type(2),.rows [data-group]>.in:nth-of-type(2){grid-column:3}
-  .rows [data-group]>label:nth-of-type(3),.rows [data-group]>.in:nth-of-type(3){grid-column:4}
-  .rows [data-group]>.se{grid-column:2/-1;grid-row:3;align-self:center;margin-top:6px}
-  .rows [data-group]:has(.dial)>.se{grid-column:2/4}
-  .rows [data-group]>.dial{grid-column:4;grid-row:3;margin-top:6px}
-  .rows [data-group]>.aprow{grid-column:2/-1;grid-row:3;margin-top:6px}
-  .rows [data-group]:has(.aprow)>h3{grid-row:1/5}
-  .rows [data-group]:has(.aprow)>.se{grid-row:4}
-  .rows .out{display:grid;grid-template-columns:96px minmax(0,1fr);padding-bottom:0}
-  .rows .out h3{margin:0 0 0 -8px;display:flex;align-items:center;justify-content:center;padding:4px}
-  .rows .out>div{padding:6px 20px 10px 20px}
-  .rows .out .pr{display:grid;grid-template-columns:8em minmax(0,1fr);column-gap:12px;align-items:center;margin-top:6px}
-  .rows .out .pr .sub{margin:0;text-align:left}
-  .rows .out .pr .cur,.rows .out .pr .rx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left;padding:4px 14px}
-  .rows .out .pr .inse{margin-left:0}
-  .rows .out .pr .rec{margin:0;padding:8px 14px}
-  .rows .out .note{text-align:left;margin:4px 0 0 calc(8em + 12px);padding-left:14px}
-}
+
 .eq{align-content:start}
 .fan line.mark{stroke:#5aa9e6;stroke-opacity:.35;stroke-width:16;stroke-linecap:round}
 #dials{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
@@ -165,9 +123,9 @@ h3 button.x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width
 #pctRec,#pctRecA{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
 #pctAuto,#pctAutoA{min-height:30px;padding:4px 0;width:100%}
 .aprow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:8px}
-.rows .aprow{column-gap:8px}
+
 .apl{grid-column:1/-1;color:var(--mute)}
-.rows .apl{text-align:center}
+
 .ap{display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 0;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--acc) 22%,var(--card));font-weight:700;font-variant-numeric:tabular-nums}
 .addbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
 .addbar label{margin:0;color:var(--ink)}
@@ -190,7 +148,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
 #lensBtn,#curBtn{flex:1 1 0}
 .curbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #curBtn{min-height:46px;font-weight:700;}
-#curRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#curRx h2{margin:0 0 14px;}#curRx .panel{padding:16px;margin-top:6px!important}#curRx .two{gap:22px}#curRx main:not(.rows) section[data-group],#curRx section[data-group]{gap:16px 10px;padding-bottom:16px}#curRx .addbar{margin-top:22px;padding:12px 16px}#curX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
+#curRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#curRx h2{margin:0 0 14px;}#curRx .panel{padding:16px;margin-top:6px!important}#curRx .two{gap:22px}#curRx section[data-group]{gap:16px 10px;padding-bottom:16px}#curRx .addbar{margin-top:22px;padding:12px 16px}#curX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
 .dlgnote{margin:14px 0 0;text-align:center;color:var(--mute);}
 #lensBtn{background:var(--acc);color:var(--on);font-weight:700;min-height:46px}
 @media (max-width:699px){.pctbar{gap:6px 8px}}
@@ -207,7 +165,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
 #oA>.sub{grid-column:1/-1}
 #oA .sub{margin:0;text-align:center}
 #oA .cur,#oA .rx{text-align:center;margin:0;padding:2px}
-.rows #bin{width:100%}
+
 [data-group] .in .ap{flex:1 0 58px;margin-left:8px;padding:4px}
 [data-group^="V"] .in,[data-group="B"] .in{row-gap:6px}
 [data-group^="V"] .in button,[data-group="B"] .in button{width:30px}
@@ -221,9 +179,9 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   h2{margin:6px 0 3px;}
   .top{margin:0}.agebar{margin:0}
   main h3,main .card h3{padding-top:4px;padding-bottom:4px}
-  main:not(.rows) section[data-group],main:not(.rows) #bin{display:grid!important;grid-template-columns:4.2em minmax(0,1fr);gap:3px 4px;align-content:start;padding-bottom:4px}
-  main:not(.rows) [data-group]>h3,main:not(.rows) [data-group]>.se{grid-column:1/-1;margin-top:0}
-  main:not(.rows) [data-group]>label{margin:0;align-self:center}
+  :root main section[data-group],:root main #bin{display:grid!important;grid-template-columns:4.2em minmax(0,1fr);gap:3px 4px;align-content:start;padding-bottom:4px}
+  :root main [data-group]>h3,:root main [data-group]>.se{grid-column:1/-1;margin-top:0}
+  :root main [data-group]>label{margin:0;align-self:center}
   [data-group] .in{flex-wrap:nowrap}
   [data-group] .in input{flex:1 1 40px;padding:4px 2px}
   [data-group] .in button,[data-group^="V"] .in button,[data-group="B"] .in button{width:28px}
@@ -260,7 +218,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   main>h1,main h2{display:block}
   h1{margin:0 0 6px}main h2{margin:12px 0 6px}
   .panel{padding:8px;margin-top:6px!important}
-  main:not(.rows) section[data-group],main:not(.rows) #bin{gap:7px 6px;padding-bottom:8px}
+  :root main section[data-group],:root main #bin{gap:7px 6px;padding-bottom:8px}
   main h3,main .card h3{padding-top:4px!important;padding-bottom:4px!important}
   main [data-group] .in button,main [data-group] .in input,main .panel .addbar .in>*,main .tabs button,main .vbar button{min-height:34px;height:34px}
   .panel .addbar,.addf{margin-top:8px;padding:5px 10px}
@@ -276,7 +234,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   main{display:block}
   /* Current prescription on top, Vector underneath */
   .colA{display:block}
-  main:not(.rows) section[data-group],main:not(.rows) #bin{grid-template-columns:3.6em minmax(0,1fr)}
+  :root main section[data-group],:root main #bin{grid-template-columns:3.6em minmax(0,1fr)}
   .colB .pctbar{margin-top:0}
 }
 /* zoom out: change 0.75 to resize the whole page; width 130% is the 30% wider layout, kept centred */
@@ -287,10 +245,6 @@ main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top cent
 .pr.full .sub{}
 .pr.full .rx,.pr.full .cur{font-weight:500!important;padding:1px 4px!important}
 .pr.full .inse{}
-/* rows layout: the - + step buttons sit underneath each input */
-.rows [data-group] .in{display:grid!important;grid-template-columns:1fr 1fr auto;gap:4px}
-.rows [data-group] .in input{grid-column:1/-1;width:100%}
-.rows [data-group] .in .ap{grid-column:1/-1;margin:0;flex:none;width:auto}
 /* ---------- design: clean cards, quiet headings, tight inside, clear space between the three areas ---------- */
 :root{--sh:0 1px 2px rgba(16,32,42,.06),0 8px 22px rgba(16,32,42,.07)}
 @media (min-width:700px){
@@ -302,7 +256,7 @@ main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top cent
   .curbar{margin-top:6px;gap:10px}
   .panel{padding:10px;margin-top:6px!important;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 50%,transparent);box-shadow:var(--sh)}
   main .card{border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,32,42,.05)}
-  main:not(.rows) section[data-group],main:not(.rows) #bin{gap:7px 6px;padding-bottom:8px}
+  :root main section[data-group],:root main #bin{gap:7px 6px;padding-bottom:8px}
   main [data-group] .in input{border:1.5px solid var(--line);border-radius:10px}
   main [data-group] .in input:focus{border-color:var(--acc)}
   main [data-group] .in input.bad{border-color:#d0453a}
@@ -317,8 +271,7 @@ main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top cent
   main .out .pr{margin-top:8px}
   .rec{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 }
-@media (min-width:700px){
-}
+
 /* bigger touch targets for the small buttons (the +/- symbols keep their size) */
 main [data-group] .in button,main .panel .addbar .in>button{width:48px;height:44px;min-height:44px;padding:0}
 main [data-group] .in .stp,main .panel .addbar .in>.stp{width:auto;min-width:60px;padding:0 10px}
@@ -342,7 +295,7 @@ main{padding-top:30px!important}
   .colA>:nth-child(3),.colB{margin-top:20px}
   .agebar{margin:4px 0 2px}
   .panel{padding:7px!important;margin-top:4px!important}
-  main:not(.rows) section[data-group],main:not(.rows) #bin{gap:5px 6px;padding-bottom:5px}
+  :root main section[data-group],:root main #bin{gap:5px 6px;padding-bottom:5px}
   main h3,main .card h3{padding-top:3px!important;padding-bottom:3px!important}
   main .card{padding-bottom:8px}
   label{margin-top:4px}.sub,.se{margin-top:4px}
@@ -354,21 +307,18 @@ main{padding-top:30px!important}
   main .out .rec{padding-top:4px;padding-bottom:4px}
   .out .rx{padding-top:4px}
 }
-/* the - + step buttons sit under each input (rows layout, and vector boxes in columns layout), with clear space between them */
-.rows [data-group] .in,main:not(.rows) [data-group="B"] .in,main:not(.rows) [data-group^="V"] .in{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 10px}
-.rows [data-group] .in input,main:not(.rows) [data-group="B"] .in input,main:not(.rows) [data-group^="V"] .in input{flex:1 1 100%;width:100%}
-.rows [data-group] .in button,main:not(.rows) [data-group="B"] .in button,main:not(.rows) [data-group^="V"] .in button{flex:none;width:48px}
-.rows [data-group] .in .stp,main:not(.rows) [data-group="B"] .in .stp,main:not(.rows) [data-group^="V"] .in .stp{width:auto;min-width:56px}
-.rows [data-group] .in .ap,main:not(.rows) [data-group="B"] .in .ap,main:not(.rows) [data-group^="V"] .in .ap{flex:1 1 0;min-width:0;width:auto;margin:0}
+:root main [data-group="B"] .in,:root main [data-group^="V"] .in{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+:root main [data-group="B"] .in input,:root main [data-group^="V"] .in input{flex:1 1 84px;width:auto;min-width:0;height:38px;min-height:38px}
+:root main [data-group="B"] .in button,:root main [data-group^="V"] .in button{flex:none;width:40px;height:38px;min-height:38px}
+:root main [data-group="B"] .in .stp,:root main [data-group^="V"] .in .stp{width:auto;min-width:48px;padding:0 6px}
+:root main [data-group="B"] .in .ap,:root main [data-group^="V"] .in .ap{flex:0 0 52px;width:52px;min-width:0;margin:0;height:34px}
 /* vector boxes: clear space between the Sph, Cyl and Axis areas */
-main:not(.rows) section[data-group="B"],main:not(.rows) #bin,main:not(.rows) section[data-group^="V"]{row-gap:30px!important;column-gap:16px!important;padding:0 14px 16px!important}
-main.rows section[data-group="B"],main.rows #bin,main.rows section[data-group^="V"]{column-gap:30px!important;row-gap:16px!important;padding:0 14px 16px!important}
-main [data-group="B"]>label,main [data-group^="V"]>label{align-self:start;padding-top:12px}
+:root main section[data-group="B"],:root main #bin,:root main section[data-group^="V"]{row-gap:10px!important;column-gap:10px!important;padding:0 12px 10px!important}
+
+main [data-group="B"]>label,main [data-group^="V"]>label{align-self:center;padding-top:0}
 main [data-group="B"]>.se,main [data-group^="V"]>.se{padding-top:6px}
-/* rows layout: the recommended/adjusted value sits on its own line under the buttons */
-.rows [data-group] .in .ap{flex:1 1 100%;margin-top:8px}
 /* Manual Rx window shares the Current Rx window styling */
-#manRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#manRx h2{margin:0 0 14px;}#manRx .panel{padding:16px;margin-top:6px!important}#manRx .two{gap:22px}#manRx main:not(.rows) section[data-group],#manRx section[data-group]{gap:16px 10px;padding-bottom:16px}#manRx .addbar{margin-top:22px;padding:12px 16px}#manX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
+#manRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#manRx h2{margin:0 0 14px;}#manRx .panel{padding:16px;margin-top:6px!important}#manRx .two{gap:22px}#manRx section[data-group]{gap:16px 10px;padding-bottom:16px}#manRx .addbar{margin-top:22px;padding:12px 16px}#manX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
 #manX{position:sticky;top:0;float:right;width:44px;height:44px;padding:0;min-height:44px;background:var(--bg)}
 /* Key in current Rx is the wide button on the left, Glasses RX the narrower one */
 #curBtn{flex:2 1 0}#lensBtn{flex:1 1 0}
@@ -393,25 +343,6 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 .pr.use.dim .sub{opacity:.65}
 .manbtn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer}
 .manedit{margin-left:8px;min-height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:9px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-/* rows layout only: the vector SE sits beside the Axis instead of taking a row of its own */
-@media (min-width:700px){
-  main.rows [data-group="B"],main.rows [data-group^="V"]{grid-template-columns:96px repeat(3,minmax(0,1fr)) minmax(5.5em,auto)!important}
-  main.rows [data-group="B"]>h3,main.rows [data-group^="V"]>h3{grid-row:1/3!important}
-  main.rows [data-group="B"]>.se,main.rows [data-group^="V"]>.se{grid-column:5!important;grid-row:1/3!important;align-self:center;margin:0!important;padding:0 0 0 10px!important;white-space:nowrap}
-}
-/* rows layout, Both box: drop the old spacer rows so label, input and SE line up like the Left/Right boxes */
-@media (min-width:700px){
-  main.rows #bin{grid-template-rows:none!important;grid-auto-rows:auto;align-content:center}
-  main.rows #bin>label{grid-row:1!important}
-  main.rows #bin>.in{grid-row:2!important}
-  main.rows [data-group="B"]>h3,main.rows [data-group^="V"]>h3{margin-right:0!important}
-}
-/* rows layout, Both box: the label band runs the full height of the card */
-@media (min-width:700px){
-  main.rows #bin{grid-template-rows:auto 1fr!important;align-content:stretch!important}
-  main.rows #bin>h3{grid-row:1/-1!important;align-self:stretch;margin-bottom:-16px!important}
-  main.rows #bin>.in,main.rows #bin>label{align-self:center}
-}
 /* Final area, Add: Current, Adjusted, Manual and Final (full) all sit in one row */
 #oA{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px!important;align-items:stretch}
 #oA>.pr{margin:0!important;min-width:0}
@@ -420,22 +351,10 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 .pr.use .cur.rec{background:transparent!important;border:1px solid transparent!important}
 .pr.use.sel .cur,.pr.use.sel .manbtn{background:color-mix(in srgb,var(--acc) 14%,var(--card))!important;border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent)!important}
 .pr.use.dim .manbtn{background:transparent!important;border:1.5px dashed var(--line)!important}
-/* rows layout: Manual Rx title, value and Edit button share one row (uses the empty width, adds no height) */
-.rows .out .pr.manual{grid-template-columns:8em minmax(0,1fr) auto}
-.rows .out .pr.manual>.sub{display:contents}
-.rows .out .pr.manual .lbl{grid-column:1;grid-row:1;text-align:left;color:var(--mute);}
-.rows .out .pr.manual>.manbtn{grid-column:2;grid-row:1}
-.rows .out .pr.manual .manedit{grid-column:3;grid-row:1;margin:0;min-height:34px;align-self:center}
-.rows #oA .manedit{display:inline-block;min-height:0;height:auto;padding:0 8px;margin:0 0 0 6px}
 /* same box height whether a row is selected or not, so tapping never moves the page */
 .pr.use .cur,.pr.use .manbtn{box-sizing:border-box;height:46px!important;min-height:46px!important;padding-top:0!important;padding-bottom:0!important;display:flex;align-items:center;border:1.5px solid transparent}
 .pr.use.dim .manbtn{border-style:dashed}
-/* rows layout: wider title area, with the Edit button right beside "Manual Rx" */
-.rows .out .pr,.rows .out .pr.manual{grid-template-columns:12em minmax(0,1fr)!important}
-.rows .out .pr.manual>.sub{display:flex!important;align-items:center;gap:12px;flex-wrap:nowrap}
-.rows .out .pr.manual .lbl,.rows .out .pr.manual>.manbtn,.rows .out .pr.manual .manedit{grid-column:auto;grid-row:auto}
-.rows .out .pr.manual .manedit{margin:0;flex:none}
-/* Settings gear (beside the Spec / CL button) holds Order, Layout, Lock and Clear all */
+/* Settings gear (beside the Spec / CL button) holds Order, Cyl format, Lock and Clear all */
 .curbar{position:relative;z-index:6;align-items:stretch}
 #lensBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 #lensBtn svg,#setBtn svg{flex:none;width:22px;height:22px}
@@ -449,7 +368,6 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 #oA{align-items:end!important}
 #oA .sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;min-height:22px;line-height:1.2}
 #oA .pr:not(.use) .cur,#oA .pr .rx{display:flex;align-items:center;justify-content:center;min-height:46px;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important}
-/* Edit is a small pencil inside the Manual Rx box, for the Left, Right and Add rows alike */
 .manbtn{position:relative}
 .manbtn .manedit{position:absolute!important;right:4px;top:50%;transform:translateY(-50%);width:28px!important;height:28px!important;min-height:0!important;margin:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border:0!important;border-radius:8px;background:transparent!important;color:var(--mute);opacity:.8}
 .manbtn .manedit:hover,.manbtn .manedit:focus-visible{opacity:1;background:color-mix(in srgb,var(--acc) 14%,transparent)!important}
@@ -459,7 +377,6 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
   .manbtn .manedit svg{width:13px;height:13px}
   #oA .pr.manual .manbtn{padding-left:2px!important;padding-right:22px!important}
 }
-/* Final area: every value (Current, Recommended, Manual, Final full) is centred across and up/down, in both the columns and rows layouts */
 .out .pr .cur,.out .pr .rx,#oA .pr .cur,#oA .pr .rx{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:10px;box-sizing:border-box}
 .out .pr .rec,#oA .pr .rec{margin:0!important}
 .out .pr .inse,#oA .pr .inse{margin-left:0!important}
@@ -546,6 +463,23 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 .pr.use.sel{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .pr.use.sel .cur,.pr.use.sel .manbtn{background:transparent!important;border-color:transparent!important}
 .pr.use.sel .sub,.pr.use.sel .sub *{font-weight:700;color:var(--ink)}
+/* phones: each vector box takes the full width so a field fits on one row */
+@media (max-width:699px){
+  #bin{width:100%}#mon.two,#curRx .two,#manRx .two{grid-template-columns:minmax(0,1fr)}
+  :root main section[data-group],:root main #bin{display:grid!important;grid-template-columns:3.4em minmax(0,1fr);align-content:start}
+  :root main [data-group="B"]>h3,:root main [data-group]:not([data-group="B"])>h3,:root main [data-group="B"]>.se,:root main [data-group]:not([data-group="B"])>.se{grid-column:1/-1}
+  :root main [data-group="B"]>label,:root main [data-group]:not([data-group="B"])>label{margin:0;align-self:center}
+  :root main [data-group="B"] .in button,:root main [data-group]:not([data-group="B"]) .in button{width:34px}
+  :root main [data-group="B"] .in .stp,:root main [data-group]:not([data-group="B"]) .in .stp{min-width:42px}
+  :root main [data-group="B"] .in .ap,:root main [data-group]:not([data-group="B"]) .in .ap{flex-basis:44px;width:44px}
+}
+/* all prompt windows use the same 0.75 zoom as the page, and one size (visual 85% wide, 83% high) */
+dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
+#manRx{width:calc(min(94vw,820px)/.75)}
+#guide,#duo,#quick,#curRx{box-sizing:border-box;width:calc(min(85vw,810px)/.75);max-width:calc(85vw/.75);height:calc(83dvh/.75);max-height:calc(83dvh/.75);overflow:auto}
+#curRx{padding:12px 16px}#curRx h2{margin:0 0 6px}
+.swapbtn,#swapV{min-height:38px;font-weight:700}
+.swapbtn{display:block;margin:0 auto 8px;padding:6px 18px;background:var(--bg)}
 </style>
 </head>
 <body>
@@ -569,7 +503,6 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
   <div id="settings" class="settings" hidden>
     <div class="row">
       <button id="swap">Order: Left | Right </button>
-      <button id="layout">Layout: columns</button>
       <button id="cylForm">Cyl format: minus</button>
       <button id="lock">Lock</button>
       <button id="clear">Clear all</button>
@@ -592,7 +525,7 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 </div>
 <div class="addbar"><label for="addV">Add (D)</label><div class="in"><input id="addV" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"><button type="button" data-step="-1" data-for="addV" aria-label="Decrease Add">−</button><button type="button" data-step="1" data-for="addV" aria-label="Increase Add">+</button><button type="button" class="stp" data-stp="addV" aria-label="Change step size for Add"></button></div><div id="addNote" class="sub" aria-live="polite"></div></div>
 </div>
-<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="copy">Copy to both eyes</button></div>
+<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="copy">Copy to both eyes</button><button id="swapV">⇄ Swap Left / Right</button></div>
 
 </div>
 <div class="colB">
@@ -630,6 +563,7 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
   <button type="button" id="curX" aria-label="Close">✕</button>
   <h2 id="curT">Current prescription</h2>
 <div class="panel">
+<button type="button" id="swapC" class="swapbtn">⇄ Swap Left / Right</button>
 <div class="two eq">
   <section class="card eye-l" data-group="L"><h3>Left</h3></section>
   <section class="card eye-r" data-group="R"><h3>Right</h3></section>
@@ -770,6 +704,19 @@ function qOrder(){
   if($('qEyes').firstElementChild!==box)$('qEyes').prepend(box);
 }
 $('qCyl').onclick=()=>$('cylForm').onclick();
+// Swaps the numbers keyed for the two eyes; the Left and Right labels stay where they are
+function swapEyes(a,b){
+  ['s','c','a'].forEach(k=>{
+    const x=$(a+k),y=$(b+k),v=x.value;
+    x.value=y.value;y.value=v;delete x.dataset.dial;delete y.dataset.dial;
+  });
+}
+$('swapC').onclick=()=>{swapEyes('L','R');calc();syncOther()};
+$('swapV').onclick=()=>{
+  swapEyes('VL','VR');
+  const l=duoState.VL.on;duoState.VL.on=duoState.VR.on;duoState.VR.on=l;
+  calc();syncOther();
+};
 $('qSwap').onclick=()=>{$('swap').onclick();drawQuick()};
 $('quick').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-page]');
@@ -1229,30 +1176,13 @@ $('pct').addEventListener('input',()=>{farManual=Math.min(Number($('pct').value)
 $('pctAuto').onclick=()=>{farManual=null;calc()};
 $('pctA').addEventListener('input',()=>{addManual=Math.min(Number($('pctA').value)*0.125,addMax);calc()});
 $('pctAutoA').onclick=()=>{addManual=null;calc()};
-// Right eye starts on top in rows; left starts on the left in columns
-const main=document.querySelector('main'),rightFirst={cols:false,rows:true};
-const view=()=>main.classList.contains('rows')?'rows':'cols';
+// Left eye starts on the left; Order swaps them
+const main=document.querySelector('main');
+let rightFirst=false;
 function applyOrder(){
-  const s=rightFirst[view()];
-  main.classList.toggle('swapped',s);
-  $('swap').textContent=`Order: ${s?'Right | Left':'Left | Right'}`;
+  main.classList.toggle('swapped',rightFirst);
+  $('swap').textContent=`Order: ${rightFirst?'Right | Left':'Left | Right'}`;
 }
-// Give each section the taller of its two layout heights so switching never jumps
-function equalize(){
-  const boxes=[...document.querySelectorAll('.eq')].filter(b=>!b.closest('dialog')),was=main.classList.contains('rows'),y=window.scrollY;
-  // measure in the same units min-height uses, whatever the page zoom is
-  const probe=document.createElement('div');probe.style.cssText='position:absolute;visibility:hidden;width:1px;height:100px';
-  document.querySelector('.colA').appendChild(probe);const u=(probe.offsetHeight||100)/100;probe.remove();
-  boxes.forEach(b=>b.style.minHeight='');
-  const h=[false,true].map(r=>{main.classList.toggle('rows',r);return boxes.map(b=>b.offsetHeight/u)});
-  main.classList.toggle('rows',was);
-  boxes.forEach((b,i)=>b.style.minHeight=Math.max(h[0][i],h[1][i])+'px');
-  window.scrollTo(window.scrollX,y);
-}$('layout').onclick=()=>{
-  const rows=main.classList.toggle('rows');
-  $('layout').textContent=rows?'Layout: rows':'Layout: columns';
-  applyOrder();
-};
 function showCyl(){$('cylForm').textContent=$('qCyl').textContent=`Cyl format: ${cylPlus?'plus':'minus'}`}
 $('cylForm').onclick=()=>{
   cylPlus=!cylPlus;
@@ -1260,11 +1190,7 @@ $('cylForm').onclick=()=>{
   (lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR','ML','MR']).forEach(g=>toForm(g,plusForm()));
   showCyl();calc();
 };
-$('swap').onclick=()=>{rightFirst[view()]=!rightFirst[view()];applyOrder()};
-['click','input','change'].forEach(t=>document.addEventListener(t,()=>requestAnimationFrame(equalize)));
-window.addEventListener('resize',equalize);
-window.addEventListener('load',equalize);
-document.fonts.ready.then(equalize);
+$('swap').onclick=()=>{rightFirst=!rightFirst;applyOrder()};
 $('clear').onclick=()=>{
   document.querySelectorAll('input:not([type=radio]):not([type=range])').forEach(i=>i.value='');
   $('age').value=30;farManual=null;addManual=null;used.L=used.R=used.A='calc';
