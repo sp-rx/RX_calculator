@@ -93,7 +93,8 @@ button:disabled,select:disabled{opacity:.4;cursor:default}
 .radios label:has(:disabled){opacity:.4}
 .radios input{width:14px;height:14px;margin:0 2px 0 0;vertical-align:-2px}
 #closeInfo{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
-dialog{background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:12px 16px;width:92vw;max-width:92vw;max-height:96vh}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:12px;--dp:12px 16px;padding:0!important;width:92vw;max-width:92vw;max-height:96vh}
+.dlgin{display:flow-root;box-sizing:border-box;min-height:100%;padding:var(--dp)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 *{-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
@@ -148,7 +149,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
 #lensBtn,#curBtn{flex:1 1 0}
 .curbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #curBtn{min-height:46px;font-weight:700;}
-#curRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#curRx h2{margin:0 0 14px;}#curRx .panel{padding:16px;margin-top:6px!important}#curRx .two{gap:22px}#curRx section[data-group]{gap:16px 10px;padding-bottom:16px}#curRx .addbar{margin-top:22px;padding:12px 16px}#curX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
+#curRx{width:min(94vw,820px);max-width:none;--dp:26px 30px 20px}#curRx h2{margin:0 0 14px;}#curRx .panel{padding:16px;margin-top:6px!important}#curRx .two{gap:22px}#curRx section[data-group]{gap:16px 10px;padding-bottom:16px}#curRx .addbar{margin-top:22px;padding:12px 16px}#curX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
 .dlgnote{margin:14px 0 0;text-align:center;color:var(--mute);}
 #lensBtn{background:var(--acc);color:var(--on);font-weight:700;min-height:46px}
 @media (max-width:699px){.pctbar{gap:6px 8px}}
@@ -238,7 +239,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   .colB .pctbar{margin-top:0}
 }
 /* zoom out: change 0.75 to resize the whole page; width 130% is the 30% wider layout, kept centred */
-main{width:130%;margin-left:-15%;transform:scale(0.70);transform-origin:top center}
+main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top center}
 .agebar{grid-template-columns:auto minmax(80px,1fr) auto}
 /* Final (full) is for the practitioner: small and quiet */
 .pr.full{margin-top:4px!important;opacity:.75}
@@ -318,7 +319,7 @@ main{padding-top:30px!important}
 main [data-group="B"]>label,main [data-group^="V"]>label{align-self:center;padding-top:0}
 main [data-group="B"]>.se,main [data-group^="V"]>.se{padding-top:6px}
 /* Manual Rx window shares the Current Rx window styling */
-#manRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#manRx h2{margin:0 0 14px;}#manRx .panel{padding:16px;margin-top:6px!important}#manRx .two{gap:22px}#manRx section[data-group]{gap:16px 10px;padding-bottom:16px}#manRx .addbar{margin-top:22px;padding:12px 16px}#manX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
+#manRx{width:min(94vw,820px);max-width:none;--dp:26px 30px 20px}#manRx h2{margin:0 0 14px;}#manRx .panel{padding:16px;margin-top:6px!important}#manRx .two{gap:22px}#manRx section[data-group]{gap:16px 10px;padding-bottom:16px}#manRx .addbar{margin-top:22px;padding:12px 16px}#manX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
 #manX{position:sticky;top:0;float:right;width:44px;height:44px;padding:0;min-height:44px;background:var(--bg)}
 /* Key in current Rx is the wide button on the left, Glasses RX the narrower one */
 #curBtn{flex:2 1 0}#lensBtn{flex:1 1 0}
@@ -410,11 +411,11 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 .qeye th input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--acc)}
 .qeye td{font-weight:700;white-space:nowrap}
 .qhint{text-align:center;color:var(--mute);margin:14px 0 0!important}
-@media (max-width:699px){#quick{padding-left:8px;padding-right:8px}.qeye{padding:10px 6px}}
+@media (max-width:699px){#quick{--dp:12px 8px}.qeye{padding:10px 6px}}
 /* The whole page uses two text sizes: --fs for everything, --fl for what matters most */
 :root{--fs:11.2px;--fl:15.2px}
 *,*::before,*::after{font-size:var(--fs)!important}
-h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button,.side span:first-child,.qnote,.qeye td,.qeye td *{font-size:var(--fl)!important}
+h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button,.side span:first-child,.qnote{font-size:var(--fl)!important}
 .inse,.inse *,.mute,.pr.use.dim .cur,.pr.use.dim .cur *{font-size:var(--fs)!important}
 .fan{overflow:visible}
 .fan text{font-size:var(--fan,17px)!important}
@@ -431,8 +432,8 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
   main .panel .addbar .in,#curRx .addbar .in,#manRx .addbar .in{width:100%!important;max-width:100%!important;flex-wrap:nowrap}
   main .panel .addbar .in>input{flex:1 1 60px!important;width:60px!important;min-width:0}
 }
-@media (max-width:480px){#duo{padding-left:8px;padding-right:8px}.duohd{gap:3px}.duohd button{width:32px!important;padding:8px 0}.duohd input{padding:8px 0!important}#duos{column-gap:18px!important}}
-.qopts{flex-wrap:wrap}#qCur{flex:1 0 100%!important}
+@media (max-width:480px){#duo{--dp:12px 8px}.duohd{gap:3px}.duohd button{width:32px!important;padding:8px 0}.duohd input{padding:8px 0!important}#duos{column-gap:18px!important}}
+.qopts{flex-wrap:wrap}#qCur,#qSwapRx,#qCyl,#qSwap{flex:1 1 calc(50% - 4px)!important}
 .qpage{display:flex;gap:8px;margin-top:8px}.qpage button{flex:1;min-height:48px;background:var(--bg)}.qpage button:disabled{opacity:.35}
 .qeye tr,.qeye th,.qeye td{background:transparent!important}
 .fclabel{display:block;text-align:center;font-weight:700;margin-top:4px}
@@ -441,7 +442,7 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 .fcyl button{width:40px!important;background:var(--bg)}
 .in button[data-fstep]{font-size:var(--fl)!important}
 @media (max-width:699px){
-  #guide,#duo,#quick{padding-left:6px;padding-right:6px}
+  #guide,#duo,#quick{--dp:12px 6px}
   #dials{column-gap:8px!important}.fcyl button{width:30px!important;padding:6px 0}
   #duos{column-gap:10px!important}.duohd button{width:28px!important}
   .qeye{padding:6px 2px}.qeye th,.qeye td{padding-left:1px;padding-right:1px}
@@ -477,7 +478,7 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
 #manRx{width:calc(min(79.9vw,697px)/.75)}
 #guide,#duo,#quick,#curRx{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(70.55dvh/.75);max-height:calc(70.55dvh/.75);overflow:auto}
-#curRx{padding:12px 16px}#curRx h2{margin:0 0 6px}
+#curRx{--dp:12px 16px}#curRx h2{margin:0 0 6px}
 .swapbtn,#swapV{min-height:38px;font-weight:700}
 .swapbtn{display:block;margin:0 auto 8px;padding:6px 18px;background:var(--bg)}
 </style>
@@ -588,7 +589,7 @@ dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96
 </dialog>
 </main>
 <dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b><button type="button" data-d="-1" aria-label="Both minus">−</button><input id="duoB" aria-label="Both SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Both plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b><button type="button" data-d="-1" aria-label="Left minus">−</button><input id="duoVL" aria-label="Left SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Left plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b><button type="button" data-d="-1" aria-label="Right minus">−</button><input id="duoVR" aria-label="Right SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Right plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
-<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
 <script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-group]').forEach(box=>{
@@ -726,6 +727,7 @@ $('quick').addEventListener('click',ev=>{
   drawQuick();
   box.querySelector(`[data-page="${d}"]:not(:disabled)`)?.focus();
 });
+$('qSwapRx').onclick=()=>$('swapC').onclick();
 $('qCur').onclick=()=>$('curRx').showModal();
 $('curRx').addEventListener('close',()=>{if($('quick').open){qLoad();calc()}});
 $('quickX').onclick=()=>$('quick').close();
@@ -1076,9 +1078,6 @@ $('duo').addEventListener('click',e=>{
   }
   const b=e.target.closest('[data-d]');
   if(b){const g=b.closest('.duo').dataset.g;duoWake(g);setSE(g,(num($(g+'s'))||0)+Number(b.dataset.d)*0.25);drawDuo();return}
-  if(e.target!==$('duo'))return;
-  const r=$('duo').getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('duo').close();
 });
 // Sph moves against half of the cyl to hold the SE, rounded to 0.25 toward more minus
 const comp=c=>Math.ceil(c*2-1e-6)/4;
@@ -1100,11 +1099,6 @@ function apply(d){
 $('hl').onclick=()=>{
   hlOn=!hlOn;$('hl').textContent=`Highlight: ${hlOn?'on':'off'}`;dials.forEach(draw);
 };
-$('guide').addEventListener('click',e=>{
-  if(e.target!==$('guide'))return;
-  const r=$('guide').getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('guide').close();
-});
 document.addEventListener('input',e=>{delete e.target.dataset.dial},true);
 $('closeInfo').onclick=()=>$('guide').close();
 $('curBtn').onclick=()=>$('curRx').showModal();
@@ -1122,11 +1116,15 @@ document.addEventListener('click',e=>{
   }
   used[k]=w;calc();
 });
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{
-  if(e.target!==d)return;
-  const r=d.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
-}));
+// Click or tap outside a window to close it (the press has to start outside too, so selecting text never closes it)
+document.querySelectorAll('dialog').forEach(d=>{
+  const box=document.createElement('div');box.className='dlgin';
+  while(d.firstChild)box.appendChild(d.firstChild);
+  d.appendChild(box);
+  let down=false;
+  d.addEventListener('pointerdown',e=>{down=e.target===d});
+  d.addEventListener('click',e=>{if(e.target===d&&down)d.close();down=false});
+});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^[LR][sca]$/.test(id);
