@@ -65,7 +65,7 @@ main:has(#mon[hidden]) #copy{opacity:.4;pointer-events:none}
 #bin,main:not(.rows) #vec>#bin[hidden]{display:flow-root!important}
 .rows #bin{display:grid!important}
 main:not(.rows) #mon>section{display:flow-root}
-@media (min-width:600px){
+@media (min-width:700px){
   .rows #bin{grid-template-rows:1fr auto auto auto auto 1fr}
   .rows #bin>h3{grid-row:1/-1}
   .rows #bin>label{grid-row:2}
@@ -74,7 +74,7 @@ main:not(.rows) #mon>section{display:flow-root}
   .rows #bin>.se{grid-row:5}
 }
 #vec>[hidden]{display:grid!important;visibility:hidden}
-@media (min-width:600px){
+@media (min-width:700px){
   .rows section[data-group],.rows #bin{grid-template-columns:96px repeat(3,minmax(0,1fr));padding-bottom:6px}
   .rows [data-group]>h3{grid-column:1;grid-row:1/4;margin:0 0 -6px -8px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px}
   .rows [data-group]>h3 button.x{position:static;transform:none}
@@ -193,7 +193,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
 #curRx{width:min(94vw,820px);max-width:none;padding:26px 30px 20px}#curRx h2{margin:0 0 14px;}#curRx .panel{padding:16px;margin-top:6px!important}#curRx .two{gap:22px}#curRx main:not(.rows) section[data-group],#curRx section[data-group]{gap:16px 10px;padding-bottom:16px}#curRx .addbar{margin-top:22px;padding:12px 16px}#curX{position:sticky;top:0;float:right;width:36px;height:36px;padding:0;min-height:0;background:var(--bg)}
 .dlgnote{margin:14px 0 0;text-align:center;color:var(--mute);}
 #lensBtn{background:var(--acc);color:var(--on);font-weight:700;min-height:46px}
-@media (max-width:600px){.pctbar{gap:6px 8px}}
+@media (max-width:699px){.pctbar{gap:6px 8px}}
 :root[data-mode="glasses"]{--bg:#f4eee7;--card:#fff;--ink:#2b2018;--mute:#7a6a5b;--line:#d9ccbf;--acc:#8a5a2b;--on:#fff;--lhd:#a2672f;--rhd:#4a2a12;--hdink:#fff}
 @media (prefers-color-scheme:dark){:root[data-mode="glasses"]:not([data-theme="light"]){--bg:#1c1510;--card:#2a2019;--ink:#f0e6dc;--mute:#b8a594;--line:#4a3a2e;--acc:#d9a066;--on:#2a1a0c;--lbg:#2a2019;--rbg:#2a2019;--lhd:#e7c19a;--rhd:#b98250;--hdink:#1c1510}}
 :root[data-mode="glasses"][data-theme="dark"]{--bg:#1c1510;--card:#2a2019;--ink:#f0e6dc;--mute:#b8a594;--line:#4a3a2e;--acc:#d9a066;--on:#2a1a0c;--lbg:#2a2019;--rbg:#2a2019;--lhd:#e7c19a;--rhd:#b98250;--hdink:#1c1510}
@@ -233,7 +233,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   .vbar{margin-top:4px}.pctbar{margin:0 0 4px}.row{margin-top:6px}
   .out .sub{margin-top:2px}.out .rec{padding:2px 4px}.out .rx{padding-top:2px}
 }
-@media (min-width:1000px) and (orientation:landscape){
+@media (min-width:700px){
   main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:14px;align-content:start}
   main>h1,main>.top,main>.agebar{grid-column:1/-1}
 }
@@ -272,16 +272,15 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   main .out .pr{display:grid;margin-top:6px}
   main .out .pr .sub{text-align:left}
 }
-@media (min-width:1000px) and (orientation:landscape){
+@media (min-width:700px){
   main{display:block}
-  .colA{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start;align-items:start;grid-template-rows:auto auto auto 1fr}
-  .colA>:nth-child(1){grid-area:1/1}.colA>:nth-child(2){grid-area:2/1/5/2}
-  .colA>:nth-child(3){grid-area:1/2}.colA>:nth-child(4){grid-area:2/2}.colA>:nth-child(5){grid-area:3/2}.colA>:nth-child(6){grid-area:4/2}
+  /* Current prescription on top, Vector underneath */
+  .colA{display:block}
   main:not(.rows) section[data-group],main:not(.rows) #bin{grid-template-columns:3.6em minmax(0,1fr)}
   .colB .pctbar{margin-top:0}
 }
-/* zoom out: change 0.75 to resize the whole page */
-main{transform:scale(0.75);transform-origin:top center}
+/* zoom out: change 0.75 to resize the whole page; width 130% is the 30% wider layout, kept centred */
+main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top center}
 .agebar{grid-template-columns:auto minmax(80px,1fr) auto}
 /* Final (full) is for the practitioner: small and quiet */
 .pr.full{margin-top:4px!important;opacity:.75}
@@ -318,9 +317,7 @@ main{transform:scale(0.75);transform-origin:top center}
   main .out .pr{margin-top:8px}
   .rec{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 }
-@media (min-width:1000px) and (orientation:landscape){
-  .colA{column-gap:44px}
-  .colA>:nth-child(3){margin-top:0}
+@media (min-width:700px){
 }
 /* bigger touch targets for the small buttons (the +/- symbols keep their size) */
 main [data-group] .in button,main .panel .addbar .in>button{width:48px;height:44px;min-height:44px;padding:0}
@@ -403,14 +400,14 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
   main.rows [data-group="B"]>.se,main.rows [data-group^="V"]>.se{grid-column:5!important;grid-row:1/3!important;align-self:center;margin:0!important;padding:0 0 0 10px!important;white-space:nowrap}
 }
 /* rows layout, Both box: drop the old spacer rows so label, input and SE line up like the Left/Right boxes */
-@media (min-width:600px){
+@media (min-width:700px){
   main.rows #bin{grid-template-rows:none!important;grid-auto-rows:auto;align-content:center}
   main.rows #bin>label{grid-row:1!important}
   main.rows #bin>.in{grid-row:2!important}
   main.rows [data-group="B"]>h3,main.rows [data-group^="V"]>h3{margin-right:0!important}
 }
 /* rows layout, Both box: the label band runs the full height of the card */
-@media (min-width:600px){
+@media (min-width:700px){
   main.rows #bin{grid-template-rows:auto 1fr!important;align-content:stretch!important}
   main.rows #bin>h3{grid-row:1/-1!important;align-self:stretch;margin-bottom:-16px!important}
   main.rows #bin>.in,main.rows #bin>label{align-self:center}
@@ -457,7 +454,7 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 .manbtn .manedit{position:absolute!important;right:4px;top:50%;transform:translateY(-50%);width:28px!important;height:28px!important;min-height:0!important;margin:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border:0!important;border-radius:8px;background:transparent!important;color:var(--mute);opacity:.8}
 .manbtn .manedit:hover,.manbtn .manedit:focus-visible{opacity:1;background:color-mix(in srgb,var(--acc) 14%,transparent)!important}
 .pr.manual .manbtn{padding-left:30px!important;padding-right:30px!important;justify-content:center}
-@media (max-width:600px){
+@media (max-width:699px){
   .manbtn .manedit{right:1px;width:22px!important;height:22px!important}
   .manbtn .manedit svg{width:13px;height:13px}
   #oA .pr.manual .manbtn{padding-left:2px!important;padding-right:22px!important}
@@ -469,11 +466,11 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 /* Fan chart, duochrome and quick chart pop-ups share one size */
 #guide,#duo,#quick{box-sizing:border-box;width:min(85vw,810px);max-width:85vw;height:83vh;height:83dvh;max-height:83dvh;overflow:auto}
 #dials{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#dials section{min-width:0}
-@media (max-width:600px){#dials{gap:10px 16px}#dials .radios{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:699px){#dials{gap:10px 16px}#dials .radios{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #duos{gap:28px clamp(24px,7vw,72px)}
 .duo{min-width:0}
 .duohd{flex-wrap:wrap}.duohd b{flex:1 0 100%;text-align:center}.duohd input{min-width:0;flex:0 1 5.5em}
-@media (max-width:600px){
+@media (max-width:699px){
   .duohd button{width:36px}.duohd input{flex:1 1 0}
   .side span:nth-child(1){}.side span:nth-child(2){}.side span:nth-child(3){}
 }
@@ -496,9 +493,9 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 .qeye th input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--acc)}
 .qeye td{font-weight:700;white-space:nowrap}
 .qhint{text-align:center;color:var(--mute);margin:14px 0 0!important}
-@media (max-width:600px){#quick{padding-left:8px;padding-right:8px}.qeye{padding:10px 6px}}
+@media (max-width:699px){#quick{padding-left:8px;padding-right:8px}.qeye{padding:10px 6px}}
 /* The whole page uses two text sizes: --fs for everything, --fl for what matters most */
-:root{--fs:14px;--fl:19px}
+:root{--fs:11.2px;--fl:15.2px}
 *,*::before,*::after{font-size:var(--fs)!important}
 h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button,.side span:first-child,.qnote,.qeye td,.qeye td *{font-size:var(--fl)!important}
 .inse,.inse *,.mute,.pr.use.dim .cur,.pr.use.dim .cur *{font-size:var(--fs)!important}
@@ -526,7 +523,7 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 .fcyl input{flex:1 1 0!important;width:0;min-width:0;padding:8px 0;background:var(--bg)}
 .fcyl button{width:40px!important;background:var(--bg)}
 .in button[data-fstep]{font-size:var(--fl)!important}
-@media (max-width:600px){
+@media (max-width:699px){
   #guide,#duo,#quick{padding-left:6px;padding-right:6px}
   #dials{column-gap:8px!important}.fcyl button{width:30px!important;padding:6px 0}
   #duos{column-gap:10px!important}.duohd button{width:28px!important}
@@ -543,7 +540,7 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 #quick .qeye th,#quick .qeye td{padding-top:11px;padding-bottom:11px}#quick .qpage button{min-height:40px}
 #guide [data-g="B"] .fan{max-width:min(28vh,62vw)}#guide [data-g="VL"] .fan,#guide [data-g="VR"] .fan{max-width:min(20vh,36vw)}
 #duo .side{gap:9px;padding:9px 0}#duo .scale{margin-top:14px}#duos{row-gap:16px!important}
-@media (max-width:600px){#dials section:not([data-g="B"]) .fcyl{gap:2px}#dials section:not([data-g="B"]) .fcyl button{width:26px!important}#dials .fcyl input{padding-left:0;padding-right:0}}
+@media (max-width:699px){#dials section:not([data-g="B"]) .fcyl{gap:2px}#dials section:not([data-g="B"]) .fcyl button{width:26px!important}#dials .fcyl input{padding-left:0;padding-right:0}}
 /* one selection box around the title and its value */
 .pr.use{box-sizing:border-box;border:1.5px solid transparent;padding-top:4px!important;padding-bottom:2px!important}
 .pr.use.sel{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
@@ -1043,7 +1040,7 @@ function makeDial(g,title){
     d.axis=(90+line.dataset.line*15)%180||180;d.dirty=true;d.note='';draw(d);apply(d);
   };
   const svg=box.querySelector('svg');
-  new ResizeObserver(()=>{const w=svg.clientWidth;if(w)svg.style.setProperty('--fan',14*400/w+'px')}).observe(svg);
+  new ResizeObserver(()=>{const w=svg.clientWidth;if(w)svg.style.setProperty('--fan',11.2*400/w+'px')}).observe(svg);
   svg.addEventListener('click',choose);
   svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')choose(e)});
   // plus cyl in 0.25 steps, 0 to 4.00
