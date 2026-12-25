@@ -512,6 +512,8 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 #pad .padhd{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;padding-bottom:4px}
 #pad .padhd:active{cursor:grabbing}
 #pad .padhd::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+/* fan chart, duochrome, quick chart and analyzer: one height, 10% taller than before (70.55 x 1.1) */
+#guide,#duo,#quick,#anDlg{height:calc(77.6dvh/.75);max-height:calc(77.6dvh/.75)}
 /* vector analyzer */
 #anX{float:right;min-width:44px;min-height:44px}
 #anDlg h2{margin:0 0 6px}
@@ -548,6 +550,23 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 .duoin input,.fcyl input{flex:0 0 auto!important;width:min(7.5em,100%)!important;box-sizing:border-box;min-height:38px;text-align:center;background:var(--bg)}
 .fcyl{max-width:none!important;justify-content:center;margin:6px auto 4px!important}
 @media (max-width:699px){#dials>section,#duos>.duo{padding:8px}}
+/* duochrome charts at double height (was 89px) */
+#duo .side{height:178px;padding:0;gap:0;align-content:space-evenly}
+/* - value + under each fan chart and duochrome */
+.duoin.fcyl,#dials .fcyl{display:flex;flex-wrap:nowrap;gap:4px!important}
+#duo .fcyl button,#guide .fcyl button{flex:0 0 34px;width:34px!important;min-height:38px;padding:0;background:var(--bg);font-size:var(--fl)!important;font-weight:700}
+#duo .fcyl input,#guide .fcyl input{flex:0 1 7.5em!important;width:0!important;min-width:0;padding:4px 0!important;cursor:default}
+@media (max-width:699px){#duo .fcyl,#guide .fcyl{gap:2px!important}#duo .fcyl button,#guide .fcyl button{flex-basis:28px;width:28px!important}}
+/* current and new full Rx: one column per eye, below the charts */
+#guide .rxnow,#duo .rxnow{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px;margin-top:10px}
+.rxnow .card{min-width:0;margin:0;order:0!important;grid-column:auto!important;grid-row:auto!important}.rxnow .sub{text-align:center}
+/* plus and minus powers are always the same size: the red span takes the size of the text around it */
+span.neg:not(.ap){font-size:inherit!important}
+/* the chosen axis is marked by a red dot at each end of its line */
+.fan .mark{fill:#d81f26!important;stroke:none!important;opacity:1!important}
+/* number pad: the Rx sits in the middle, its label stays on the left */
+#pad .padrow{display:grid;grid-template-columns:5em minmax(0,1fr) 5em;text-align:center}
+#pad .padrow>span{text-align:left}
 </style>
 </head>
 <body>
@@ -623,7 +642,7 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 <dialog id="guide" aria-labelledby="gt">
   <button id="closeInfo" aria-label="Close">✕</button>
   <h2 id="gt">Which lines are darker?</h2>
-  <div id="dials"></div>
+  <div id="dials"></div><div class="rxnow two" aria-live="polite"></div>
   <div class="dialbar"><button id="hl">Highlight: on</button></div>
   <div class="viewbar"><button type="button" id="guideView"></button></div>
 <p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
@@ -656,9 +675,9 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 <p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
 </dialog>
 </main>
-<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin"><input id="duoB" aria-label="Both SE to balance" inputmode="text" autocomplete="off"></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin"><input id="duoVL" aria-label="Left SE to balance" inputmode="text" autocomplete="off"></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin"><input id="duoVR" aria-label="Right SE to balance" inputmode="text" autocomplete="off"></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="viewbar"><button type="button" id="duoView"></button></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
 <dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
-<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div id="anEyes"></div><div class="anopts"><button type="button" id="anClear">Clear new Rx</button></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div id="anEyes"></div><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
 <dialog id="pad" aria-label="Number pad"><div class="padhd" id="padTitle"></div><div class="padrows"><div class="padrow"><span>Current</span><b id="padCur"></b></div><div class="padrow typing"><span>Typing</span><output id="padVal" aria-live="polite"></output></div></div><div class="padkeys">
 <div class="k6 bar"><button type="button" class="t" data-k="down3" id="padDown3" aria-label="Decrease power by 3">−3.00</button><button type="button" class="t" data-k="down1" id="padDown1" aria-label="Decrease power by 1">−1.00</button><button type="button" class="t" data-k="down" id="padDown" aria-label="Decrease power">−0.25</button><button type="button" class="t" data-k="up" id="padUp" aria-label="Increase power">+0.25</button><button type="button" class="t" data-k="up1" id="padUp1" aria-label="Increase power by 1">+1.00</button><button type="button" class="t" data-k="up3" id="padUp3" aria-label="Increase power by 3">+3.00</button></div>
 <div class="k3 bar2"><button type="button" class="t" data-k="undo" id="padUndo">Undo</button><button type="button" class="t" data-k="redo" id="padRedo">Redo</button><button type="button" class="t" data-k="clear">Clear</button></div>
@@ -969,6 +988,19 @@ function calc(){
   });
   updateAdd(seSum,addManual===null?'Recommended':'Adjusted',pctA);
   drawQuick();
+  drawRxNow();
+}
+// Current and new full Rx inside the fan chart and duochrome: one column per eye, like the main page
+function drawRxNow(){
+  const mono=!$('mon').hidden,eyes=main.classList.contains('swapped')?['R','L']:['L','R'];
+  const red=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
+  const item=(label,rx)=>`<div class="pr"><div class="sub">${label}</div><div class="cur rec"><span>${rx}</span></div></div>`;
+  const cols=eyes.map(e=>{
+    const base=read(e),add=read(mono?'V'+e:'B'),err=base.err||add.err;
+    const full=err?null:{M:base.M+add.M,J0:base.J0+add.J0,J45:base.J45+add.J45};
+    return`<section class="card out eye-${e.toLowerCase()}"><h3>${e==='L'?'Left':'Right'}</h3>${err?`<p>${err}</p>`:item('Current Rx',red(toRx(base)))+item('New full Rx',red(toRx(full,true)))}</section>`;
+  }).join('');
+  document.querySelectorAll('.rxnow').forEach(box=>{box.innerHTML=cols});
 }
 
 const NEAR=3; // near demand, same at every age (33 cm)
@@ -1037,8 +1069,8 @@ function makeDial(g,title){
   let lines='',nums='';
   for(let i=0;i<12;i++)lines+=`<g class="ln" data-line="${i}" tabindex="0" role="button" aria-label="${lineName(i)}">${half(i*15)}${half(i*15+180)}</g>`;
   for(let i=0;i<24;i+=2){const t=i*Math.PI/12;nums+=`<text x="${200+181*Math.sin(t)}" y="${200-181*Math.cos(t)}">${hour(i)}</text>`}
-  const mark='<line class="mark" x1="200" y1="155" x2="200" y2="56"/><line class="mark" x1="200" y1="245" x2="200" y2="344"/>';
-  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="in fcyl"><input id="fc${g}" aria-label="${title} plus cyl" autocomplete="off" inputmode="decimal" placeholder="0.00"></div><button type="button" class="rst">Reset</button></div>`;
+  const mark='<circle class="mark" cx="200" cy="50" r="4.5"/><circle class="mark" cx="200" cy="350" r="4.5"/>';
+  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="fc${g}" data-nopad="1" readonly aria-label="${title} plus cyl" autocomplete="off" placeholder="0.00"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><button type="button" class="rst">Reset</button></div>`;
   box.dataset.g=g;
   const d={g,title,box,axis:null,cyl:null,sign:1,on:false,dirty:false,note:''};
   // A dial counts as done when its panel already has a cyl
@@ -1066,10 +1098,11 @@ function makeDial(g,title){
   new ResizeObserver(()=>{const w=svg.clientWidth;if(w)svg.style.setProperty('--fan',11.2*400/w+'px')}).observe(svg);
   svg.addEventListener('click',choose);
   svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')choose(e)});
-  // plus cyl in 0.25 steps, 0 to 4.00, typed on the number pad
+  // plus cyl in 0.25 steps, 0 to 4.00, with the - and + buttons
   const pick=v=>{wake(d);if(d.axis===null)d.axis=180;d.cyl=Math.min(4,Math.max(0,q(v)));d.dirty=true;draw(d);apply(d)};
   const inp=box.querySelector('.fcyl input');
   inp.addEventListener('change',()=>{const v=num(inp);if(inp.value.trim()&&isFinite(v))pick(v);else draw(d)});
+  box.querySelectorAll('.fcyl [data-nstep]').forEach(b=>b.addEventListener('click',()=>pick((d.cyl||0)+0.25*b.dataset.nstep)));
   return d;
 }
 // Tapping a shaded-out dial switches it on, exactly like tapping its name (Both / Left / Right)
@@ -1165,6 +1198,12 @@ $('duo').addEventListener('input',e=>{
 });
 $('duo').addEventListener('change',()=>drawDuo());
 $('duo').addEventListener('click',e=>{
+  const sb=e.target.closest('[data-nstep]');
+  if(sb){
+    const g=sb.closest('.duo').dataset.g,r=read(g);
+    if(!r.err){duoWake(g);setSE(g,duoSph(vecSE(g)+0.25*sb.dataset.nstep,r.c));drawDuo()}
+    return;
+  }
   const rb=e.target.closest('.duorst');
   if(rb){
     const g=rb.closest('.duo').dataset.g,st=duoState[g];
@@ -1245,6 +1284,7 @@ $('anBtn').onclick=()=>{
   drawAnalyzer();
 };
 $('anX').onclick=()=>$('anDlg').close();
+$('anCopy').onclick=()=>{['R','L'].forEach(e=>['s','c','a'].forEach(k=>{$('nw'+e+k).value=$('an'+e+k).value}));drawAnalyzer();paintNeg()};
 $('anClear').onclick=()=>{['R','L'].forEach(e=>['s','c','a'].forEach(k=>{$('nw'+e+k).value=''}));drawAnalyzer()};
 $('anDlg').addEventListener('input',drawAnalyzer);
 $('anDlg').addEventListener('change',e=>{
@@ -1254,7 +1294,7 @@ $('anDlg').addEventListener('change',e=>{
   if(isFinite(v))el.value=el.id.endsWith('a')?String(Math.min(180,Math.max(0,Math.round(v)))):(dioptre(q(v))||'0.00');
   drawAnalyzer();
 });
-const padNumeric=el=>!!el&&el.tagName==='INPUT'&&(el.type==='text')&&el.id!=='nm'&&el.id!=='ph';
+const padNumeric=el=>!!el&&el.tagName==='INPUT'&&(el.type==='text')&&el.id!=='nm'&&el.id!=='ph'&&!el.dataset.nopad;
 const padAxis=el=>el.dataset.kind==='a'||/^(?:[LRB]|V[LR]|M[LR]|an[LR]|nw[LR])a$/.test(el.id);
 const padUnsigned=el=>padAxis(el)||/^fc/.test(el.id);
 function markNumeric(){
