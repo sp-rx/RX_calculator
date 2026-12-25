@@ -238,10 +238,10 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   :root main section[data-group],:root main #bin{grid-template-columns:3.6em minmax(0,1fr)}
   .colB .pctbar{margin-top:0}
 }
-/* SCALE: --ui resizes the page and the contents of the pop-up windows and number pad together (the windows keep their screen size). 1 is the calibrated layout; 1.1 is 10% bigger, 0.9 is 10% smaller.
-   --k is the underlying factor worked out from it, so leave --k alone */
+/* ZOOM: change --ui only. 1 is the calibrated layout, 0.9 is zoomed out 10% with space left and right, aligned middle top.
+   The pop-up windows and number pad shrink by the same amount */
 :root{--ui:.8;--k:calc(.75 * var(--ui))}
-main{width:calc(97.5% / var(--k));margin-left:calc((100% - 97.5% / var(--k)) / 2);transform:scale(var(--k));transform-origin:top center}
+main{width:130%;margin-left:-15%;transform:scale(var(--k));transform-origin:top center}
 .agebar{grid-template-columns:auto minmax(80px,1fr) auto}
 /* Final (full) is for the practitioner: small and quiet */
 .pr.full{margin-top:4px!important;opacity:.75}
@@ -477,10 +477,10 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.side span:first-child,.qnote{font-
   :root main [data-group="B"] .in .ap,:root main [data-group]:not([data-group="B"]) .in .ap{flex-basis:44px;width:44px}
 }
 /* all prompt windows and the number pad are scaled exactly like the page (transform, not zoom: iPad Safari sizes zoomed windows wrongly).
-   Widths and heights are written as visual size / --k, and the window is centred before scaling */
-dialog{position:fixed;left:50%;top:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%) scale(var(--k));transform-origin:center;width:calc(92vw/var(--k));max-width:calc(92vw/var(--k));max-height:calc(96vh/var(--k))}
-#manRx{width:calc(min(79.9vw,697px)/var(--k))}
-#guide,#duo,#quick,#curRx,#anDlg{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/var(--k));max-width:calc(72.25vw/var(--k));height:calc(93.3dvh/var(--k));max-height:calc(93.3dvh/var(--k));overflow:auto}
+   Widths and heights are written as size at --ui 1 / .75, and the window is centred before scaling */
+dialog{position:fixed;left:50%;top:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%) scale(var(--k));transform-origin:center;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
+#manRx{width:calc(min(79.9vw,697px)/.75)}
+#guide,#duo,#quick,#curRx,#anDlg{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(93.3dvh/.75);max-height:calc(93.3dvh/.75);overflow:auto}
 #curRx{--dp:12px 16px}#curRx h2{margin:0 0 6px}
 .swapbtn,#swapV{min-height:38px;font-weight:700}
 .swapbtn{display:block;margin:0 auto 8px;padding:6px 18px;background:var(--bg)}
@@ -516,7 +516,7 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 #pad .padhd:active{cursor:grabbing}
 #pad .padhd::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
 /* fan chart, duochrome, quick chart and analyzer: one height (96% of the screen, the most that fits) */
-#guide,#duo,#quick,#anDlg{height:calc(96dvh/var(--k));max-height:calc(96dvh/var(--k))}
+#guide,#duo,#quick,#anDlg{height:calc(96dvh/.75);max-height:calc(96dvh/.75)}
 /* vector analyzer */
 #anX{float:right;min-width:44px;min-height:44px}
 #anDlg h2{margin:0 0 6px}
@@ -573,10 +573,13 @@ span.neg:not(.ap){font-size:inherit!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* iPad only treats an area as tappable when it has a pointer cursor */
 dialog{cursor:pointer}.dlgin{cursor:auto}
-/* one clear close button on every window and the number pad: 44px on screen at any --ui */
-dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #padX#padX{position:sticky;top:6px;float:right;z-index:20;width:calc(44px / var(--k));height:calc(44px / var(--k));min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--card);font-size:calc(20px / var(--k))!important;font-weight:700;line-height:1;cursor:pointer}
-dialog #padX#padX{position:absolute;right:8px;top:8px}
-#pad .padhd{min-height:calc(44px / var(--k));padding:0 calc(48px / var(--k))}
+/* one Close button on every window and the number pad: a full-width bar at the bottom, 44px high on screen at any --ui */
+dialog[open]{display:flex;flex-direction:column}
+dialog[open]{overflow:hidden!important}
+dialog .dlgin{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.dlgfoot{display:flex;flex:none;padding:8px;cursor:auto}
+dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #padX#padX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
+.dlgin:focus{outline:none}
 </style>
 </head>
 <body>
@@ -655,7 +658,6 @@ dialog #padX#padX{position:absolute;right:8px;top:8px}
   <div id="dials"></div><div class="rxnow two" aria-live="polite"></div>
   <div class="dialbar"><button id="hl">Highlight: on</button></div>
   <div class="viewbar"><button type="button" id="guideView"></button></div>
-<p class="dlgnote">*Tap ✕ to close this window.</p>
 </dialog>
 <dialog id="curRx" aria-labelledby="curT">
   <button type="button" id="curX" aria-label="Close">✕</button>
@@ -669,7 +671,6 @@ dialog #padX#padX{position:absolute;right:8px;top:8px}
 
 <div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
 </div>
-<p class="dlgnote">*Tap ✕ to close this window.</p>
 </dialog>
 <dialog id="manRx" aria-labelledby="manT">
   <button type="button" id="manX" aria-label="Close">✕</button>
@@ -682,12 +683,11 @@ dialog #padX#padX{position:absolute;right:8px;top:8px}
 
 <div class="addbar"><label for="addM">Add (D)</label><div class="in"><input id="addM" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
 </div>
-<p class="dlgnote">*Tap ✕ to close this window.</p>
 </dialog>
 </main>
-<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div><p class="dlgnote">*Tap ✕ to close this window.</p></dialog>
-<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><p class="dlgnote">*Tap ✕ to close this window.</p></dialog>
-<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div id="anEyes"></div><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button></div><p class="dlgnote">*Tap ✕ to close this window.</p></dialog>
+<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
+<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div></dialog>
+<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div id="anEyes"></div><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button></div></dialog>
 <dialog id="pad" aria-label="Number pad"><button type="button" id="padX" aria-label="Close">✕</button><div class="padhd" id="padTitle"></div><div class="padrows"><div class="padrow"><span>Current</span><b id="padCur"></b></div><div class="padrow typing"><span>Typing</span><output id="padVal" aria-live="polite"></output></div></div><div class="padkeys">
 <div class="k6 bar"><button type="button" class="t" data-k="down3" id="padDown3" aria-label="Decrease power by 3">−3.00</button><button type="button" class="t" data-k="down1" id="padDown1" aria-label="Decrease power by 1">−1.00</button><button type="button" class="t" data-k="down" id="padDown" aria-label="Decrease power">−0.25</button><button type="button" class="t" data-k="up" id="padUp" aria-label="Increase power">+0.25</button><button type="button" class="t" data-k="up1" id="padUp1" aria-label="Increase power by 1">+1.00</button><button type="button" class="t" data-k="up3" id="padUp3" aria-label="Increase power by 3">+3.00</button></div>
 <div class="k3 bar2"><button type="button" class="t" data-k="undo" id="padUndo">Undo</button><button type="button" class="t" data-k="redo" id="padRedo">Redo</button><button type="button" class="t" data-k="clear">Clear</button></div>
@@ -1423,7 +1423,7 @@ $('pad').addEventListener('close',()=>{
   el.dispatchEvent(new Event('change',{bubbles:true}));
 });
 document.querySelectorAll('dialog').forEach(d=>{
-  const box=document.createElement('div');box.className='dlgin';
+  const box=document.createElement('div');box.className='dlgin';box.tabIndex=-1;box.autofocus=true; // opening a window focuses the window, not its first field
   while(d.firstChild)box.appendChild(d.firstChild);
   d.appendChild(box);
   let down=false;
@@ -1440,6 +1440,8 @@ document.querySelectorAll('dialog').forEach(d=>{
     tap=null;
   });
 });
+// Close has its own footer under the scrolling contents (not sticky: iPad Safari misplaces sticky items in a scaled window)
+['closeInfo','curX','manX','duoX','quickX','anX','padX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^[LR][sca]$/.test(id);
