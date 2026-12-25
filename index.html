@@ -415,7 +415,7 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 /* The whole page uses two text sizes: --fs for everything, --fl for what matters most */
 :root{--fs:11.2px;--fl:15.2px}
 *,*::before,*::after{font-size:var(--fs)!important}
-h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button,.side span:first-child,.qnote{font-size:var(--fl)!important}
+h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.side span:first-child,.qnote{font-size:var(--fl)!important}
 .inse,.inse *,.mute,.pr.use.dim .cur,.pr.use.dim .cur *{font-size:var(--fs)!important}
 .fan{overflow:visible}
 .fan text{font-size:var(--fan,17px)!important}
@@ -477,10 +477,77 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.in button[data-step],.duohd button
 /* all prompt windows use the same 0.75 zoom as the page, and one size (visual 72% wide, 71% high) */
 dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
 #manRx{width:calc(min(79.9vw,697px)/.75)}
-#guide,#duo,#quick,#curRx{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(70.55dvh/.75);max-height:calc(70.55dvh/.75);overflow:auto}
+#guide,#duo,#quick,#curRx,#anDlg{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(70.55dvh/.75);max-height:calc(70.55dvh/.75);overflow:auto}
 #curRx{--dp:12px 16px}#curRx h2{margin:0 0 6px}
 .swapbtn,#swapV{min-height:38px;font-weight:700}
 .swapbtn{display:block;margin:0 auto 8px;padding:6px 18px;background:var(--bg)}
+/* number boxes behave like buttons */
+input[readonly]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;user-select:none}
+/* number pad */
+#pad{--dp:12px 14px;width:calc(clamp(260px,50vw,92vw)/.75);max-width:calc(92vw/.75);height:fit-content!important;min-height:0;max-height:none;overflow:visible;margin:auto}
+#pad .padhd{text-align:center;color:var(--mute);min-height:1.4em}
+.padrows{display:grid;gap:4px;margin:4px 0 8px}
+.padrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;padding:6px 10px;color:var(--mute)}
+.padrow b,.padrow output{font-weight:700;color:var(--ink)}
+.padrow.typing{background:var(--bg)}
+.padrow b.neg,.padrow output.neg{color:var(--neg)}
+/* the one place that uses a bigger size: the two prescriptions at the top of the pad */
+.padrow{padding:8px 12px}
+.padrow b,.padrow output{font-size:23px!important;line-height:1.15}
+.padkeys button.t{font-weight:700}
+.padkeys{display:grid;gap:6px}
+.padkeys div{display:grid;gap:6px}
+.padkeys .k6{grid-template-columns:repeat(6,1fr)}
+.padkeys .k3{grid-template-columns:repeat(3,1fr)}
+.padkeys .k6.bar button{min-height:52px;padding-left:0;padding-right:0;font-size:var(--fl)!important;font-weight:700;white-space:nowrap}
+.padkeys .bar2 button{min-height:44px}
+.padkeys button{min-height:48px;border-radius:12px;background:var(--bg);font-weight:700;touch-action:manipulation}
+.padkeys .k4 button,.padkeys .k2 button{min-height:42px}
+.padkeys button:disabled{opacity:.3}
+.padkeys button:active{background:var(--line)}
+/* the box being typed into is highlighted, and the pad leaves the page visible */
+input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 28%,transparent)!important;background:#fff!important;position:relative;z-index:2}
+#pad::backdrop{background:transparent}
+#pad{box-shadow:0 10px 34px rgba(0,0,0,.35)}
+#pad .padhd{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;padding-bottom:4px}
+#pad .padhd:active{cursor:grabbing}
+#pad .padhd::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
+/* vector analyzer */
+#anX{float:right;min-width:44px;min-height:44px}
+#anDlg h2{margin:0 0 6px}
+.anhint{color:var(--mute);margin:4px 0 8px!important}
+#anEyes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;clear:both}
+.ancard{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.ancard h3{margin:0 0 4px;text-align:center}
+.anrow{display:grid;grid-template-columns:3.8em repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin-top:6px}
+.ancap{font-weight:700;align-self:center;padding-top:16px}
+.anfld label{display:block;text-align:center;color:var(--mute);margin-bottom:2px}
+.anfld input{width:100%;box-sizing:border-box;text-align:center;min-height:38px;padding:4px 2px;background:var(--bg);border-radius:8px}
+.anout{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.ancapx{text-align:center;color:var(--mute)}
+.anmain,.anmain *{font-size:var(--fl)!important}
+.anmain{text-align:center;font-weight:700;margin:2px 0 4px}
+.anline{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.anline b{text-align:right}
+.anopts{margin:10px 0 0;text-align:center}.anopts button{min-height:38px;padding:4px 16px;background:var(--bg);font-weight:700}
+/* Plus Rx / Minus Rx sit above the numbers and decide the sign shown on every number key */
+/* every minus power is red: the minus step buttons and Minus Rx too */
+#pad:not([data-axis="1"]) .padkeys [data-k^="down"]{color:var(--neg)}
+/* Both / Left and Right in the duochrome and fan chart: one set shows, a button reveals the other */
+#duo.hideB .duo[data-g="B"],#duo.hideE .duo[data-g="VL"],#duo.hideE .duo[data-g="VR"],
+#guide.hideB #dials [data-g="B"],#guide.hideE #dials [data-g="VL"],#guide.hideE #dials [data-g="VR"]{display:none!important}
+.viewbar{display:flex;justify-content:center;margin:10px 0 0}.viewbar button{min-height:38px;padding:4px 18px;font-weight:700;background:var(--bg)}
+/* fan chart and duochrome: every chart sits in its own panel */
+#dials,#duos{gap:12px}
+#duos{gap:12px 12px!important}#dials{column-gap:12px!important}
+#dials>section,#duos>.duo{box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:12px;background:color-mix(in srgb,var(--bg) 40%,#fff);min-width:0}
+.duo{width:100%!important}
+#duos>.duo .duohd b{font-size:var(--fl)!important;min-width:0}
+.duoin{display:flex;justify-content:center;margin-top:10px}
+/* the number boxes under the charts are short, the same in both windows */
+.duoin input,.fcyl input{flex:0 0 auto!important;width:min(7.5em,100%)!important;box-sizing:border-box;min-height:38px;text-align:center;background:var(--bg)}
+.fcyl{max-width:none!important;justify-content:center;margin:6px auto 4px!important}
+@media (max-width:699px){#dials>section,#duos>.duo{padding:8px}}
 </style>
 </head>
 <body>
@@ -524,9 +591,9 @@ dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96
   <section class="card eye-r" data-group="VR"><h3>Right</h3></section>
 </div>
 </div>
-<div class="addbar"><label for="addV">Add (D)</label><div class="in"><input id="addV" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"><button type="button" data-step="-1" data-for="addV" aria-label="Decrease Add">−</button><button type="button" data-step="1" data-for="addV" aria-label="Increase Add">+</button><button type="button" class="stp" data-stp="addV" aria-label="Change step size for Add"></button></div><div id="addNote" class="sub" aria-live="polite"></div></div>
+<div class="addbar"><label for="addV">Add (D)</label><div class="in"><input id="addV" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div><div id="addNote" class="sub" aria-live="polite"></div></div>
 </div>
-<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="copy">Copy to both eyes</button><button id="swapV">⇄ Swap Left / Right</button></div>
+<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="anBtn">Analyzer</button><button id="copy">Copy to both eyes</button><button id="swapV">⇄ Swap Left / Right</button></div>
 
 </div>
 <div class="colB">
@@ -558,6 +625,7 @@ dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96
   <h2 id="gt">Which lines are darker?</h2>
   <div id="dials"></div>
   <div class="dialbar"><button id="hl">Highlight: on</button></div>
+  <div class="viewbar"><button type="button" id="guideView"></button></div>
 <p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
 </dialog>
 <dialog id="curRx" aria-labelledby="curT">
@@ -570,7 +638,7 @@ dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96
   <section class="card eye-r" data-group="R"><h3>Right</h3></section>
 </div>
 
-<div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"><button type="button" data-step="-1" data-for="addC" aria-label="Decrease Add">−</button><button type="button" data-step="1" data-for="addC" aria-label="Increase Add">+</button><button type="button" class="stp" data-stp="addC" aria-label="Change step size for Add"></button></div></div>
+<div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
 </div>
 <p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
 </dialog>
@@ -583,13 +651,18 @@ dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96
   <section class="card eye-r" data-group="MR"><h3>Right</h3></section>
 </div>
 
-<div class="addbar"><label for="addM">Add (D)</label><div class="in"><input id="addM" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"><button type="button" data-step="-1" data-for="addM" aria-label="Decrease Add">−</button><button type="button" data-step="1" data-for="addM" aria-label="Increase Add">+</button><button type="button" class="stp" data-stp="addM" aria-label="Change step size for Add"></button></div></div>
+<div class="addbar"><label for="addM">Add (D)</label><div class="in"><input id="addM" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
 </div>
 <p class="dlgnote">*Click anywhere outside the box to exit this window.</p>
 </dialog>
 </main>
-<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b><button type="button" data-d="-1" aria-label="Both minus">−</button><input id="duoB" aria-label="Both SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Both plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b><button type="button" data-d="-1" aria-label="Left minus">−</button><input id="duoVL" aria-label="Left SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Left plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b><button type="button" data-d="-1" aria-label="Right minus">−</button><input id="duoVR" aria-label="Right SE to balance" inputmode="text" autocomplete="off"><button type="button" data-d="1" aria-label="Right plus">+</button></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin"><input id="duoB" aria-label="Both SE to balance" inputmode="text" autocomplete="off"></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin"><input id="duoVL" aria-label="Left SE to balance" inputmode="text" autocomplete="off"></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin"><input id="duoVR" aria-label="Right SE to balance" inputmode="text" autocomplete="off"></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="viewbar"><button type="button" id="duoView"></button></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
 <dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div id="anEyes"></div><div class="anopts"><button type="button" id="anClear">Clear new Rx</button></div><p class="dlgnote">*Click anywhere outside the box to exit this window.</p></dialog>
+<dialog id="pad" aria-label="Number pad"><div class="padhd" id="padTitle"></div><div class="padrows"><div class="padrow"><span>Current</span><b id="padCur"></b></div><div class="padrow typing"><span>Typing</span><output id="padVal" aria-live="polite"></output></div></div><div class="padkeys">
+<div class="k6 bar"><button type="button" class="t" data-k="down3" id="padDown3" aria-label="Decrease power by 3">−3.00</button><button type="button" class="t" data-k="down1" id="padDown1" aria-label="Decrease power by 1">−1.00</button><button type="button" class="t" data-k="down" id="padDown" aria-label="Decrease power">−0.25</button><button type="button" class="t" data-k="up" id="padUp" aria-label="Increase power">+0.25</button><button type="button" class="t" data-k="up1" id="padUp1" aria-label="Increase power by 1">+1.00</button><button type="button" class="t" data-k="up3" id="padUp3" aria-label="Increase power by 3">+3.00</button></div>
+<div class="k3 bar2"><button type="button" class="t" data-k="undo" id="padUndo">Undo</button><button type="button" class="t" data-k="redo" id="padRedo">Redo</button><button type="button" class="t" data-k="clear">Clear</button></div>
+</div></dialog>
 <script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-group]').forEach(box=>{
@@ -598,8 +671,7 @@ document.querySelectorAll('[data-group]').forEach(box=>{
   h.insertAdjacentHTML('beforeend',`<button type="button" class="x" data-clear="${g}" aria-label="Clear ${h.textContent}">✕</button>`);
   [['s','Sph (D)','0.00'],['c','Cyl (D)','0.00'],['a','Axis (°)','0']].forEach(([k,name,ph])=>{
     const id=g+k;
-    const btn=(d,t,word)=>`<button type="button" data-step="${d}" data-for="${id}" aria-label="${word} ${name}">${t}</button>`;
-    box.insertAdjacentHTML('beforeend',`<label for="${id}">${name}</label><div class="in"><input id="${id}" data-kind="${k}" placeholder="${ph}" autocomplete="off" inputmode="${k==='a'?'numeric':'text'}">${btn(-1,'−','Decrease')}${btn(1,'+','Increase')}<button type="button" class="stp" data-stp="${id}" aria-label="Change step size for ${name}"></button></div>`);
+    box.insertAdjacentHTML('beforeend',`<label for="${id}">${name}</label><div class="in"><input id="${id}" data-kind="${k}" placeholder="${ph}" autocomplete="off" inputmode="none" readonly></div>`);
   });
   if(/^[BV]/.test(g))['s','c','a'].forEach(k=>$(g+k).parentNode.insertAdjacentHTML('beforeend',`<span class="ap" id="ap${g}${k}" title="Adjustment Rx">${k==='a'?'0':'0.00'}</span>`));
   box.insertAdjacentHTML('beforeend',`<div class="se" id="se${g}"></div>`);
@@ -612,7 +684,7 @@ const qTop={B:0,L:0,R:0}; // first power shown, per control set
 // Nearest fan chart line (every 15°): 90 reads 12–6, 180 reads 3–9
 const qLine=a=>lineName(Math.round(((a+90)%180)/15)%12);
 function qControls(g,who){
-  const one=(id,kind,name)=>`<div><label for="${id}">${name}</label><div class="in"><input id="${id}" data-kind="${kind}" autocomplete="off" inputmode="${kind==='a'?'numeric':'text'}"><button type="button" data-step="-1" data-for="${id}" aria-label="${who} decrease ${name}">−</button><button type="button" data-step="1" data-for="${id}" aria-label="${who} increase ${name}">+</button>${kind==='a'?'':`<button type="button" class="stp" data-stp="${id}" aria-label="${who} change step size for ${name}"></button>`}</div>${kind==='a'?`<p class="qnote" id="${id}n" aria-live="polite"></p>`:''}</div>`;
+  const one=(id,kind,name)=>`<div><label for="${id}">${name}</label><div class="in"><input id="${id}" data-kind="${kind}" autocomplete="off" inputmode="none" readonly></div>${kind==='a'?`<p class="qnote" id="${id}n" aria-live="polite"></p>`:''}</div>`;
   return one('q'+g+'a','a','Plus cyl axis (°)')+one('q'+g+'e','d','SE adjust (D)');
 }
 $('qBoth').innerHTML=qControls('B','Both');
@@ -842,12 +914,14 @@ function manRow(eye){
   else h='<span>'+rxText(r.s,r.c,r.a).replace(/−[\d.]+/g,'<span class="neg">$&</span>')+'</span> <span class="inse">'+seText(r.M)+'</span>';
   return `<div class="${useCls(eye,'manual')} manual" data-use="${eye}:manual"><div class="sub"><span class="lbl">Manual Rx</span></div><div class="cur manbtn">${h}${penBtn(eye)}</div></div>`;
 }
+// every number box with a minus value is red
+function paintNeg(){document.querySelectorAll('input:not([data-kind="a"])').forEach(i=>i.classList.toggle('neg',/^\s*[-−]/.test(i.value)))}
 function calc(){
   const{age,amp,lim}=ageLimit();
   $('ageVal').textContent=age;
   $('ageInfo').textContent=`(${sign(lim)} D)`;
   ['L','R','B','VL','VR','ML','MR'].forEach(g=>{const r=read(g);$('se'+g).innerHTML=r.err?'SE —':seText(r.M)});
-  document.querySelectorAll('input:not([data-kind="a"])').forEach(i=>i.classList.toggle('neg',/^\s*[-−]/.test(i.value)));
+  paintNeg();
   const mono=!$('mon').hidden;
   const sizes=['L','R'].map(e=>{const a=plusCyl(read(mono?'V'+e:'B'));return a.err?0:Math.abs(a.s)+0.48*Math.abs(a.c)}).filter(x=>x>0);
   const vvN=Number($('addV').value.trim().replace(',','.').replace('\u2212','-'));
@@ -964,7 +1038,7 @@ function makeDial(g,title){
   for(let i=0;i<12;i++)lines+=`<g class="ln" data-line="${i}" tabindex="0" role="button" aria-label="${lineName(i)}">${half(i*15)}${half(i*15+180)}</g>`;
   for(let i=0;i<24;i+=2){const t=i*Math.PI/12;nums+=`<text x="${200+181*Math.sin(t)}" y="${200-181*Math.cos(t)}">${hour(i)}</text>`}
   const mark='<line class="mark" x1="200" y1="155" x2="200" y2="56"/><line class="mark" x1="200" y1="245" x2="200" y2="344"/>';
-  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="in fcyl"><input id="fc${g}" aria-label="${title} plus cyl" autocomplete="off" inputmode="decimal" placeholder="0.00"><button type="button" data-fstep="-1" aria-label="${title} less cyl">−</button><button type="button" data-fstep="1" aria-label="${title} more cyl">+</button></div><button type="button" class="rst">Reset</button></div>`;
+  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="in fcyl"><input id="fc${g}" aria-label="${title} plus cyl" autocomplete="off" inputmode="decimal" placeholder="0.00"></div><button type="button" class="rst">Reset</button></div>`;
   box.dataset.g=g;
   const d={g,title,box,axis:null,cyl:null,sign:1,on:false,dirty:false,note:''};
   // A dial counts as done when its panel already has a cyl
@@ -992,11 +1066,10 @@ function makeDial(g,title){
   new ResizeObserver(()=>{const w=svg.clientWidth;if(w)svg.style.setProperty('--fan',11.2*400/w+'px')}).observe(svg);
   svg.addEventListener('click',choose);
   svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')choose(e)});
-  // plus cyl in 0.25 steps, 0 to 4.00
+  // plus cyl in 0.25 steps, 0 to 4.00, typed on the number pad
   const pick=v=>{wake(d);if(d.axis===null)d.axis=180;d.cyl=Math.min(4,Math.max(0,q(v)));d.dirty=true;draw(d);apply(d)};
   const inp=box.querySelector('.fcyl input');
   inp.addEventListener('change',()=>{const v=num(inp);if(inp.value.trim()&&isFinite(v))pick(v);else draw(d)});
-  box.querySelectorAll('[data-fstep]').forEach(b=>b.addEventListener('click',()=>pick((d.cyl||0)+Number(b.dataset.fstep)*0.25)));
   return d;
 }
 // Tapping a shaded-out dial switches it on, exactly like tapping its name (Both / Left / Right)
@@ -1022,12 +1095,33 @@ function draw(d){
   d.box.querySelector('.fcyl input').value=d.cyl===null?'':dioptre(d.cyl)||'0.00';
   d.box.querySelector('.picked').textContent=!d.on?'':d.note||(on?`${d.sign<0?'Plus eq. a':'A'}xis ${d.axis}${d.cyl===null?'':`, +${d.cyl.toFixed(2)}`}`:'Tap a line');
 }
+
+// Fan chart and duochrome open on the set that matches the page (Both when binocular, Left and Right when monocular);
+// the button reveals or hides the other set
+function openView(dlg,btn){
+  const mono=!$('mon').hidden;
+  dlg.dataset.primary=mono?'E':'B';
+  dlg.classList.toggle('hideB',mono);dlg.classList.toggle('hideE',!mono);
+  paintView(dlg,btn);
+}
+function paintView(dlg,btn){
+  const primaryB=dlg.dataset.primary==='B',shown=primaryB?!dlg.classList.contains('hideE'):!dlg.classList.contains('hideB');
+  btn.textContent=`${shown?'Hide':'Show'} ${primaryB?'Left / Right':'Both'}`;
+  btn.setAttribute('aria-pressed',shown);
+}
+function toggleView(dlg,btn){
+  dlg.classList.toggle(dlg.dataset.primary==='B'?'hideE':'hideB');
+  paintView(dlg,btn);
+}
+$('guideView').onclick=()=>toggleView($('guide'),$('guideView'));
+$('duoView').onclick=()=>toggleView($('duo'),$('duoView'));
 $('dialBtn').onclick=()=>{
   const eyes=[['VL','Left'],['VR','Right']];
   if(main.classList.contains('swapped'))eyes.reverse();
   dials=[['B','Both'],...eyes].map(([g,t])=>makeDial(g,t));
   $('dials').replaceChildren(...dials.map(d=>d.box));
   dials.forEach(draw);
+  openView($('guide'),$('guideView'));
   $('guide').showModal();
 };
 // Duochrome: the value is the SE of that vector; minus means the current Rx is clearer on red
@@ -1061,6 +1155,7 @@ $('duoBtn').onclick=()=>{
   // same left / right order as the fan chart
   const order=main.classList.contains('swapped')?['B','VR','VL']:['B','VL','VR'];
   order.forEach(g=>$('duos').append($('duos').querySelector(`.duo[data-g="${g}"]`)));
+  openView($('duo'),$('duoView'));
   drawDuo();$('duo').showModal();
 };
 $('duoX').onclick=()=>$('duo').close();
@@ -1068,6 +1163,7 @@ $('duo').addEventListener('input',e=>{
   const g=e.target.closest('.duo').dataset.g,t=e.target.value.trim().replace(',','.').replace('−','-'),v=Number(t),r=read(g);
   if(t!==''&&isFinite(v)&&!r.err){duoWake(g);setSE(g,duoSph(q(v),r.c));drawDuo(e.target)}
 });
+$('duo').addEventListener('change',()=>drawDuo());
 $('duo').addEventListener('click',e=>{
   const rb=e.target.closest('.duorst');
   if(rb){
@@ -1076,8 +1172,6 @@ $('duo').addEventListener('click',e=>{
     if(!r.err){st.on=false;setSE(g,duoSph(0,r.c));drawDuo()}
     return;
   }
-  const b=e.target.closest('[data-d]');
-  if(b){const g=b.closest('.duo').dataset.g;duoWake(g);setSE(g,(num($(g+'s'))||0)+Number(b.dataset.d)*0.25);drawDuo();return}
 });
 // Sph moves against half of the cyl to hold the SE, rounded to 0.25 toward more minus
 const comp=c=>Math.ceil(c*2-1e-6)/4;
@@ -1117,6 +1211,166 @@ document.addEventListener('click',e=>{
   used[k]=w;calc();
 });
 // Click or tap outside a window to close it (the press has to start outside too, so selecting text never closes it)
+// ---- Number pad: tap any number box to open it. Digits push in from the right (0.00, 2 gives 0.02, 5 gives 0.25),
+// + and - set the sign, Clear makes it zero, Undo goes back to what it was before the pad opened.
+// Tapping outside closes it and the box rounds like it always did when typed.
+// ---- Vector analyzer: new Rx compared with the current Rx, one eye at a time, as a power vector difference
+const AN_SIDE={R:'Right',L:'Left'},AN_FLD={s:'Sph (D)',c:'Cyl (D)',a:'Axis (°)'};
+function anRow(pre,e,cap){
+  return`<div class="anrow"><span class="ancap">${cap}</span>${['s','c','a'].map(k=>`<div class="anfld"><label for="${pre}${e}${k}">${AN_FLD[k].split(' ')[0]}</label><input id="${pre}${e}${k}" data-padtitle="${AN_SIDE[e]} · ${cap} ${AN_FLD[k]}" autocomplete="off" inputmode="none" readonly></div>`).join('')}</div>`;
+}
+$('anEyes').innerHTML=['R','L'].map(e=>`<section class="ancard" data-anz data-eye="${e}"><h3>${AN_SIDE[e]}</h3>${anRow('an',e,'Current')}${anRow('nw',e,'New')}<div class="anout" aria-live="polite"></div></section>`).join('');
+const anRed=x=>x.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
+function drawAnalyzer(){
+  if(!$('anDlg').open)return;
+  const first=main.classList.contains('swapped')?'R':'L',card=$('anEyes').querySelector(`[data-eye="${first}"]`);
+  if($('anEyes').firstElementChild!==card)$('anEyes').prepend(card);
+  document.querySelectorAll('#anEyes .ancard').forEach(card=>{
+    const e=card.dataset.eye,out=card.querySelector('.anout'),cur=read('an'+e),nw=read('nw'+e);
+    const msg=cur.err||nw.err||(['s','c','a'].every(k=>!$('nw'+e+k).value.trim())?'Key in the new Rx for this eye.':'');
+    if(msg){out.innerHTML=`<p class="anhint">${msg}</p>`;return}
+    const dM=nw.M-cur.M,d0=nw.J0-cur.J0,d45=nw.J45-cur.J45,astig=Math.hypot(d0,d45);
+    // the change written as an ordinary Rx (not rounded to 0.25)
+    const c=astig<0.005?0:-2*astig;
+    let a=180;
+    if(c){a=Math.atan2(d45,d0)*90/Math.PI;a=a<=0?a+180:a}
+    const s=dM-c/2;
+    out.innerHTML=`<div class="ancapx">Vector delta</div><div class="anmain">${anRed(rxText(s,c,a))}</div>`;
+  });
+}
+$('anBtn').onclick=()=>{
+  ['R','L'].forEach(e=>['s','c','a'].forEach(k=>{$('an'+e+k).value=$(e+k).value}));
+  paintNeg();
+  $('anDlg').showModal();
+  drawAnalyzer();
+};
+$('anX').onclick=()=>$('anDlg').close();
+$('anClear').onclick=()=>{['R','L'].forEach(e=>['s','c','a'].forEach(k=>{$('nw'+e+k).value=''}));drawAnalyzer()};
+$('anDlg').addEventListener('input',drawAnalyzer);
+$('anDlg').addEventListener('change',e=>{
+  const el=e.target;
+  if(!/^(an|nw)[RL][sca]$/.test(el.id)||!el.value.trim())return;
+  const v=num(el);
+  if(isFinite(v))el.value=el.id.endsWith('a')?String(Math.min(180,Math.max(0,Math.round(v)))):(dioptre(q(v))||'0.00');
+  drawAnalyzer();
+});
+const padNumeric=el=>!!el&&el.tagName==='INPUT'&&(el.type==='text')&&el.id!=='nm'&&el.id!=='ph';
+const padAxis=el=>el.dataset.kind==='a'||/^(?:[LRB]|V[LR]|M[LR]|an[LR]|nw[LR])a$/.test(el.id);
+const padUnsigned=el=>padAxis(el)||/^fc/.test(el.id);
+function markNumeric(){
+  document.querySelectorAll('input').forEach(el=>{
+    if(!padNumeric(el)||el.readOnly)return;
+    el.readOnly=true;el.inputMode='none';el.setAttribute('aria-haspopup','dialog');
+  });
+}
+markNumeric();
+new MutationObserver(markNumeric).observe(document.body,{childList:true,subtree:true});
+let padIn=null,padOrig='',padStep=0.25;
+let padHist=[],padPos=0; // every value the box has had since the pad opened: Undo and Redo walk along it one change at a time
+const padNum=s=>{const v=Number(String(s).trim().replace(',','.').replace('−','-'));return isFinite(v)?v:0};
+const padFmtV=(v,axis)=>axis?String(v):(v===0?'0.00':(v<0?'-':'')+Math.abs(v).toFixed(2));
+const padFmt=s=>(s.trim()===''?(padIn&&padAxis(padIn)?'0':'0.00'):s.trim()).replace('-','−');
+function padShow(){
+  const cur=padFmt(padOrig),now=padFmt(padIn.value);
+  $('padCur').textContent=cur;$('padVal').textContent=now;
+  // minus numbers are red, plus numbers stay black
+  $('padCur').classList.toggle('neg',cur.startsWith('−'));
+  $('padVal').classList.toggle('neg',now.startsWith('−'));
+  $('padUndo').disabled=padPos===0;
+  $('padRedo').disabled=padPos>=padHist.length-1;
+}
+function padWrite(text){padIn.value=text;padIn.dispatchEvent(new Event('input',{bubbles:true}))}
+function padGo(i){padPos=i;padWrite(padHist[i]);padShow()}
+function padChange(text){
+  if(text===padIn.value)return;
+  padHist.length=padPos+1;padHist.push(text);padPos=padHist.length-1; // a new change drops anything that could have been redone
+  padWrite(text);padShow();
+}
+function openPad(el){
+  padIn=el;padOrig=el.value;padHist=[padOrig];padPos=0;
+  const grp=el.closest('.qeye')?.querySelector('h3')?.firstChild?.textContent||(el.closest('#qBoth')?'Both':'')||el.closest('[data-group]')?.querySelector('h3')?.firstChild?.textContent||el.closest('.duo')?.querySelector('b')?.textContent||'';
+  const lab=document.querySelector(`label[for="${el.id}"]`)?.textContent;
+  $('padTitle').textContent=el.dataset.padtitle||(lab?[grp,lab].filter(Boolean).join(' · '):(el.getAttribute('aria-label')||''));
+  const ax=padAxis(el);
+  padStep=ax?(/^q.a$/.test(el.id)?15:(isEye(el.id)&&lens==='cl'?10:5)):0.25;
+  $('pad').dataset.axis=ax?'1':'';
+  $('padDown').textContent=ax?`−${padStep}°`:'−0.25';$('padUp').textContent=ax?`+${padStep}°`:'+0.25';
+  $('padDown1').textContent=ax?'−30°':'−1.00';$('padUp1').textContent=ax?'+30°':'+1.00';
+  $('padDown3').textContent=ax?'−90°':'−3.00';$('padUp3').textContent=ax?'+90°':'+3.00';
+  padShow();
+  el.classList.add('padfocus');
+  // bring the box into view first, then open the pad on whichever side has room
+  const R0=el.getBoundingClientRect();
+  if(R0.top<0||R0.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:'instant'});
+  $('pad').showModal();
+  placePad(el);
+}
+// visual position = origin + css value * scale (the windows are zoomed, so this is measured rather than assumed)
+let padCal={ox:0,oy:0,sx:1,sy:1};
+function padMove(left,top){
+  const d=$('pad'),w=d.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+  left=Math.min(Math.max(left,4),Math.max(4,vw-w.width-4));top=Math.min(Math.max(top,4),Math.max(4,vh-w.height-4));
+  d.style.left=(left-padCal.ox)/padCal.sx+'px';d.style.top=(top-padCal.oy)/padCal.sy+'px';
+}
+function placePad(el){
+  const d=$('pad');
+  d.style.inset='auto';d.style.margin='0';
+  d.style.left='0px';d.style.top='0px';
+  const a=d.getBoundingClientRect();
+  d.style.left='100px';d.style.top='100px';
+  const b=d.getBoundingClientRect();
+  padCal={ox:a.left,oy:a.top,sx:(b.left-a.left)/100||1,sy:(b.top-a.top)/100||1};
+  const w=b.width,h=b.height,vw=innerWidth,vh=innerHeight,R=el.getBoundingClientRect(),gap=10;
+  let top;
+  if(R.bottom+gap+h<=vh-4)top=R.bottom+gap;                 // room underneath
+  else if(R.top-gap-h>=4)top=R.top-gap-h;                   // room above
+  else top=(vh-R.bottom>R.top)?vh-h-4:4;                    // tight: take the roomier side, it can be dragged
+  padMove(R.left+R.width/2-w/2,top);
+}
+// drag the pad by its header
+let padDrag=null;
+$('pad').addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.padhd'))return;
+  const r=$('pad').getBoundingClientRect();
+  padDrag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};
+  $('padTitle').setPointerCapture(e.pointerId);e.preventDefault();
+});
+$('pad').addEventListener('pointermove',e=>{if(padDrag)padMove(padDrag.left+e.clientX-padDrag.x,padDrag.top+e.clientY-padDrag.y)});
+['pointerup','pointercancel'].forEach(n=>$('pad').addEventListener(n,()=>{padDrag=null}));
+document.addEventListener('click',e=>{
+  const el=e.target.closest('input');
+  if(padNumeric(el)){e.preventDefault();openPad(el)}
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&padNumeric(e.target)){e.preventDefault();openPad(e.target)}
+});
+$('pad').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');
+  if(!b||!padIn||b.disabled)return;
+  const k=b.dataset.k,ax=padAxis(padIn);
+  if(k==='undo'){if(padPos>0)padGo(padPos-1);return}
+  if(k==='redo'){if(padPos<padHist.length-1)padGo(padPos+1);return}
+  if(k==='clear'){padChange(ax?'0':'0.00');return}
+  const m=/^(up|down)(\d?)$/.exec(k);
+  if(!m)return;
+  const dir=m[1]==='up'?1:-1,big=m[2],cur=padNum(padIn.value);
+  if(ax){
+    const by=big==='1'?30:big==='3'?90:padStep;
+    padChange(String(((Math.round(cur)+dir*by-1)%180+180)%180+1));
+  }else{
+    const by=big==='1'?1:big==='3'?3:0.25;
+    let v=Math.round(cur*4)/4+dir*by;
+    if(padUnsigned(padIn))v=Math.max(0,v);
+    padChange(padFmtV(Math.max(-99.99,Math.min(99.99,v))));
+  }
+});
+$('pad').addEventListener('close',()=>{
+  const el=padIn;padIn=null;padDrag=null;
+  if(el)el.classList.remove('padfocus');
+  if(!el||el.value===padOrig)return;
+  if(padAxis(el)&&num(el)>180)el.value='180';
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+});
 document.querySelectorAll('dialog').forEach(d=>{
   const box=document.createElement('div');box.className='dlgin';
   while(d.firstChild)box.appendChild(d.firstChild);
@@ -1128,35 +1382,6 @@ document.querySelectorAll('dialog').forEach(d=>{
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^[LR][sca]$/.test(id);
-const steps={};
-function stepVal(id){
-  const k=id.slice(-1),i=steps[id]?1:0;
-  if(/^q.a$/.test(id))return 15;
-  if(k==='a')return(lens==='cl'&&isEye(id)?[10,30]:[5,30])[i];
-  return[0.25,1][i];
-}
-function refreshSteps(){
-  document.querySelectorAll('.stp').forEach(b=>{
-    const id=b.dataset.stp,v=stepVal(id);
-    b.textContent=id.slice(-1)==='a'?v+'°':v.toFixed(2);
-  });
-}
-document.addEventListener('click',e=>{
-  const st=e.target.closest('[data-stp]');
-  if(st){const id=st.dataset.stp;steps[id]=!steps[id];refreshSteps();return}
-  const b=e.target.closest('[data-step]');
-  if(!b)return;
-  const id=b.dataset.for,el=$(id),d=Number(b.dataset.step),v=num(el)||0,k=el.dataset.kind;
-  if(k==='a'){
-    const stp=stepVal(id),a=el.value.trim()===''?(d>0?stp:180):(/^q.a$/.test(id)?q15(v):v)+d*stp;
-    el.value=((a-1)%180+180)%180+1;
-    delete el.dataset.dial;
-  }else if(k==='c'&&lens==='cl'&&isEye(id)){
-    const m=stepCylCL(Math.abs(v),-d*stepVal(id));
-    el.value=m?dioptre(-m):'0.00';
-  }else el.value=dioptre(q(v)+d*stepVal(id));
-  calc();
-});
 document.addEventListener('change',e=>{
   const el=e.target,k=el.dataset.kind;
   if(!k||el.value.trim()===''||!isFinite(num(el)))return;
@@ -1174,9 +1399,9 @@ $('pct').addEventListener('input',()=>{farManual=Math.min(Number($('pct').value)
 $('pctAuto').onclick=()=>{farManual=null;calc()};
 $('pctA').addEventListener('input',()=>{addManual=Math.min(Number($('pctA').value)*0.125,addMax);calc()});
 $('pctAutoA').onclick=()=>{addManual=null;calc()};
-// Left eye starts on the left; Order swaps them
+// Right eye starts first (on the left); Order swaps them
 const main=document.querySelector('main');
-let rightFirst=false;
+let rightFirst=true;
 function applyOrder(){
   main.classList.toggle('swapped',rightFirst);
   $('swap').textContent=`Order: ${rightFirst?'Right | Left':'Left | Right'}`;
@@ -1189,6 +1414,7 @@ $('cylForm').onclick=()=>{
   showCyl();calc();
 };
 $('swap').onclick=()=>{rightFirst=!rightFirst;applyOrder()};
+applyOrder();
 $('clear').onclick=()=>{
   document.querySelectorAll('input:not([type=radio]):not([type=range])').forEach(i=>i.value='');
   $('age').value=30;farManual=null;addManual=null;used.L=used.R=used.A='calc';
@@ -1266,7 +1492,6 @@ function showLens(){
   const SPEC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="3.6"/><circle cx="17.5" cy="14" r="3.6"/><path d="M10.1 13.2c1.2-.8 2.6-.8 3.8 0"/><path d="M3 14.2 4.6 7M21 14.2 19.4 7"/></svg>',CL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',tip=lens==='cl'?'Contact lens Rx (tap for glasses)':'Glasses Rx (tap for contact lens)';
   $('lensBtn').innerHTML=(lens==='cl'?CL+'<span>CL</span>':SPEC+'<span>Spec</span>');
   $('lensBtn').setAttribute('aria-label',tip);$('lensBtn').title=tip;
-  refreshSteps();
 }
 let skipSync=false;
 // Whatever you edit, the other mode is recalculated from it (vectors are shared)
@@ -1311,9 +1536,9 @@ applyForm();
 calc();
 
 ['click','change','input'].forEach(type=>document.addEventListener(type,e=>{
-  const el=e.target.closest('#quick [data-step], #quick input:not([type=radio])');
+  const el=e.target.closest('#quick input:not([type=radio])');
   if(!el)return;
-  const k=(el.dataset.for||el.id)[1];
+  const k=el.id[1];
   if(qSend(k)){calc();syncOther()}
 }));
 $('clear').addEventListener('click',()=>{qSel.B=qSel.L=qSel.R=null;qTop.B=qTop.L=qTop.R=0;qFor=''});
