@@ -239,7 +239,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   .colB .pctbar{margin-top:0}
 }
 /* zoom out: change 0.75 to resize the whole page; width 130% is the 30% wider layout, kept centred */
-main{width:130%;margin-left:-15%;transform:scale(0.65);transform-origin:top center}
+main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top center}
 .agebar{grid-template-columns:auto minmax(80px,1fr) auto}
 /* Final (full) is for the practitioner: small and quiet */
 .pr.full{margin-top:4px!important;opacity:.75}
@@ -474,8 +474,9 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.side span:first-child,.qnote{font-
   :root main [data-group="B"] .in .stp,:root main [data-group]:not([data-group="B"]) .in .stp{min-width:42px}
   :root main [data-group="B"] .in .ap,:root main [data-group]:not([data-group="B"]) .in .ap{flex-basis:44px;width:44px}
 }
-/* all prompt windows use the same 0.75 zoom as the page, and one size (visual 72% wide, 71% high) */
-dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
+/* all prompt windows and the number pad are scaled exactly like the page (transform, not zoom: iPad Safari sizes zoomed windows wrongly).
+   Widths and heights are written as visual size / .75, and the window is centred before scaling */
+dialog{position:fixed;left:50%;top:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%) scale(.75);transform-origin:center;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
 #manRx{width:calc(min(79.9vw,697px)/.75)}
 #guide,#duo,#quick,#curRx,#anDlg{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(70.55dvh/.75);max-height:calc(70.55dvh/.75);overflow:auto}
 #curRx{--dp:12px 16px}#curRx h2{margin:0 0 6px}
@@ -484,7 +485,7 @@ dialog{zoom:.75;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96
 /* number boxes behave like buttons */
 input[readonly]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;user-select:none}
 /* number pad */
-#pad{--dp:12px 14px;width:calc(clamp(260px,50vw,92vw)/.75);max-width:calc(92vw/.75);height:fit-content!important;min-height:0;max-height:none;overflow:visible;margin:auto}
+#pad{--dp:12px 14px;width:calc(clamp(260px,50vw,92vw)/.75);max-width:calc(92vw/.75);height:fit-content!important;min-height:0;max-height:none;overflow:visible;transform-origin:0 0}
 #pad .padhd{text-align:center;color:var(--mute);min-height:1.4em}
 .padrows{display:grid;gap:4px;margin:4px 0 8px}
 .padrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;padding:6px 10px;color:var(--mute)}
@@ -567,6 +568,7 @@ span.neg:not(.ap){font-size:inherit!important}
 /* number pad: the Rx sits in the middle, its label stays on the left */
 #pad .padrow{display:grid;grid-template-columns:5em minmax(0,1fr) 5em;text-align:center}
 #pad .padrow>span{text-align:left}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 </head>
 <body>
@@ -1354,7 +1356,7 @@ function padMove(left,top){
 }
 function placePad(el){
   const d=$('pad');
-  d.style.inset='auto';d.style.margin='0';
+  d.style.inset='auto';d.style.margin='0';d.style.transform='scale(.75)';
   d.style.left='0px';d.style.top='0px';
   const a=d.getBoundingClientRect();
   d.style.left='100px';d.style.top='100px';
