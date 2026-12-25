@@ -238,8 +238,10 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
   :root main section[data-group],:root main #bin{grid-template-columns:3.6em minmax(0,1fr)}
   .colB .pctbar{margin-top:0}
 }
-/* zoom out: change 0.75 to resize the whole page; width 130% is the 30% wider layout, kept centred */
-main{width:130%;margin-left:-15%;transform:scale(0.75);transform-origin:top center}
+/* SCALE: --ui resizes the page and the contents of the pop-up windows and number pad together (the windows keep their screen size). 1 is the calibrated layout; 1.1 is 10% bigger, 0.9 is 10% smaller.
+   --k is the underlying factor worked out from it, so leave --k alone */
+:root{--ui:1;--k:calc(.75 * var(--ui))}
+main{width:calc(97.5% / var(--k));margin-left:calc((100% - 97.5% / var(--k)) / 2);transform:scale(var(--k));transform-origin:top center}
 .agebar{grid-template-columns:auto minmax(80px,1fr) auto}
 /* Final (full) is for the practitioner: small and quiet */
 .pr.full{margin-top:4px!important;opacity:.75}
@@ -475,10 +477,10 @@ h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.side span:first-child,.qnote{font-
   :root main [data-group="B"] .in .ap,:root main [data-group]:not([data-group="B"]) .in .ap{flex-basis:44px;width:44px}
 }
 /* all prompt windows and the number pad are scaled exactly like the page (transform, not zoom: iPad Safari sizes zoomed windows wrongly).
-   Widths and heights are written as visual size / .75, and the window is centred before scaling */
-dialog{position:fixed;left:50%;top:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%) scale(.75);transform-origin:center;width:calc(92vw/.75);max-width:calc(92vw/.75);max-height:calc(96vh/.75)}
-#manRx{width:calc(min(79.9vw,697px)/.75)}
-#guide,#duo,#quick,#curRx,#anDlg{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/.75);max-width:calc(72.25vw/.75);height:calc(70.55dvh/.75);max-height:calc(70.55dvh/.75);overflow:auto}
+   Widths and heights are written as visual size / --k, and the window is centred before scaling */
+dialog{position:fixed;left:50%;top:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%) scale(var(--k));transform-origin:center;width:calc(92vw/var(--k));max-width:calc(92vw/var(--k));max-height:calc(96vh/var(--k))}
+#manRx{width:calc(min(79.9vw,697px)/var(--k))}
+#guide,#duo,#quick,#curRx,#anDlg{box-sizing:border-box;width:calc(min(72.25vw,688.5px)/var(--k));max-width:calc(72.25vw/var(--k));height:calc(81.1dvh/var(--k));max-height:calc(81.1dvh/var(--k));overflow:auto}
 #curRx{--dp:12px 16px}#curRx h2{margin:0 0 6px}
 .swapbtn,#swapV{min-height:38px;font-weight:700}
 .swapbtn{display:block;margin:0 auto 8px;padding:6px 18px;background:var(--bg)}
@@ -513,8 +515,8 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 #pad .padhd{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;padding-bottom:4px}
 #pad .padhd:active{cursor:grabbing}
 #pad .padhd::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 6px}
-/* fan chart, duochrome, quick chart and analyzer: one height, 10% taller than before (70.55 x 1.1) */
-#guide,#duo,#quick,#anDlg{height:calc(77.6dvh/.75);max-height:calc(77.6dvh/.75)}
+/* fan chart, duochrome, quick chart and analyzer: one height (89.2% of the screen) */
+#guide,#duo,#quick,#anDlg{height:calc(89.2dvh/var(--k));max-height:calc(89.2dvh/var(--k))}
 /* vector analyzer */
 #anX{float:right;min-width:44px;min-height:44px}
 #anDlg h2{margin:0 0 6px}
@@ -569,6 +571,8 @@ span.neg:not(.ap){font-size:inherit!important}
 #pad .padrow{display:grid;grid-template-columns:5em minmax(0,1fr) 5em;text-align:center}
 #pad .padrow>span{text-align:left}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* iPad only treats an area as tappable when it has a pointer cursor */
+dialog{cursor:pointer}.dlgin{cursor:auto}
 </style>
 </head>
 <body>
@@ -1356,7 +1360,7 @@ function padMove(left,top){
 }
 function placePad(el){
   const d=$('pad');
-  d.style.inset='auto';d.style.margin='0';d.style.transform='scale(.75)';
+  d.style.inset='auto';d.style.margin='0';d.style.transform='scale(var(--k))';
   d.style.left='0px';d.style.top='0px';
   const a=d.getBoundingClientRect();
   d.style.left='100px';d.style.top='100px';
@@ -1420,6 +1424,16 @@ document.querySelectorAll('dialog').forEach(d=>{
   let down=false;
   d.addEventListener('pointerdown',e=>{down=e.target===d});
   d.addEventListener('click',e=>{if(e.target===d&&down)d.close();down=false});
+  // iPad Safari does not reliably send a click for a tap on the dimmed area, so touch is handled directly.
+  // A tap (not a swipe) that starts and ends outside closes; preventDefault stops it also pressing what is underneath
+  let tap=null;
+  d.addEventListener('touchstart',e=>{const t=e.touches[0];tap=e.target===d&&e.touches.length===1?{x:t.clientX,y:t.clientY}:null},{passive:true});
+  d.addEventListener('touchcancel',()=>{tap=null});
+  d.addEventListener('touchend',e=>{
+    const t=e.changedTouches[0];
+    if(tap&&Math.hypot(t.clientX-tap.x,t.clientY-tap.y)<12){e.preventDefault();d.close()}
+    tap=null;
+  });
 });
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
