@@ -525,7 +525,7 @@ input.padfocus{outline:3px solid var(--acc)!important;outline-offset:1px;box-sha
 .ancard{border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
 .ancard h3{margin:0 0 4px;text-align:center}
 .anrow{display:grid;grid-template-columns:3.8em repeat(3,minmax(0,1fr));gap:6px;align-items:end;margin-top:6px}
-.ancap{font-weight:700;align-self:center;padding-top:16px}
+.ancap{font-weight:700;align-self:end;display:flex;align-items:center;height:38px}
 .anfld label{display:block;text-align:center;color:var(--mute);margin-bottom:2px}
 .anfld input{width:100%;box-sizing:border-box;text-align:center;min-height:38px;padding:4px 2px;background:var(--bg);border-radius:8px}
 .anout{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
@@ -638,14 +638,43 @@ dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duo
 .antitle .narrow{display:none}
 @media (max-width:499px){.antitle .wide{display:none}.antitle .narrow{display:inline}#anRec .antitle,.anbar .antitle{width:auto!important;white-space:nowrap}}
 /* recommended Rx panel: controls, delta in use, then both eyes side by side (edge colour = that eye's banner colour) */
-#anRec>#anRecDelta,#anRec>#anRecBoxes{flex-basis:100%}
+#anRec>#anRecDelta{flex-basis:100%}
 #anRecDelta .anmain{margin:2px 0}
-/* same columns as the eye panels above (and the same 10px inset + 1px edge), so the boxes line up under Current and New */
-#anRecBoxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;margin:0 -16px}
-#anRec>#anRecBoxes{flex-basis:calc(100% + 32px)}
-.anrecrow{border:solid transparent;border-width:0 1px;border-radius:8px;padding:0 10px;min-width:0}
-@media (max-width:499px){#anRecBoxes{margin:0 -10px}#anRec>#anRecBoxes{flex-basis:calc(100% + 20px)}}
-@media (max-width:499px){#anDlg .anheat text{font-size:14px!important}}
+/* analyzer eye panels: Sph, Cyl and Axis are labelled once, over the first row only */
+#anEyes .anrow~.anrow label{display:none}
+/* recommended Rx is a result, so it has no shaded box */
+#anEyes .anrecrow input{background:transparent;border:0;box-shadow:none;cursor:default;pointer-events:none}
+/* the two deltas side by side */
+#anRec>#anDeltas{flex-basis:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line)}
+#anDeltas .anout{margin:0;padding:0 0 6px;border:0}
+/* gaze map: dotted lines, so it is not mistaken for the fan chart, and a pair of eyes in the middle */
+.anheat line{stroke-width:5;stroke-linecap:round;stroke-dasharray:0 10}
+.anheat .eye path{fill:none;stroke:var(--ink);stroke-width:2}
+.anheat .eye circle{fill:var(--ink)}
+/* gaze map arrow caps */
+.anheat .cool .tip{fill:var(--ink)}.anheat .hot .tip{fill:var(--neg)}
+/* fan chart: bigger, with - value + Reset on one row */
+#guide [data-g="B"] .fan{max-width:min(37vh,82vw)}
+#guide [data-g="VL"] .fan,#guide [data-g="VR"] .fan{max-width:min(27vh,100%)}
+#guide .picked:empty{display:none}
+#dials .fcyl{align-items:center;justify-content:center}
+#guide .fcyl input{flex:0 1 9.5em!important}
+#guide .fcyl .rst{flex:0 0 auto;width:auto!important;min-height:38px;margin:0 0 0 6px;padding:4px 10px;font-size:var(--fs)!important;font-weight:400}
+/* two charts side by side on a phone have no room for Reset on the same row */
+@media (max-width:499px){#dials section:not([data-g="B"]) .fcyl{flex-wrap:wrap}#dials section:not([data-g="B"]) .fcyl .rst{flex:1 0 100%;width:100%!important;margin:2px 0 0}#guide #dials section:not([data-g="B"]) .fcyl input{flex:1 1 0!important;letter-spacing:-.02em}}
+/* editable Current Rx boxes in the fan chart, duochrome and quick chart */
+.rxed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.rxed .anfld input{padding:4px 0}
+.rxerr{margin:2px 0;text-align:center}.rxerr:empty{display:none}
+.qcur{margin:6px 0 4px}.qcur>label{display:flex;align-items:center;gap:6px;font-weight:700;min-height:30px;cursor:pointer}
+#quick .qcur>label{justify-content:flex-start;text-align:left}
+#quick .qcur>label input{flex:0 0 auto;width:22px!important;height:22px;min-height:0;margin:0}
+/* Are you sure? (Clear all) */
+dialog#askClear{width:calc(300px / .75);max-width:calc(92vw / .75);height:fit-content;box-sizing:border-box;padding:24px!important;border:0;border-radius:16px;text-align:center;cursor:auto}
+#askClear h2{margin:0 0 6px}
+#askClear .askrow{display:flex;gap:12px;margin-top:14px}
+#askClear button{flex:1;min-height:calc(48px / var(--k));border:0;border-radius:10px;background:var(--bg);font-weight:700;cursor:pointer}
+#askClear [data-a="yes"]{background:var(--neg);color:#fff}
 </style>
 </head>
 <body>
@@ -752,8 +781,8 @@ dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duo
 </dialog>
 </main>
 <dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
-<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qCur">Current Rx</button><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div></dialog>
-<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button> <button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><div id="anRecBoxes"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><div id="anRecDelta" aria-live="polite"></div><p class="anhint" id="anRecHint"></p></section><section id="anHeat" class="ancard"><div class="anbar"><b class="antitle"><span class="wide">Delta difference</span><span class="narrow">Delta</span> (R − L)</b><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div><div id="anMap"></div></section></dialog>
+<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div></dialog>
+<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button> <button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><div id="anDeltas"><div class="anout" data-delta="R" aria-live="polite"></div><div class="anout" data-delta="L" aria-live="polite"></div></div><div id="anRecDelta" aria-live="polite"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><p class="anhint" id="anRecHint"></p></section><section id="anHeat" class="ancard"><div class="anbar"><b class="antitle"><span class="wide">Delta difference</span><span class="narrow">Delta</span> (R − L)</b><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div><div id="anMap"></div></section></dialog>
 <dialog id="pad" aria-label="Number pad"><button type="button" id="padX" aria-label="Close">✕</button><div class="padhd" id="padTitle"></div><div class="padrows"><div class="padrow"><span>Current</span><b id="padCur"></b></div><div class="padrow typing"><span>Typing</span><output id="padVal" aria-live="polite"></output></div></div><div class="padkeys">
 <div class="k6 bar"><button type="button" class="t" data-k="down3" id="padDown3" aria-label="Decrease power by 3">−3.00</button><button type="button" class="t" data-k="down1" id="padDown1" aria-label="Decrease power by 1">−1.00</button><button type="button" class="t" data-k="down" id="padDown" aria-label="Decrease power">−0.25</button><button type="button" class="t" data-k="up" id="padUp" aria-label="Increase power">+0.25</button><button type="button" class="t" data-k="up1" id="padUp1" aria-label="Increase power by 1">+1.00</button><button type="button" class="t" data-k="up3" id="padUp3" aria-label="Increase power by 3">+3.00</button></div>
 <div class="k3 bar2"><button type="button" class="t" data-k="undo" id="padUndo">Undo</button><button type="button" class="t" data-k="redo" id="padRedo">Redo</button><button type="button" class="t" data-k="clear">Clear</button></div>
@@ -783,7 +812,7 @@ function qControls(g,who){
   return one('q'+g+'a','a','Plus cyl axis (°)')+one('q'+g+'e','d','SE adjust (D)');
 }
 $('qBoth').innerHTML=qControls('B','Both');
-$('qEyes').innerHTML=['L','R'].map(e=>{const n=e==='L'?'Left':'Right';return`<section class="qeye" data-eye="${e}"><h3>${n}</h3><div class="qctl">${qControls(e,n)}</div><div class="qout" aria-live="polite"></div></section>`}).join('');
+$('qEyes').innerHTML=['L','R'].map(e=>{const n=e==='L'?'Left':'Right';return`<section class="qeye" data-eye="${e}"><h3>${n}</h3><div class="qctl">${qControls(e,n)}</div><div class="qcur"><label><input type="radio" name="qr${e}" data-p="0">Current</label>${rxBoxes('q',e)}</div><div class="qout" aria-live="polite"></div></section>`}).join('');
 function drawQuick(){
   if(!$('quick').open)return;
   $('qCyl').textContent=lens==='cl'?'Cyl format: minus (CL)':$('cylForm').textContent;$('qCyl').disabled=lens==='cl';
@@ -806,7 +835,8 @@ function drawQuick(){
     };
     const top=qTop[g],last=Q_POWERS.length-Q_SHOW;
     const arrow=(d,icon,word,off)=>`<button type="button" data-page="${d}" aria-label="${word} powers"${off?' disabled':''}>${icon}</button>`;
-    out.innerHTML=`<table>${row(0,'Current')}${Q_POWERS.slice(top,top+Q_SHOW).map(P=>row(P,'+'+P.toFixed(2))).join('')}</table><div class="qpage">${arrow(-1,'▲','Lower',top===0)}${arrow(1,'▼','Higher',top===last)}</div>`;
+    box.querySelector('.qcur input[type=radio]').checked=qSel[g]===0;
+    out.innerHTML=`<table>${Q_POWERS.slice(top,top+Q_SHOW).map(P=>row(P,'+'+P.toFixed(2))).join('')}</table><div class="qpage">${arrow(-1,'▲','Lower',top===0)}${arrow(1,'▼','Higher',top===last)}</div>`;
   });
 }
 // The vector behind a row: sph -P/2 plus the SE adjustment, cyl +P. Row 0 is the current Rx, so no vector
@@ -895,7 +925,9 @@ $('quick').addEventListener('click',ev=>{
   box.querySelector(`[data-page="${d}"]:not(:disabled)`)?.focus();
 });
 $('qSwapRx').onclick=()=>$('swapC').onclick();
-$('qCur').onclick=()=>$('curRx').showModal();
+// After the Current Rx is edited in the quick chart, restart the list from it, as closing the Current Rx window does
+$('pad').addEventListener('close',()=>{if($('quick').open&&document.querySelector('#quick input[data-rx].rxdirty')){document.querySelectorAll('.rxdirty').forEach(i=>i.classList.remove('rxdirty'));qLoad();calc()}});
+$('quick').addEventListener('input',e=>{if(e.target.dataset.rx)e.target.classList.add('rxdirty')});
 $('curRx').addEventListener('close',()=>{if($('quick').open){qLoad();calc()}});
 $('quickX').onclick=()=>$('quick').close();
 $('quick').addEventListener('click',e=>{
@@ -1074,20 +1106,32 @@ function calc(){
   drawRxNow();
 }
 // Current and new full Rx inside the fan chart and duochrome: one column per eye, like the main page
-['click','keydown'].forEach(t=>document.addEventListener(t,e=>{
-  if(!e.target.closest('[data-editrx]')||(t==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;
-  e.preventDefault();$('curRx').showModal();
-}));
+// Editable copies of the page's Current Rx: typing in a box writes straight to the real field, so every rule there applies
+function rxBoxes(scope,e){return`<div class="rxed">${[['s','Sph'],['c','Cyl'],['a','Axis']].map(([k,n])=>`<div class="anfld"><label for="m${scope}${e}${k}">${n}</label><input id="m${scope}${e}${k}" data-rx="${e}${k}" data-kind="${k}" aria-label="${e==='L'?'Left':'Right'} current ${n}" autocomplete="off" inputmode="none" readonly placeholder="${k==='a'?'0':'0.00'}"></div>`).join('')}</div>`}
+['input','change'].forEach(t=>document.addEventListener(t,ev=>{
+  const m=ev.target,real=m.dataset&&m.dataset.rx&&$(m.dataset.rx);
+  if(!real)return;
+  real.value=m.value;delete real.dataset.dial;
+  real.dispatchEvent(new Event(t,{bubbles:true}));
+},true));
+function syncRx(){
+  document.querySelectorAll('input[data-rx]').forEach(i=>{const real=$(i.dataset.rx);if(i.value!==real.value)i.value=real.value;i.disabled=real.disabled});
+  paintNeg();
+}
 function drawRxNow(){
-  const mono=!$('mon').hidden,eyes=main.classList.contains('swapped')?['R','L']:['L','R'];
+  const mono=!$('mon').hidden,first=main.classList.contains('swapped')?'R':'L';
   const red=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
-  const item=(label,rx,edit)=>`<div class="pr"${edit?' data-editrx role="button" tabindex="0"':''}><div class="sub">${label}${edit?' ✎ tap to change':''}</div><div class="cur rec"><span>${rx}</span></div></div>`;
-  const cols=eyes.map(e=>{
-    const base=read(e),add=read(mono?'V'+e:'B'),err=base.err||add.err;
-    const full=err?null:{M:base.M+add.M,J0:base.J0+add.J0,J45:base.J45+add.J45};
-    return`<section class="card out eye-${e.toLowerCase()}"><h3>${e==='L'?'Left':'Right'}</h3>${err?`<p>${err}</p>`:item('Current Rx',red(toRx(base)),true)+item('New full Rx',red(toRx(full,true)))}</section>`;
-  }).join('');
-  document.querySelectorAll('.rxnow').forEach(box=>{box.innerHTML=cols});
+  document.querySelectorAll('.rxnow').forEach((box,n)=>{
+    if(!box.firstElementChild)box.innerHTML=['L','R'].map(e=>`<section class="card out eye-${e.toLowerCase()}" data-eye="${e}"><h3>${e==='L'?'Left':'Right'}</h3><div class="pr"><div class="sub">Current Rx</div>${rxBoxes(n,e)}<p class="rxerr"></p></div><div class="pr"><div class="sub">New full Rx</div><div class="cur rec"><span></span></div></div></section>`).join('');
+    const lead=box.querySelector(`[data-eye="${first}"]`);
+    if(box.firstElementChild!==lead)box.prepend(lead);
+    ['L','R'].forEach(e=>{
+      const card=box.querySelector(`[data-eye="${e}"]`),base=read(e),add=read(mono?'V'+e:'B'),err=base.err||add.err;
+      card.querySelector('.rxerr').textContent=err||'';
+      card.querySelector('.cur span').innerHTML=err?'—':red(toRx({M:base.M+add.M,J0:base.J0+add.J0,J45:base.J45+add.J45},true));
+    });
+  });
+  syncRx();
 }
 
 const NEAR=3; // near demand, same at every age (33 cm)
@@ -1156,8 +1200,8 @@ function makeDial(g,title){
   let lines='',nums='';
   for(let i=0;i<12;i++)lines+=`<g class="ln" data-line="${i}" tabindex="0" role="button" aria-label="${lineName(i)}">${half(i*15)}${half(i*15+180)}</g>`;
   for(let i=0;i<24;i+=2){const t=i*Math.PI/12;nums+=`<text x="${200+181*Math.sin(t)}" y="${200-181*Math.cos(t)}">${hour(i)}</text>`}
-  const mark='<circle class="mark" cx="200" cy="50" r="4.5"/><circle class="mark" cx="200" cy="350" r="4.5"/>';
-  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="fc${g}" data-nopad="1" readonly aria-label="${title} plus cyl" autocomplete="off" placeholder="0.00"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><button type="button" class="rst">Reset</button></div>`;
+  const mark='<circle class="mark" cx="200" cy="40" r="4.5"/><circle class="mark" cx="200" cy="360" r="4.5"/>';
+  box.innerHTML=`<button type="button" class="name" aria-pressed="false">${title}</button><div class="body"><svg class="fan" viewBox="0 0 400 400" role="group" aria-label="${title} clock fan chart"><circle cx="200" cy="200" r="196"/><g class="marks">${mark}</g>${lines}${nums}</svg><p class="picked" aria-live="polite"></p><div class="in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="fc${g}" data-nopad="1" readonly aria-label="${title} plus cyl" autocomplete="off" placeholder="0.00"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button><button type="button" class="rst">Reset</button></div></div>`;
   box.dataset.g=g;
   const d={g,title,box,axis:null,cyl:null,sign:1,on:false,dirty:false,note:''};
   // A dial counts as done when its panel already has a cyl
@@ -1212,8 +1256,8 @@ function draw(d){
     const diff=(90+l.dataset.line*15-d.axis)*Math.PI/180;
     l.style.opacity=on?1-k*Math.sin(diff)**2:1;
   });
-  d.box.querySelector('.fcyl input').value=d.cyl===null?'':dioptre(d.cyl)||'0.00';
-  d.box.querySelector('.picked').textContent=!d.on?'':d.note||(on?`${d.sign<0?'Plus eq. a':'A'}xis ${d.axis}${d.cyl===null?'':`, +${d.cyl.toFixed(2)}`}`:'Tap a line');
+  d.box.querySelector('.fcyl input').value=on?`+${(d.cyl||0).toFixed(2)} × ${d.axis}`:'';
+  d.box.querySelector('.picked').textContent=!d.on?'':d.note||(on?'':'Tap a line');
 }
 
 // Fan chart and duochrome open on the set that matches the page (Both when binocular, Left and Right when monocular);
@@ -1280,7 +1324,8 @@ $('duoBtn').onclick=()=>{
 };
 $('duoX').onclick=()=>$('duo').close();
 $('duo').addEventListener('input',e=>{
-  const g=e.target.closest('.duo').dataset.g,t=e.target.value.trim().replace(',','.').replace('−','-'),v=Number(t),r=read(g);
+  const box=e.target.closest('.duo');if(!box)return; // the Current Rx boxes are not vector inputs
+  const g=box.dataset.g,t=e.target.value.trim().replace(',','.').replace('−','-'),v=Number(t),r=read(g);
   if(t!==''&&isFinite(v)&&!r.err){duoWake(g);setSE(g,duoSph(q(v),r.c));drawDuo(e.target)}
 });
 $('duo').addEventListener('change',()=>drawDuo());
@@ -1345,8 +1390,7 @@ const AN_SIDE={R:'Right',L:'Left'},AN_FLD={s:'Sph (D)',c:'Cyl (D)',a:'Axis (°)'
 function anRow(pre,e,cap){
   return`<div class="anrow"><span class="ancap">${cap}</span>${['s','c','a'].map(k=>`<div class="anfld"><label for="${pre}${e}${k}">${AN_FLD[k].split(' ')[0]}</label><input id="${pre}${e}${k}" data-padtitle="${AN_SIDE[e]} · ${cap} ${AN_FLD[k]}" autocomplete="off" inputmode="none" readonly></div>`).join('')}</div>`;
 }
-$('anEyes').innerHTML=['R','L'].map(e=>`<section class="ancard" data-anz data-eye="${e}"><h3>${AN_SIDE[e]}</h3>${anRow('an',e,'Current')}${anRow('nw',e,'New')}<div class="anout" aria-live="polite"></div></section>`).join('');
-$('anRecBoxes').innerHTML=['R','L'].map(e=>`<div class="anrow anrecrow" data-rec="${e}"><span class="ancap">Rec.</span>${['s','c','a'].map(k=>`<div class="anfld"><label for="rc${e}${k}">${AN_FLD[k].split(' ')[0]}</label><input id="rc${e}${k}" data-nopad="1" readonly tabindex="-1" aria-label="${AN_SIDE[e]} recommended ${AN_FLD[k]}"></div>`).join('')}</div>`).join('');
+$('anEyes').innerHTML=['R','L'].map(e=>`<section class="ancard" data-anz data-eye="${e}"><h3>${AN_SIDE[e]}</h3>${anRow('an',e,'Current')}${anRow('nw',e,'New')}<div class="anrow anrecrow"><span class="ancap">Rec.</span>${['s','c','a'].map(k=>`<div class="anfld"><label for="rc${e}${k}">${AN_FLD[k].split(' ')[0]}</label><input id="rc${e}${k}" data-nopad="1" readonly tabindex="-1" aria-label="${AN_SIDE[e]} recommended ${AN_FLD[k]}"></div>`).join('')}</div></section>`).join('');
 // a power-vector difference written as an ordinary Rx (not rounded to 0.25)
 function anDelta(v){
   const astig=Math.hypot(v.J0,v.J45),c=astig<0.005?0:-2*astig;
@@ -1369,17 +1413,18 @@ function drawHeat(){
   const R=eye('R'),L=eye('L');
   if(!R||!L){$('anMap').innerHTML='<p class="anhint">Key in the new Rx for both eyes to see the map.</p>';return}
   let out='';
-  for(let i=0;i<24;i++){
+  for(let i=0;i<24;i+=2){ // whole clock hours only
     const clock=i*Math.PI/12,sin=Math.sin(clock),cos=Math.cos(clock),th=Math.PI/2-clock;
     const power=v=>v.M+v.J0*Math.cos(2*th)+v.J45*Math.sin(2*th);
     const dv=power(R)-power(L),v=Math.sign(dv)*Math.round(Math.abs(dv)*100+1e-6)/100, // round halves the same way at both ends of a line
       hot=Math.abs(v)>0&&Math.abs(v)>=t;
-    const at=r=>[(r*sin).toFixed(1),(-r*cos).toFixed(1)],[x1,y1]=at(34),[x2,y2]=at(136),[tx,ty]=at(166);
-    out+=`<g class="${hot?'hot':'cool'}" data-clock="${i/2}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text x="${tx}" y="${ty}">${Math.abs(v).toFixed(2)}</text></g>`;
+    const at=r=>[(r*sin).toFixed(1),(-r*cos).toFixed(1)],[x1,y1]=at(60),[x2,y2]=at(130),[tx,ty]=at(166);
+    out+=`<g class="${hot?'hot':'cool'}" data-clock="${i/2}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><path class="tip" d="M${at(149)}L${(134*sin+7*cos).toFixed(1)},${(-134*cos+7*sin).toFixed(1)}L${(134*sin-7*cos).toFixed(1)},${(-134*cos-7*sin).toFixed(1)}Z"/><text x="${tx}" y="${ty}">${Math.abs(v).toFixed(2)}</text></g>`;
   }
   // centre: difference of the two deltas' spherical equivalents, coloured by the same slider step
   const se=+(R.M-L.M).toFixed(2);
-  out+=`<g class="se ${Math.abs(se)>0&&Math.abs(se)>=t?'hot':'cool'}"><text y="-9">SE</text><text y="10">${Math.abs(se).toFixed(2)}</text></g>`;
+  out+=`<g class="se ${Math.abs(se)>0&&Math.abs(se)>=t?'hot':'cool'}"><text y="22">SE ${Math.abs(se).toFixed(2)}</text></g>`;
+  out+=[-22,22].map(x=>`<g class="eye" transform="translate(${x} -10)"><path d="M-18 0Q0 -17 18 0Q0 17 -18 0Z"/><circle r="6"/></g>`).join('');
   $('anMap').innerHTML=`<svg class="anheat" viewBox="-195 -185 390 370" role="img" aria-label="Right vector delta minus Left vector delta by clock direction">${out}</svg>`;
 }
 // Recommended Rx: both eyes take the same delta (one eye's new − current), at the chosen strength, on top of their own current Rx
@@ -1393,9 +1438,6 @@ function drawRec(){
   $('anRecHint').textContent=ok?'':`Key in the ${name} new Rx to get a recommendation.`;
   const k=pct/100,d=ok&&{M:(nw.M-cur.M)*k,J0:(nw.J0-cur.J0)*k,J45:(nw.J45-cur.J45)*k};
   $('anRecDelta').innerHTML=`<div class="ancapx">Recommended vector delta</div><div class="anmain">${d?anRed(anDelta(d)):'—'}</div>`;
-  // same left-to-right order as the eye panels
-  const lead=$('anRecBoxes').querySelector(`[data-rec="${main.classList.contains('swapped')?'R':'L'}"]`);
-  if($('anRecBoxes').firstElementChild!==lead)$('anRecBoxes').prepend(lead);
   ['R','L'].forEach(e=>{
     const b=read('an'+e);let v=['—','—','—'];
     if(d&&!b.err){
@@ -1413,18 +1455,20 @@ function drawAnalyzer(){
   drawHeat();
   const first=main.classList.contains('swapped')?'R':'L',card=$('anEyes').querySelector(`[data-eye="${first}"]`);
   if($('anEyes').firstElementChild!==card)$('anEyes').prepend(card);
+  const lead=$('anDeltas').querySelector(`[data-delta="${first}"]`);
+  if($('anDeltas').firstElementChild!==lead)$('anDeltas').prepend(lead);
   document.querySelectorAll('#anEyes .ancard').forEach(card=>{
-    const e=card.dataset.eye,out=card.querySelector('.anout'),cur=read('an'+e),nw=read('nw'+e);
+    const e=card.dataset.eye,out=$('anDeltas').querySelector(`[data-delta="${e}"]`),name=e==='R'?'Right':'Left',cur=read('an'+e),nw=read('nw'+e);
     const msg=cur.err||nw.err||'';
     const none=['s','c','a'].every(k=>!$('nw'+e+k).value.trim());
-    if(msg||none){out.innerHTML=`<div class="ancapx">Vector delta</div><div class="anmain">—</div>${msg?`<p class="anhint">${msg}</p>`:''}`;return}
+    if(msg||none){out.innerHTML=`<div class="ancapx">${name} vector delta</div><div class="anmain">—</div>${msg?`<p class="anhint">${msg}</p>`:''}`;return}
     const dM=nw.M-cur.M,d0=nw.J0-cur.J0,d45=nw.J45-cur.J45,astig=Math.hypot(d0,d45);
     // the change written as an ordinary Rx (not rounded to 0.25)
     const c=astig<0.005?0:-2*astig;
     let a=180;
     if(c){a=Math.atan2(d45,d0)*90/Math.PI;a=a<=0?a+180:a}
     const s=dM-c/2;
-    out.innerHTML=`<div class="ancapx">Vector delta</div><div class="anmain">${anRed(rxText(s,c,a))}</div>`;
+    out.innerHTML=`<div class="ancapx">${name} vector delta</div><div class="anmain">${anRed(rxText(s,c,a))}</div>`;
   });
 }
 $('anBtn').onclick=()=>{
@@ -1491,7 +1535,7 @@ function openPad(el){
   const ax=padAxis(el);
   const mini=/^nw[RL][sca]$/.test(el.id); // analyzer New Rx: usually copied then nudged, so only one step each way
   $('pad').dataset.mini=mini?'1':'';
-  padStep=ax?(mini?5:/^q.a$/.test(el.id)?15:(isEye(el.id)&&lens==='cl'?10:5)):0.25;
+  padStep=ax?(mini?5:/^q.a$/.test(el.id)?15:(isEye(el.dataset.rx||el.id)&&lens==='cl'?10:5)):0.25;
   $('pad').dataset.axis=ax?'1':'';
   $('padDown').textContent=ax?`−${padStep}°`:'−0.25';$('padUp').textContent=ax?`+${padStep}°`:'+0.25';
   $('padDown1').textContent=ax?'−30°':'−1.00';$('padUp1').textContent=ax?'+30°':'+1.00';
@@ -1646,6 +1690,22 @@ $('cylForm').onclick=()=>{
 };
 $('swap').onclick=()=>{rightFirst=!rightFirst;applyOrder()};
 applyOrder();
+// Clear all asks first. The click is held back before any Clear all handler sees it, and replayed only on Yes
+const ask=document.createElement('dialog');
+ask.id='askClear';ask.setAttribute('aria-labelledby','askT');
+ask.innerHTML='<h2 id="askT">Are you sure?</h2><p>This clears everything.</p><div class="askrow"><button type="button" data-a="no" autofocus>No</button><button type="button" data-a="yes">Yes</button></div>';
+document.body.appendChild(ask);
+let clearOk=false;
+document.addEventListener('click',e=>{
+  if(clearOk||!e.target.closest('#clear'))return;
+  e.preventDefault();e.stopImmediatePropagation();ask.showModal();
+},true);
+ask.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(!b)return;
+  ask.close();
+  if(b.dataset.a==='yes'){clearOk=true;$('clear').click();clearOk=false}
+});
 $('clear').onclick=()=>{
   document.querySelectorAll('input:not([type=radio]):not([type=range])').forEach(i=>i.value='');
   $('age').value=30;farManual=null;addManual=null;used.L=used.R=used.A='calc';
@@ -1767,7 +1827,7 @@ applyForm();
 calc();
 
 ['click','change','input'].forEach(type=>document.addEventListener(type,e=>{
-  const el=e.target.closest('#quick input:not([type=radio])');
+  const el=e.target.closest('#quick input:not([type=radio]):not([data-rx])');
   if(!el)return;
   const k=el.id[1];
   if(qSend(k)){calc();syncOther()}
