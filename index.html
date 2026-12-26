@@ -748,23 +748,9 @@ main .addbar,main .addf{margin-top:12px!important;padding-top:10px;padding-botto
 main .two{gap:16px}
 @media (max-width:699px){html #vec>#bin[hidden],html #vec>#mon[hidden]{display:none!important}}
 .currow{display:flex;justify-content:center;gap:12px}
-/* start page: every patient */
-#home{max-width:760px;margin:0 auto;padding:20px 16px 32px}
-#home h2{margin:0 0 12px;font-size:20px!important}
-#ptFind{min-height:44px}
-#home #ptFind,#home #ptList .pt>button:not([aria-current="true"],.recent),#home .ptio button{background:var(--card)}
-/* the patient opens in a window covering 98% of the screen, with the shadow showing around it */
-#win{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
-#winBox{display:flex;flex-direction:column;width:98%;height:98%;overflow:hidden;background:var(--bg);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
-#winScroll{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;outline:none}
-.winfoot{flex:none;display:flex;padding:8px}
-#winX{flex:1;min-height:44px;border:0;background:var(--ink);color:var(--card);font-weight:700}
-html:has(#win:not([hidden])){overflow:hidden}
 </style>
 </head>
 <body>
-<div id="home"><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div class="ptio"><button type="button" id="ptSave">Save backup file</button><button type="button" id="ptLoad">Load backup file</button></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></div>
-<div id="win" role="dialog" aria-modal="true" aria-label="Patient" hidden><div id="winBox"><div id="winScroll" tabindex="-1">
 <main>
 <nav id="ptabs" aria-label="Patients"></nav><p id="pwarn" role="alert" hidden>This browser is not saving data, so the patient list is switched off.</p>
 <h1>RX calculator</h1>
@@ -866,7 +852,7 @@ html:has(#win:not([hidden])){overflow:hidden}
 </div>
 </dialog>
 </main>
-</div><div class="winfoot"><button type="button" id="winX">Close</button></div></div></div>
+<dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div class="ptio"><button type="button" id="ptSave">Save backup file</button><button type="button" id="ptLoad">Load backup file</button></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
 <dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
 <dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div></dialog>
 <dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx is the same as the page; changing it here changes it everywhere.</p><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button> <button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><div id="anDeltas"><div class="anout" data-delta="R" aria-live="polite"></div><div class="anout" data-delta="L" aria-live="polite"></div></div><div id="anRecDelta" aria-live="polite"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><p class="anhint" id="anRecHint"></p></section><section id="anHeat" class="ancard"><div class="anbar"><b class="antitle"><span class="wide">Delta difference</span><span class="narrow">Delta</span> (R − L)</b><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div><div id="anMap"></div></section></dialog>
@@ -1570,6 +1556,7 @@ $('anBtn').onclick=()=>{
 };
 $('padX').onclick=()=>$('pad').close();
 $('ageBtn').onclick=()=>openPad($('age'),$('ageBtn'));
+$('ptX').onclick=()=>$('ptDlg').close();
 $('anX').onclick=()=>$('anDlg').close();
 $('anSwap').onclick=()=>{
   swapEyes('L','R');swapEyes('nwL','nwR');
@@ -1752,7 +1739,7 @@ document.querySelectorAll('dialog:not(#pad)').forEach(d=>{
   d.addEventListener('close',()=>{x=y=0;from=null;put()});
 });
 // Close has its own footer under the scrolling contents (not sticky: iPad Safari misplaces sticky items in a scaled window)
-['closeInfo','curX','manX','duoX','quickX','anX','padX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
+['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^[LR][sca]$/.test(id);
@@ -1908,22 +1895,15 @@ const hasData=i=>{
   return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||r?.store?.glasses||r?.store?.cl);
 };
 const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
-function showWin(){$('win').hidden=false;$('winScroll').scrollTop=0;fitMain();$('winScroll').focus({preventScroll:true})}
-function closeWin(){
-  if(locked)return;
-  save();$('win').hidden=true;$('ptFind').value='';$('ptMsg').textContent='';loadPending=null;$('ptLoad').textContent='Load backup file';findPatient();
+function openList(){
+  $('ptFind').value='';$('ptMsg').textContent='';loadPending=null;$('ptLoad').textContent='Load backup file';
+  drawTabs();findPatient();$('ptDlg').showModal();$('ptList').children[book.active].scrollIntoView({block:'center'});
 }
-// the page is drawn scaled down, so take the unused height off the end of the scroll
-function fitMain(){const m=document.querySelector('main'),k=new DOMMatrix(getComputedStyle(m).transform).a||1;m.style.marginBottom=-(m.offsetHeight*(1-k))+'px'}
-new ResizeObserver(fitMain).observe(document.querySelector('main'));
-$('winX').onclick=closeWin;
-$('win').addEventListener('click',e=>{if(e.target===$('win'))closeWin()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!$('win').hidden&&$('settings').hidden&&!document.querySelector('dialog[open]'))closeWin()});
 // A dashed tab starts a new patient in the first free box
 function newPatient(){
   if(!hasData(book.active)){$('nm').focus();return}
   const free=slots().find(i=>!hasData(i));
-  if(free===undefined)closeWin();else openTab(free);
+  if(free===undefined)openList();else openTab(free);
 }
 function makeSlot(onOpen){
   const w=document.createElement('div');w.className='pt';
@@ -1940,11 +1920,11 @@ function drawTabs(){
     for(let n=0;n<5;n++){
       $('ptabs').appendChild(makeSlot(b=>{if(b.dataset.i)openTab(Number(b.dataset.i));else newPatient()}));
     }
-    const open=document.createElement('button');open.type='button';open.id='ptOpen';open.setAttribute('aria-label','All patients');open.title='All patients';
+    const open=document.createElement('button');open.type='button';open.id='ptOpen';open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','All patients');open.title='All patients';
     open.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 3h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>';
-    open.onclick=closeWin;$('ptabs').appendChild(open);
+    open.onclick=openList;$('ptabs').appendChild(open);
     for(let i=0;i<SLOTS;i++){
-      const w=makeSlot(()=>{if(i===book.active)showWin();else openTab(i)});
+      const w=makeSlot(()=>{if(i===book.active)$('ptDlg').close();else openTab(i)});
       w.firstChild.innerHTML='<b></b><span></span>';
       $('ptList').appendChild(w);
     }
@@ -1978,7 +1958,6 @@ function openTab(i){
   if(i===book.active||save()===false)return;
   book.active=i;
   if(!writeBook())return;
-  try{sessionStorage.setItem('rx-open','1')}catch(e){}
   switching=true;location.reload();
 }
 function showGender(){$('genBtn').textContent=gender||'Select'}
@@ -2068,10 +2047,6 @@ calc();
 drawTabs();
 if(!$('pwarn').hidden)$('ptabs').querySelectorAll('button').forEach(b=>{b.disabled=true});
 $('nm').addEventListener('input',drawTabs);
-// start on the patient list, unless a patient was just picked (or nothing can be saved)
-let picked=false;
-try{picked=!!sessionStorage.getItem('rx-open');sessionStorage.removeItem('rx-open')}catch(e){}
-if(picked||!$('pwarn').hidden)showWin();
 
 ['click','change','input'].forEach(type=>document.addEventListener(type,e=>{
   const el=e.target.closest('#quick input:not([type=radio]):not([data-rx])');
