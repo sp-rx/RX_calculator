@@ -748,6 +748,18 @@ main .addbar,main .addf{margin-top:12px!important;padding-top:10px;padding-botto
 main .two{gap:16px}
 @media (max-width:699px){html #vec>#bin[hidden],html #vec>#mon[hidden]{display:none!important}}
 .currow{display:flex;justify-content:center;gap:12px}
+/* adjustment Rx: plain text, not a box, and hidden until the eye is tapped */
+html:root body main #vec [data-group] .in .ap{background:none!important;border:0!important}
+html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
+.out .eyebtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:30px;min-height:30px;margin-left:6px;padding:0;vertical-align:middle;background:transparent;border:0;color:inherit}
+/* manual Rx window shows only the part that was tapped */
+#manRx[data-only="L"] [data-group="MR"],#manRx[data-only="R"] [data-group="ML"],#manRx[data-only="L"] .addbar,#manRx[data-only="R"] .addbar,#manRx[data-only="A"] .two{display:none!important}
+#manRx .two{grid-template-columns:minmax(0,1fr)!important}
+#manRx[data-only="A"] .addbar{margin-top:0!important}
+/* quick chart: bigger Rx and taller rows */
+#quick .qeye th,#quick .qeye td{height:clamp(68px,11dvh,140px);padding-top:12px;padding-bottom:12px}
+#quick .qeye td,#quick .qeye td *{font-size:clamp(18px,3vw,25px)!important}
+#quick .qeye th,#quick .qeye th label{font-size:clamp(14px,2vw,17px)!important}
 </style>
 </head>
 <body>
@@ -1116,6 +1128,9 @@ function applyForm(){(lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR','ML','M
 const useCls=(k,w)=>'pr use '+(used[k]===w?'sel':'dim');
 const PEN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 const penBtn=k=>`<button type="button" class="manedit" data-edit="${k}" aria-label="Edit manual Rx" title="Edit">${PEN}</button>`;
+// Eye button: shows or hides the adjustment Rx in the vector boxes
+let showAp=false;
+const eyeBtn=()=>`<button type="button" class="eyebtn" data-apview aria-pressed="${showAp}" aria-label="${showAp?'Hide':'Show'} adjustment Rx" title="${showAp?'Hide':'Show'} adjustment Rx"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${showAp?'':'<path d="M4 4l16 16"/>'}</svg></button>`;
 // Manual Rx row: shows what was typed in the Manual prescription window; tapping it opens that window
 function manRow(eye){
   const r=read('M'+eye),blank=['s','c','a'].every(k=>!$('M'+eye+k).value.trim());
@@ -1174,7 +1189,7 @@ function calc(){
     
     const red=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
     out.innerHTML=`<div class="${useCls(eye,'current')}" data-use="${eye}:current"><div class="sub">Current</div><div class="cur rec"><span>${red(toRx(base))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
-      <div class="${useCls(eye,'calc')}" data-use="${eye}:calc"><div class="sub">${farManual===null?'Recommended':'Adjusted'}</div><div class="cur rec"><span>${red(toRx(vr,true))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
+      <div class="${useCls(eye,'calc')}" data-use="${eye}:calc"><div class="sub">${farManual===null?'Recommended':'Adjusted'}${eyeBtn()}</div><div class="cur rec"><span>${red(toRx(vr,true))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
       ${manRow(eye)}
       <div class="${useCls(eye,'full')}" data-use="${eye}:full"><div class="sub">Final (full)</div><div class="cur rec"><span>${red(toRx(v,true))}</span> <span class="inse">${seText(lastSE)}</span></div></div>`;
   });
@@ -1446,8 +1461,12 @@ $('closeInfo').onclick=()=>$('guide').close();
 $('curBtn').onclick=()=>$('curRx').showModal();
 $('curX').onclick=()=>$('curRx').close();
 $('manX').onclick=()=>$('manRx').close();
-const openManual=k=>{$('manRx').showModal();const f=k==='A'?'addM':(k==='L'?'MLs':'MRs');setTimeout(()=>$(f).focus(),0)};
+const openManual=k=>{
+  $('manRx').dataset.only=k;
+  $('manT').textContent=`Manual ${k==='A'?'Add':(k==='L'?'Left':'Right')+' prescription'}`;
+  $('manRx').showModal();const f=k==='A'?'addM':(k==='L'?'MLs':'MRs');setTimeout(()=>$(f).focus(),0)};
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-apview]')){showAp=!showAp;document.body.classList.toggle('showap',showAp);calc();return}
   const ed=e.target.closest('[data-edit]');
   if(ed){openManual(ed.dataset.edit);return}
   const u=e.target.closest('[data-use]');if(!u)return;
