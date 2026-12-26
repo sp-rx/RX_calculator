@@ -578,7 +578,7 @@ dialog[open]{display:flex;flex-direction:column}
 dialog[open]{overflow:hidden!important}
 dialog .dlgin{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .dlgfoot{display:flex;flex:none;padding:8px;cursor:auto}
-dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #padX#padX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
+dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
 .dlgin:focus{outline:none}
 /* drag bar at the top of every window: 36px high on screen */
 .dlgbar{flex:none;height:calc(36px / var(--k));display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -675,19 +675,55 @@ dialog#askClear{width:calc(300px / .75);max-width:calc(92vw / .75);height:fit-co
 #askClear .askrow{display:flex;gap:12px;margin-top:14px}
 #askClear button{flex:1;min-height:calc(48px / var(--k));border:0;border-radius:10px;background:var(--bg);font-weight:700;cursor:pointer}
 #askClear [data-a="yes"]{background:var(--neg);color:#fff}
+/* red X: clear all for the current patient */
+.curbar #clear{flex:0 0 auto;width:48px;min-height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#d32f2f;color:#fff;border-color:#d32f2f}
+#clear svg{flex:none;width:24px;height:24px}
+/* patients: five latest, then the folder that opens the full list */
+#ptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 52px;gap:6px;margin:0 0 10px}
+#ptabs button{min-width:0;height:46px;min-height:46px;padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:10px;background:color-mix(in srgb,var(--acc) 18%,var(--card));font-weight:700}
+#ptabs button.empty{border:1.5px dashed var(--mute);background:transparent;color:var(--mute)}
+#ptabs button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#ptabs #ptOpen{display:flex;align-items:center;justify-content:center;padding:0;background:var(--card);border:1.5px solid var(--line)}
+#ptList button.recent{background:color-mix(in srgb,var(--acc) 30%,var(--card));border-color:var(--acc)}
+#ptList button.recent[aria-current="true"]{background:var(--ink);border:3px solid var(--acc)}
+#ptDlg h2{margin:0 0 8px}
+/* a red X on the corner of every used patient */
+.pt{position:relative;display:grid;min-width:0}
+#ptabs,#ptList{padding-top:8px;column-gap:10px}
+#ptList{row-gap:10px}
+#ptabs .pt .del,#ptList .pt .del{position:absolute;top:-9px;right:-7px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;min-width:0;min-height:0;padding:0;border:2px solid var(--card);border-radius:50%;background:#d32f2f;color:#fff}
+#ptFind{background:var(--bg);margin-bottom:8px}
+#ptList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#ptList button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:calc(52px / var(--k));padding:4px;border:1.5px solid var(--line);background:var(--bg)}
+#ptList b,#ptList span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#ptList span{color:var(--mute)}
+#ptList span:empty{display:none}
+#ptList button[aria-current="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#ptList button[aria-current="true"] span{color:inherit}
+.ptio{display:flex;gap:8px;margin-top:12px}.ptio button{flex:1;min-height:calc(44px / var(--k));background:var(--bg);border:1.5px solid var(--line);font-weight:700}
+#ptMsg{text-align:center;margin:6px 0 0}#ptMsg:empty{display:none}
+main .top{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr) auto;margin-bottom:10px}
+#stampBtn{min-width:150px;height:44px;min-height:44px;padding:4px 12px;border:1.5px solid var(--line);font-weight:700;white-space:nowrap}
+.top input{height:44px}
+#ageBtn,#genBtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;min-height:44px;padding:4px 10px;border:1.5px solid var(--line);font-weight:700;white-space:nowrap}
+#ageBtn{min-width:112px}#genBtn{min-width:84px}
+#ageBtn b,#genBtn{font-size:var(--fl)!important}
+#ageBtn.padfocus{outline:3px solid var(--acc);outline-offset:1px}
+@media (max-width:699px){main .top{grid-template-columns:minmax(0,1fr) auto auto}main .top>#stampBtn{grid-column:2/-1;min-width:0;white-space:normal}#ageBtn{min-width:96px}#genBtn{min-width:72px}}
+dialog#ptDlg{width:calc(min(92vw,600px)/.75);height:calc(96dvh/.75);max-height:calc(96dvh/.75)}
+#pwarn{color:var(--neg);text-align:center;font-weight:700}
 </style>
 </head>
 <body>
 <main>
+<nav id="ptabs" aria-label="Patients"></nav><p id="pwarn" role="alert" hidden>This browser is not saving data, so the patient list is switched off.</p>
 <h1>RX calculator</h1>
 <div class="top">
   <div><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Patient name"></div>
+  <div><label for="ageBtn">Age</label><button type="button" id="ageBtn" aria-haspopup="dialog"><b id="ageVal">30</b><span id="ageInfo"></span></button><input id="age" type="hidden" value="30" data-padtitle="Age (years)"></div>
+  <div><label for="genBtn">Gender</label><button type="button" id="genBtn">Select</button></div>
   <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
-</div>
-<div class="agebar">
-  <label for="age">Age <b id="ageVal">30</b></label>
-  <input id="age" type="range" min="5" max="80" value="30">
-  <span id="ageInfo"></span>
+  <button type="button" id="stampBtn" aria-live="polite">Date stamp</button>
 </div>
 <div class="colA">
 <h2>Current prescription</h2>
@@ -695,12 +731,12 @@ dialog#askClear{width:calc(300px / .75);max-width:calc(92vw / .75);height:fit-co
   <button id="curBtn" type="button">Key in current Rx here</button>
   <button id="lensBtn" type="button" aria-pressed="false" aria-label="Glasses Rx (tap for contact lens)" title="Glasses Rx (tap for contact lens)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="3.6"/><circle cx="17.5" cy="14" r="3.6"/><path d="M10.1 13.2c1.2-.8 2.6-.8 3.8 0"/><path d="M3 14.2 4.6 7M21 14.2 19.4 7"/></svg><span>Spec</span></button>
   <button id="setBtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="true" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <button id="clear" type="button" aria-label="Clear all" title="Clear all"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div id="settings" class="settings" hidden>
     <div class="row">
       <button id="swap">Order: Left | Right </button>
       <button id="cylForm">Cyl format: minus</button>
       <button id="lock">Lock</button>
-      <button id="clear">Clear all</button>
     </div>
   </div>
 </div>
@@ -780,6 +816,7 @@ dialog#askClear{width:calc(300px / .75);max-width:calc(92vw / .75);height:fit-co
 </div>
 </dialog>
 </main>
+<dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div class="ptio"><button type="button" id="ptSave">Save backup file</button><button type="button" id="ptLoad">Load backup file</button></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
 <dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
 <dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div></dialog>
 <dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx starts from the page; changing it here does not change the page.</p><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button> <button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><div id="anDeltas"><div class="anout" data-delta="R" aria-live="polite"></div><div class="anout" data-delta="L" aria-live="polite"></div></div><div id="anRecDelta" aria-live="polite"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><p class="anhint" id="anRecHint"></p></section><section id="anHeat" class="ancard"><div class="anbar"><b class="antitle"><span class="wide">Delta difference</span><span class="narrow">Delta</span> (R − L)</b><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div><div id="anMap"></div></section></dialog>
@@ -1478,6 +1515,8 @@ $('anBtn').onclick=()=>{
   drawAnalyzer();
 };
 $('padX').onclick=()=>$('pad').close();
+$('ageBtn').onclick=()=>openPad($('age'),$('ageBtn'));
+$('ptX').onclick=()=>$('ptDlg').close();
 $('anX').onclick=()=>$('anDlg').close();
 $('anSwap').onclick=()=>{
   ['an','nw'].forEach(p=>swapEyes(p+'L',p+'R'));
@@ -1506,7 +1545,7 @@ function markNumeric(){
 }
 markNumeric();
 new MutationObserver(markNumeric).observe(document.body,{childList:true,subtree:true});
-let padIn=null,padOrig='',padStep=0.25;
+let padAnchor=null,padIn=null,padOrig='',padStep=0.25;
 let padHist=[],padPos=0; // every value the box has had since the pad opened: Undo and Redo walk along it one change at a time
 const padNum=s=>{const v=Number(String(s).trim().replace(',','.').replace('−','-'));return isFinite(v)?v:0};
 const padFmtV=(v,axis)=>axis?String(v):(v===0?'0.00':(v<0?'-':'')+Math.abs(v).toFixed(2));
@@ -1527,8 +1566,9 @@ function padChange(text){
   padHist.length=padPos+1;padHist.push(text);padPos=padHist.length-1; // a new change drops anything that could have been redone
   padWrite(text);padShow();
 }
-function openPad(el){
-  padIn=el;padOrig=el.value;padHist=[padOrig];padPos=0;
+function openPad(el,anchor=el){
+  const isAge=el.id==='age';
+  padAnchor=anchor;padIn=el;padOrig=el.value;padHist=[padOrig];padPos=0;
   const grp=el.closest('.qeye')?.querySelector('h3')?.firstChild?.textContent||(el.closest('#qBoth')?'Both':'')||el.closest('[data-group]')?.querySelector('h3')?.firstChild?.textContent||el.closest('.duo')?.querySelector('b')?.textContent||'';
   const lab=document.querySelector(`label[for="${el.id}"]`)?.textContent;
   $('padTitle').textContent=el.dataset.padtitle||(lab?[grp,lab].filter(Boolean).join(' · '):(el.getAttribute('aria-label')||''));
@@ -1536,17 +1576,19 @@ function openPad(el){
   const mini=/^nw[RL][sca]$/.test(el.id); // analyzer New Rx: usually copied then nudged, so only one step each way
   $('pad').dataset.mini=mini?'1':'';
   padStep=ax?(mini?5:/^q.a$/.test(el.id)?15:(isEye(el.dataset.rx||el.id)&&lens==='cl'?10:5)):0.25;
-  $('pad').dataset.axis=ax?'1':'';
+  $('pad').dataset.axis=ax||isAge?'1':'';
+  $('pad').querySelector('[data-k="clear"]').disabled=isAge;
   $('padDown').textContent=ax?`−${padStep}°`:'−0.25';$('padUp').textContent=ax?`+${padStep}°`:'+0.25';
   $('padDown1').textContent=ax?'−30°':'−1.00';$('padUp1').textContent=ax?'+30°':'+1.00';
   $('padDown3').textContent=ax?'−90°':'−3.00';$('padUp3').textContent=ax?'+90°':'+3.00';
+  if(isAge)[['Down3','−10'],['Down1','−5'],['Down','−1'],['Up','+1'],['Up1','+5'],['Up3','+10']].forEach(([id,t])=>{$('pad'+id).textContent=t});
   padShow();
-  el.classList.add('padfocus');
+  anchor.classList.add('padfocus');
   // bring the box into view first, then open the pad on whichever side has room
-  const R0=el.getBoundingClientRect();
-  if(R0.top<0||R0.bottom>innerHeight)el.scrollIntoView({block:'center',behavior:'instant'});
+  const R0=anchor.getBoundingClientRect();
+  if(R0.top<0||R0.bottom>innerHeight)anchor.scrollIntoView({block:'center',behavior:'instant'});
   $('pad').showModal();
-  placePad(el);
+  placePad(anchor);
 }
 // visual position = origin + css value * scale (the windows are zoomed, so this is measured rather than assumed)
 let padCal={ox:0,oy:0,sx:1,sy:1};
@@ -1596,7 +1638,10 @@ $('pad').addEventListener('click',e=>{
   const m=/^(up|down)(\d?)$/.exec(k);
   if(!m)return;
   const dir=m[1]==='up'?1:-1,big=m[2],cur=padNum(padIn.value);
-  if(ax){
+  if(padIn.id==='age'){
+    const by=big==='1'?5:big==='3'?10:1;
+    padChange(String(Math.max(5,Math.min(80,cur+dir*by))));
+  }else if(ax){
     const by=big==='1'?30:big==='3'?90:padStep;
     padChange(String(((Math.round(cur)+dir*by-1)%180+180)%180+1));
   }else{
@@ -1608,7 +1653,7 @@ $('pad').addEventListener('click',e=>{
 });
 $('pad').addEventListener('close',()=>{
   const el=padIn;padIn=null;padDrag=null;
-  if(el)el.classList.remove('padfocus');
+  if(el){el.classList.remove('padfocus');padAnchor.classList.remove('padfocus')}
   if(!el||el.value===padOrig)return;
   if(padAxis(el)&&num(el)>180)el.value='180';
   el.dispatchEvent(new Event('change',{bubbles:true}));
@@ -1653,7 +1698,7 @@ document.querySelectorAll('dialog:not(#pad)').forEach(d=>{
   d.addEventListener('close',()=>{x=y=0;from=null;put()});
 });
 // Close has its own footer under the scrolling contents (not sticky: iPad Safari misplaces sticky items in a scaled window)
-['closeInfo','curX','manX','duoX','quickX','anX','padX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
+['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^[LR][sca]$/.test(id);
@@ -1695,24 +1740,37 @@ const ask=document.createElement('dialog');
 ask.id='askClear';ask.setAttribute('aria-labelledby','askT');
 ask.innerHTML='<h2 id="askT">Are you sure?</h2><p>This clears everything.</p><div class="askrow"><button type="button" data-a="no" autofocus>No</button><button type="button" data-a="yes">Yes</button></div>';
 document.body.appendChild(ask);
-let clearOk=false;
+let clearOk=false,removeAt=null;
+function askRemove(i){
+  if(i===book.active){$('clear').click();return} // same as the big red X
+  removeAt=i;
+  ask.querySelector('p').textContent=`This clears ${book.list[i]?.name?.trim()||'Patient '+(i+1)} only. Other patients are kept.`;
+  ask.showModal();
+}
 document.addEventListener('click',e=>{
   if(clearOk||!e.target.closest('#clear'))return;
-  e.preventDefault();e.stopImmediatePropagation();ask.showModal();
+  e.preventDefault();e.stopImmediatePropagation();
+  removeAt=null;
+  ask.querySelector('p').textContent=`This clears ${$('nm').value.trim()||'Patient '+(book.active+1)} only. Other patients are kept.`;
+  ask.showModal();
 },true);
 ask.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
   if(!b)return;
   ask.close();
-  if(b.dataset.a==='yes'){clearOk=true;$('clear').click();clearOk=false}
+  if(b.dataset.a!=='yes')return;
+  if(removeAt===null){clearOk=true;$('clear').click();clearOk=false}
+  else{book.list[removeAt]=null;writeBook();drawTabs();findPatient()}
 });
 $('clear').onclick=()=>{
   document.querySelectorAll('input:not([type=radio]):not([type=range])').forEach(i=>i.value='');
   $('age').value=30;farManual=null;addManual=null;used.L=used.R=used.A='calc';
   Object.values(duoState).forEach(st=>st.on=false);
   store.glasses=null;store.cl=null;
-  try{localStorage.removeItem(KEY)}catch(e){}
-  calc();
+  stamped=null;showStamp();
+  gender='';showGender();
+  NW.forEach(id=>{$(id).value=''});
+  calc();save();
 };
 
 // ---- Glasses and contact lens modes, each with its own saved data
@@ -1771,12 +1829,123 @@ const fill=o=>IDS.forEach(id=>{
   const v=num($(id));
   if(id.endsWith('s')&&isFinite(v)&&Math.abs(v*4-Math.round(v*4))>1e-6)$(id).value=dioptre(qDn(v))||'0.00';
 });
+// Fifty patients, picked from a list. Switching saves this one, then reloads the page from the other one's record,
+// so nothing half-finished (fan chart, quick chart, analyzer) can carry over from one patient to the next
+const PKEY='rx-patients-v1',SLOTS=50,NW=['R','L'].flatMap(e=>['s','c','a'].map(k=>'nw'+e+k));
+let gender=''; // '', 'Male' or 'Female'
+let stamped=null; // date and time of this patient's test
+let book={active:0,cylPlus:false,list:Array(SLOTS).fill(null)},switching=false;
+function writeBook(){try{localStorage.setItem(PKEY,JSON.stringify(book));return true}catch(e){$('pwarn').hidden=false;return false}}
 function save(){
-  try{
-    store[lens]=snap();
-    localStorage.setItem(KEY,JSON.stringify({name:$('nm').value,phone:$('ph').value,age:$('age').value,dFar:farManual,dAdd:addManual,lens,store,cylPlus}));
-  }catch(e){}
+  if(switching)return;
+  store[lens]=snap();
+  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl;
+  const added=has?book.list[book.active]?.added||Date.now():null;
+  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,store,used,nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
+  book.cylPlus=cylPlus;
+  drawTabs();
+  return writeBook();
 }
+// Five latest patients on the page, then the folder; the window lists every slot
+const hasData=i=>{
+  const on=i===book.active,r=book.list[i];
+  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||r?.store?.glasses||r?.store?.cl);
+};
+const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
+function openList(){
+  $('ptFind').value='';$('ptMsg').textContent='';loadPending=null;$('ptLoad').textContent='Load backup file';
+  drawTabs();findPatient();$('ptDlg').showModal();$('ptList').children[book.active].scrollIntoView({block:'center'});
+}
+// A dashed tab starts a new patient in the first free box
+function newPatient(){
+  if(!hasData(book.active)){$('nm').focus();return}
+  const free=slots().find(i=>!hasData(i));
+  if(free===undefined)openList();else openTab(free);
+}
+function makeSlot(onOpen){
+  const w=document.createElement('div');w.className='pt';
+  const b=document.createElement('button');b.type='button';b.onclick=()=>onOpen(b);
+  const x=document.createElement('button');x.type='button';x.className='del';
+  x.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  x.onclick=()=>askRemove(Number(x.dataset.i));
+  w.append(b,x);return w;
+}
+function setX(x,i,name){x.hidden=i===undefined;if(!x.hidden){x.dataset.i=i;x.setAttribute('aria-label',`Clear ${name}`)}}
+function drawTabs(){
+  const nameOf=i=>(i===book.active?$('nm').value:book.list[i]?.name||'').trim()||`Patient ${i+1}`;
+  if(!$('ptabs').firstChild){
+    for(let n=0;n<5;n++){
+      $('ptabs').appendChild(makeSlot(b=>{if(b.dataset.i)openTab(Number(b.dataset.i));else newPatient()}));
+    }
+    const open=document.createElement('button');open.type='button';open.id='ptOpen';open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','All patients');open.title='All patients';
+    open.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 3h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>';
+    open.onclick=openList;$('ptabs').appendChild(open);
+    for(let i=0;i<SLOTS;i++){
+      const w=makeSlot(()=>{if(i===book.active)$('ptDlg').close();else openTab(i)});
+      w.firstChild.innerHTML='<b></b><span></span>';
+      $('ptList').appendChild(w);
+    }
+  }
+  // newest date stamp first, or when first keyed in if not stamped
+  const when=i=>(i===book.active?stamped:book.list[i]?.stamp)||book.list[i]?.added||(i===book.active?Date.now():0);
+  const latest=slots().filter(hasData).sort((a,b)=>when(b)-when(a)).slice(0,5);
+  [...$('ptabs').children].slice(0,5).forEach((w,n)=>{
+    const b=w.firstChild,i=latest[n],empty=i===undefined;
+    b.dataset.i=empty?'':i;b.classList.toggle('empty',empty);
+    b.textContent=b.title=empty?'New':nameOf(i);
+    b.setAttribute('aria-pressed',empty?n===latest.length&&!hasData(book.active):i===book.active);
+    setX(w.lastChild,i,empty?'':nameOf(i));
+  });
+  [...$('ptList').children].forEach((w,i)=>{
+    const b=w.firstChild,on=i===book.active,r=book.list[i];
+    const phone=(on?$('ph').value:r?.phone||'').trim(),when=on?stamped:r?.stamp;
+    b.querySelector('b').textContent=(on?$('nm').value:r?.name||'').trim()||String(i+1);
+    b.querySelector('span').textContent=when?new Date(when).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+    w.dataset.find=[nameOf(i),phone].join(' ').toLowerCase();
+    b.title=nameOf(i);b.setAttribute('aria-current',on);b.classList.toggle('recent',latest.includes(i));
+    setX(w.lastChild,hasData(i)?i:undefined,nameOf(i));
+  });
+}
+function findPatient(){
+  const t=$('ptFind').value.trim().toLowerCase();
+  [...$('ptList').children].forEach(b=>{b.hidden=!!t&&!b.dataset.find.includes(t)});
+}
+$('ptFind').addEventListener('input',findPatient);
+function openTab(i){
+  if(i===book.active||save()===false)return;
+  book.active=i;
+  if(!writeBook())return;
+  switching=true;location.reload();
+}
+function showGender(){$('genBtn').textContent=gender||'Select'}
+$('genBtn').onclick=()=>{gender=gender==='Male'?'Female':'Male';showGender();save()};
+function showStamp(){$('stampBtn').textContent=stamped?new Date(stamped).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'Date stamp'}
+$('stampBtn').onclick=()=>{stamped=Date.now();showStamp();save()};
+// Backup: every patient in one file. Loading replaces the whole list, so it takes a second tap
+let loadPending=null;
+$('ptSave').onclick=()=>{
+  save();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(book)],{type:'application/json'}));
+  a.download=`rx-patients-${new Date().toLocaleDateString('en-CA')}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  $('ptMsg').textContent=`Backup made: ${a.download}`;
+};
+$('ptLoad').onclick=()=>{
+  if(!loadPending){$('ptFile').value='';$('ptFile').click();return}
+  book=loadPending;
+  if(writeBook()){switching=true;location.reload()}
+};
+$('ptFile').addEventListener('change',async()=>{
+  const f=$('ptFile').files[0];if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!Array.isArray(d.list)||d.list.length>SLOTS||!(d.active>=0&&d.active<SLOTS))throw 0;
+    loadPending=d;$('ptLoad').textContent='Tap again to replace all';
+    $('ptMsg').textContent=`${f.name} will replace every patient on this device.`;
+  }catch(e){loadPending=null;$('ptMsg').textContent='That is not a patient backup file.'}
+});
 function showLens(){
   document.documentElement.dataset.mode=lens;
   $('lensBtn').setAttribute('aria-pressed',lens==='cl');
@@ -1811,20 +1980,30 @@ let saveTimer;
 ['click','input','change'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,250)}));
 window.addEventListener('pagehide',save);
 try{
-  const o=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(o){
-    $('nm').value=o.name||'';$('ph').value=o.phone||'';if(o.age)$('age').value=o.age;if(typeof o.dFar==='number')farManual=o.dFar;if(typeof o.dAdd==='number')addManual=o.dAdd;
-    Object.assign(store,o.store||{});
-    lens=o.lens==='cl'?'cl':'glasses';
-    cylPlus=!!o.cylPlus;
-  }
-}catch(e){}
+  const saved=JSON.parse(localStorage.getItem(PKEY)||'null'),old=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(saved)book=saved;else if(old){book.list[0]=old;book.cylPlus=!!old.cylPlus}
+  const o=book.list[book.active]||{};
+  $('nm').value=o.name||'';$('ph').value=o.phone||'';$('age').value=o.age||30;
+  farManual=typeof o.dFar==='number'?o.dFar:null;addManual=typeof o.dAdd==='number'?o.dAdd:null;
+  Object.assign(store,o.store||{});Object.assign(used,o.used||{});
+  lens=o.lens==='cl'?'cl':'glasses';
+  cylPlus=!!book.cylPlus;
+  NW.forEach(id=>{$(id).value=o.nw?.[id]||''});
+  stamped=o.stamp||null;
+  gender=o.gender||'';
+  if(writeBook()&&old)localStorage.removeItem(KEY);
+}catch(e){$('pwarn').hidden=false}
 fill(store[lens]);
 syncOther();
+showStamp();
+showGender();
 showLens();
 showCyl();
 applyForm();
 calc();
+drawTabs();
+if(!$('pwarn').hidden)$('ptabs').querySelectorAll('button').forEach(b=>{b.disabled=true});
+$('nm').addEventListener('input',drawTabs);
 
 ['click','change','input'].forEach(type=>document.addEventListener(type,e=>{
   const el=e.target.closest('#quick input:not([type=radio]):not([data-rx])');
