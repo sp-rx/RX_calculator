@@ -575,7 +575,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 dialog{cursor:pointer}.dlgin{cursor:auto}
 /* one Close button on every window and the number pad: a full-width bar at the bottom, 44px high on screen at any --ui */
 dialog[open]{display:flex;flex-direction:column}
-dialog[open]{overflow:hidden!important}
+dialog[open]{overflow:visible!important}
 dialog .dlgin{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .dlgfoot{display:flex;flex:none;padding:8px;cursor:auto}
 dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
@@ -760,6 +760,73 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
 #quick .qeye th,#quick .qeye td{height:clamp(68px,11dvh,140px);padding-top:12px;padding-bottom:12px}
 #quick .qeye td,#quick .qeye td *{font-size:clamp(18px,3vw,25px)!important}
 #quick .qeye th,#quick .qeye th label{font-size:clamp(14px,2vw,17px)!important}
+/* the dimmed area around a window is made of four large see-through buttons; any of them closes it */
+button.outside{position:absolute!important;display:block;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;max-width:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:1!important;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+button.outside.ot{left:-200vw;width:500vw;bottom:100%;height:300vh}
+button.outside.ob{left:-200vw;width:500vw;top:100%;height:300vh}
+button.outside.ol{right:100%;top:0;height:100%;width:300vw}
+button.outside.or{left:100%;top:0;height:100%;width:300vw}
+/* current Rx sets 1, 2, 3 and the quick-enter buttons */
+.rxset{margin-top:12px}
+.rxset .sethd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px}
+.rxset .sethd b{font-size:var(--fl)}
+.rxset .sethd .swapbtn{margin:0}
+.setopen{display:block;width:100%;min-height:48px;border:1.5px dashed var(--mute);border-radius:12px;background:transparent;color:var(--ink);font-weight:700}
+.padimp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;clear:both}
+.padimp>span{font-weight:700}
+.padimp button:disabled,.arrows button:disabled{opacity:.3}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;min-height:44px;padding:0;border:1.5px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;touch-action:manipulation}
+/* Current and Manual windows: Sph, Cyl and Axis side by side */
+html:root main :is(#curRx,#manRx) section[data-group]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:4px 8px!important;align-content:start;padding-bottom:6px!important}
+html:root main :is(#curRx,#manRx) section[data-group]>h3,html:root main :is(#curRx,#manRx) section[data-group]>.se{grid-column:1/-1;margin-top:0}
+html:root main :is(#curRx,#manRx) section[data-group]>h3{grid-row:1}
+html:root main :is(#curRx,#manRx) section[data-group]>.se{grid-row:4}
+html:root main :is(#curRx,#manRx) section[data-group]>label{grid-row:2;margin:4px 0 0;text-align:center}
+html:root main :is(#curRx,#manRx) section[data-group]>.in{grid-row:3;min-width:0}
+html:root main :is(#curRx,#manRx) section[data-group]>label:nth-of-type(1),html:root main :is(#curRx,#manRx) section[data-group]>.in:nth-of-type(1){grid-column:1}
+html:root main :is(#curRx,#manRx) section[data-group]>label:nth-of-type(2),html:root main :is(#curRx,#manRx) section[data-group]>.in:nth-of-type(2){grid-column:2}
+html:root main :is(#curRx,#manRx) section[data-group]>label:nth-of-type(3),html:root main :is(#curRx,#manRx) section[data-group]>.in:nth-of-type(3){grid-column:3}
+html:root main :is(#curRx,#manRx) section[data-group]>.in input{width:100%;min-width:0;padding-left:2px;padding-right:2px;text-align:center}
+#curRx .addbar{margin-top:8px!important;padding-top:6px!important;padding-bottom:6px!important}
+/* one box per Rx: Sph / Cyl x Axis */
+.one>label,.one>.in,.one>.anfld{display:none!important}
+html:root body main #vec [data-group].one>.in{display:none!important}
+html:root body .one>button.rxone{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:100%!important;min-width:0;min-height:48px;height:auto!important;margin:4px 0;padding:6px 8px!important;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:19px;white-space:nowrap}
+html:root body .anrow.one>button.rxone{grid-column:2/-1;grid-row:auto;flex:1}
+html:root body .one>button.rxone[data-ro]{background:transparent;opacity:1;pointer-events:none}
+html:root body .one>button.rxone.bad{border-color:#d0453a}
+html:root body .one>button.rxone.padfocus{outline:3px solid var(--acc);outline-offset:1px}
+.rxone .neg{color:var(--neg)}
+.rxone small{display:none;font-size:13px;color:var(--mute)}
+body.showap .rxone small{display:block}
+#pad .padhd{min-height:calc(34px / var(--k))}
+#pad .padrow{display:grid;grid-template-columns:4.6em repeat(3,minmax(0,1fr));gap:6px;align-items:center;text-align:center;padding:6px 8px}
+#pad .padrow>span{text-align:left}
+#pad .padrow .part{display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px 2px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--ink);touch-action:manipulation}
+#pad .padrow .part small{font-size:12px;color:var(--mute);font-weight:600}
+#pad .padrow .part b{font-size:22px;line-height:1.2}
+#pad .padrow .part b.neg{color:var(--neg)}
+#pad .padrow button.part[aria-pressed="true"]{border-color:var(--acc);background:var(--card)}
+/* Import buttons match the other pad buttons */
+#pad .padimp{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;gap:9px;margin:0 0 9px}
+#pad .padimp[hidden]{display:none}
+#pad .padimp button{min-height:46px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;touch-action:manipulation}
+#pad .padkeys .k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Final prescription sits above Current prescription */
+.colA{margin-top:32px}
+.colA>h2:first-child{margin-top:0}
+/* unselected Rx stay solid; the selection box still shows which one is in use */
+.pr.full,.pr.use.dim .sub,.pr.use.dim .cur,.pr.use.dim .manbtn{opacity:1!important}
+/* one size for every Rx */
+:root{--frx:20px}
+@media (max-width:699px){:root{--frx:16px}}
+html:root:root body :is(#_,.cur,.cur :not(.inse,.inse *,.mute),.rx,.rx :not(.inse,.inse *),.rxone,.rxone *,.anmain,.anmain *,.fcyl input,#addC,#addV,#addM,#S2add,#S3add,#quick .qeye th,#quick .qeye th label,#quick .qeye td,#quick .qeye td *,#pad .part b){font-size:var(--frx)!important}
+/* spacing for the moved parts */
+#guide .rxnow,#duo .rxnow{margin:0 0 12px}
+#anDlg #anHeat{margin:0 0 10px}
+#quick #qBoth{margin-top:14px}
+#quick .tabs{margin-top:14px}
 </style>
 </head>
 <body>
@@ -772,6 +839,30 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
   <div><label for="genBtn">Gender</label><button type="button" id="genBtn">Select</button></div>
   <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
   <button type="button" id="stampBtn" aria-live="polite">Date stamp</button>
+</div>
+<div class="colB">
+<h2>Final prescription</h2>
+<div class="pctpanel">
+<div class="pctbar">
+  <label for="pct">Far <b id="pctVal">—</b></label>
+  <input id="pct" type="range" min="0" max="100" step="1" value="0">
+  <span id="pctRec"></span>
+  <button type="button" id="pctAuto">Auto</button>
+</div>
+<div class="pctbar">
+  <label for="pctA">Add <b id="pctValA">—</b></label>
+  <input id="pctA" type="range" min="0" max="100" step="1" value="0">
+  <span id="pctRecA"></span>
+  <button type="button" id="pctAutoA">Auto</button>
+</div>
+</div>
+<div class="panel">
+<div class="two eq" aria-live="polite">
+  <section class="card out eye-l"><h3>Left</h3><div id="oL"></div></section>
+  <section class="card out eye-r"><h3>Right</h3><div id="oR"></div></section>
+</div>
+<div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div>
+</div>
 </div>
 <div class="colA">
 <h2>Current prescription</h2>
@@ -807,34 +898,10 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
 <div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="anBtn">Analyzer</button><button id="copy">Copy to both eyes</button><button id="swapV">⇄ Swap Left / Right</button></div>
 
 </div>
-<div class="colB">
-<h2>Final prescription</h2>
-<div class="pctpanel">
-<div class="pctbar">
-  <label for="pct">Far <b id="pctVal">—</b></label>
-  <input id="pct" type="range" min="0" max="100" step="1" value="0">
-  <span id="pctRec"></span>
-  <button type="button" id="pctAuto">Auto</button>
-</div>
-<div class="pctbar">
-  <label for="pctA">Add <b id="pctValA">—</b></label>
-  <input id="pctA" type="range" min="0" max="100" step="1" value="0">
-  <span id="pctRecA"></span>
-  <button type="button" id="pctAutoA">Auto</button>
-</div>
-</div>
-<div class="panel">
-<div class="two eq" aria-live="polite">
-  <section class="card out eye-l"><h3>Left</h3><div id="oL"></div></section>
-  <section class="card out eye-r"><h3>Right</h3><div id="oR"></div></section>
-</div>
-<div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div>
-</div>
-</div>
 <dialog id="guide" aria-labelledby="gt">
   <button id="closeInfo" aria-label="Close">✕</button>
   <h2 id="gt">Which lines are darker?</h2>
-  <div id="dials"></div><div class="rxnow two" aria-live="polite"></div>
+  <div class="rxnow two" aria-live="polite"></div><div id="dials"></div>
   <div class="dialbar"><button id="hl">Highlight: on</button></div>
   <div class="viewbar"><button type="button" id="guideView"></button></div>
 </dialog>
@@ -842,6 +909,7 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
   <button type="button" id="curX" aria-label="Close">✕</button>
   <h2 id="curT">Current prescription</h2>
 <div class="panel">
+<div class="sethd"><b>1. Main current prescription</b><span class="arrows"><button type="button" data-end disabled aria-label="Move 1 up">▲</button><button type="button" data-trade="12" aria-label="Move 1 down">▼</button></span></div>
 <div class="currow"><button type="button" id="swapC" class="swapbtn">⇄ Swap Left / Right</button><button type="button" id="zeroC" class="swapbtn">Set all to 0.00</button></div>
 <div class="two eq">
   <section class="card eye-l" data-group="L"><h3>Left</h3></section>
@@ -849,6 +917,28 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
 </div>
 
 <div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
+</div>
+<div class="rxset" data-set="2">
+<button type="button" class="setopen" data-open="2">+ Add 2. Secondary current prescription</button>
+<div class="panel setbody">
+<div class="sethd"><b>2. Secondary current prescription</b><span class="arrows"><button type="button" data-trade="12" aria-label="Move 2 up">▲</button><button type="button" data-trade="23" aria-label="Move 2 down">▼</button></span><button type="button" class="swapbtn" data-swapset="2">⇄ Swap Left / Right</button><button type="button" class="swapbtn" data-shut="2">✕ Close secondary</button></div>
+<div class="two eq">
+  <section class="card eye-l" data-group="S2L"><h3>Left</h3></section>
+  <section class="card eye-r" data-group="S2R"><h3>Right</h3></section>
+</div>
+<div class="addbar"><label for="S2add">Add (D)</label><div class="in"><input id="S2add" data-kind="d" data-padtitle="2. Secondary · Add (D)" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
+</div>
+</div>
+<div class="rxset" data-set="3">
+<button type="button" class="setopen" data-open="3">+ Add 3. Tertiary current prescription</button>
+<div class="panel setbody">
+<div class="sethd"><b>3. Tertiary current prescription</b><span class="arrows"><button type="button" data-trade="23" aria-label="Move 3 up">▲</button><button type="button" data-end disabled aria-label="Move 3 down">▼</button></span><button type="button" class="swapbtn" data-swapset="3">⇄ Swap Left / Right</button><button type="button" class="swapbtn" data-shut="3">✕ Close tertiary</button></div>
+<div class="two eq">
+  <section class="card eye-l" data-group="S3L"><h3>Left</h3></section>
+  <section class="card eye-r" data-group="S3R"><h3>Right</h3></section>
+</div>
+<div class="addbar"><label for="S3add">Add (D)</label><div class="in"><input id="S3add" data-kind="d" data-padtitle="3. Tertiary · Add (D)" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
+</div>
 </div>
 </dialog>
 <dialog id="manRx" aria-labelledby="manT">
@@ -865,15 +955,17 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
 </dialog>
 </main>
 <dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div class="ptio"><button type="button" id="ptSave">Save backup file</button><button type="button" id="ptLoad">Load backup file</button></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
-<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="rxnow two" aria-live="polite"></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
-<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div><div id="qBoth" class="qctl"></div><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div></dialog>
-<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx is the same as the page; changing it here changes it everywhere.</p><div class="anopts"><button type="button" id="anCopy">Copy current to new</button> <button type="button" id="anClear">Clear new Rx</button> <button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><div id="anDeltas"><div class="anout" data-delta="R" aria-live="polite"></div><div class="anout" data-delta="L" aria-live="polite"></div></div><div id="anRecDelta" aria-live="polite"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><p class="anhint" id="anRecHint"></p></section><section id="anHeat" class="ancard"><div class="anbar"><b class="antitle"><span class="wide">Delta difference</span><span class="narrow">Delta</span> (R − L)</b><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div><div id="anMap"></div></section></dialog>
-<dialog id="pad" aria-label="Number pad"><button type="button" id="padX" aria-label="Close">✕</button><div class="padhd" id="padTitle"></div><div class="padrows"><div class="padrow"><span>Current</span><b id="padCur"></b></div><div class="padrow typing"><span>Typing</span><output id="padVal" aria-live="polite"></output></div></div><div class="padkeys">
+<dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div class="rxnow two" aria-live="polite"></div><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
+<dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><div id="qBoth" class="qctl"></div><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div></dialog>
+<dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><section id="anHeat" class="ancard"><div class="anbar"><b class="antitle"><span class="wide">Delta difference</span><span class="narrow">Delta</span> (R − L)</b><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div><div id="anMap"></div></section><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx is the same as the page; changing it here changes it everywhere.</p><div class="anopts"><button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><div id="anDeltas"><div class="anout" data-delta="R" aria-live="polite"></div><div class="anout" data-delta="L" aria-live="polite"></div></div><div id="anRecDelta" aria-live="polite"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><p class="anhint" id="anRecHint"></p></section></dialog>
+<dialog id="pad" aria-label="Number pad"><button type="button" id="padX" aria-label="Close">✕</button><div class="padhd" id="padTitle"></div><div class="padrows"><div class="padrow" id="padCur"></div><div class="padrow typing" id="padVal" aria-live="polite"></div></div><div class="padimp" id="padImp"><span>Import Rx</span><button type="button" data-from="1">1</button><button type="button" data-from="2">2</button><button type="button" data-from="3">3</button></div><div class="padkeys">
+<div class="k4 bar2"><button type="button" class="t" data-k="undo" id="padUndo">Undo</button><button type="button" class="t" data-k="redo" id="padRedo">Redo</button><button type="button" class="t" data-k="clear">Clear</button><button type="button" class="t" data-k="clearall">Clear all</button></div>
 <div class="k6 bar"><button type="button" class="t" data-k="down3" id="padDown3" aria-label="Decrease power by 3">−3.00</button><button type="button" class="t" data-k="down1" id="padDown1" aria-label="Decrease power by 1">−1.00</button><button type="button" class="t" data-k="down" id="padDown" aria-label="Decrease power">−0.25</button><button type="button" class="t" data-k="up" id="padUp" aria-label="Increase power">+0.25</button><button type="button" class="t" data-k="up1" id="padUp1" aria-label="Increase power by 1">+1.00</button><button type="button" class="t" data-k="up3" id="padUp3" aria-label="Increase power by 3">+3.00</button></div>
-<div class="k3 bar2"><button type="button" class="t" data-k="undo" id="padUndo">Undo</button><button type="button" class="t" data-k="redo" id="padRedo">Redo</button><button type="button" class="t" data-k="clear">Clear</button></div>
 </div></dialog>
 <script>
 const $=id=>document.getElementById(id);
+// Current Rx sets: 1 Main (used in all calculations), 2 Secondary, 3 Tertiary
+const XG=['S2L','S2R','S3L','S3R'],SET_NAME={1:'Main',2:'Secondary',3:'Tertiary'},opened={2:false,3:false};
 document.querySelectorAll('[data-group]').forEach(box=>{
   const g=box.dataset.group;
   const h=box.querySelector('h3');
@@ -897,7 +989,7 @@ function qControls(g,who){
   return one('q'+g+'a','a','Plus cyl axis (°)')+one('q'+g+'e','d','SE adjust (D)');
 }
 $('qBoth').innerHTML=qControls('B','Both');
-$('qEyes').innerHTML=['L','R'].map(e=>{const n=e==='L'?'Left':'Right';return`<section class="qeye" data-eye="${e}"><h3>${n}</h3><div class="qctl">${qControls(e,n)}</div><div class="qcur"><label><input type="radio" name="qr${e}" data-p="0">Current</label>${rxBoxes('q',e)}</div><div class="qout" aria-live="polite"></div></section>`}).join('');
+$('qEyes').innerHTML=['L','R'].map(e=>{const n=e==='L'?'Left':'Right';return`<section class="qeye" data-eye="${e}"><h3>${n}</h3><div class="qcur"><label><input type="radio" name="qr${e}" data-p="0">Current</label>${rxBoxes('q',e)}</div><div class="qout" aria-live="polite"></div><div class="qctl">${qControls(e,n)}</div></section>`}).join('');
 function drawQuick(){
   if(!$('quick').open)return;
   $('qCyl').textContent=lens==='cl'?'Cyl format: minus (CL)':$('cylForm').textContent;$('qCyl').disabled=lens==='cl';
@@ -1124,7 +1216,7 @@ function toForm(g,plus){
 }
 let cylPlus=false;
 const plusForm=()=>cylPlus&&lens!=='cl'; // contact lenses are always written in minus cyl
-function applyForm(){(lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR','ML','MR']).forEach(g=>toForm(g,plusForm()))}
+function applyForm(){(lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR','ML','MR',...XG]).forEach(g=>toForm(g,plusForm()))}
 const useCls=(k,w)=>'pr use '+(used[k]===w?'sel':'dim');
 const PEN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 const penBtn=k=>`<button type="button" class="manedit" data-edit="${k}" aria-label="Edit manual Rx" title="Edit">${PEN}</button>`;
@@ -1146,7 +1238,7 @@ function calc(){
   const{age,amp,lim}=ageLimit();
   $('ageVal').textContent=age;
   $('ageInfo').textContent=`(${sign(lim)} D)`;
-  ['L','R','B','VL','VR','ML','MR'].forEach(g=>{const r=read(g);$('se'+g).innerHTML=r.err?'SE —':seText(r.M)});
+  ['L','R','B','VL','VR','ML','MR',...XG].forEach(g=>{const r=read(g);$('se'+g).innerHTML=r.err?'SE —':seText(r.M)});
   paintNeg();
   const mono=!$('mon').hidden;
   const sizes=['L','R'].map(e=>{const a=plusCyl(read(mono?'V'+e:'B'));return a.err?0:Math.abs(a.s)+0.48*Math.abs(a.c)}).filter(x=>x>0);
@@ -1196,6 +1288,7 @@ function calc(){
   updateAdd(seSum,addManual===null?'Recommended':'Adjusted',pctA);
   drawQuick();
   drawRxNow();
+  drawSets();
 }
 // Current and new full Rx inside the fan chart and duochrome: one column per eye, like the main page
 // Editable copies of the page's Current Rx: typing in a box writes straight to the real field, so every rule there applies
@@ -1279,7 +1372,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setMenu.hidden){to
 let locked=false;
 $('lock').onclick=()=>{
   locked=!locked;
-  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','setBtn','closeInfo','curX','curBtn','manX','quickX','duoX'].includes(el.id))el.disabled=locked});
+  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','setBtn','closeInfo','curX','curBtn','manX','quickX','duoX'].includes(el.id)&&!el.classList.contains('outside'))el.disabled=locked});
+  drawSets();
   $('lock').textContent=locked?'Unlock':'Lock';
 };
 // One dial for binocular, two for monocular, always reflecting the inputs
@@ -1584,8 +1678,6 @@ $('anSwap').onclick=()=>{
 };
 document.querySelectorAll('[data-ansrc]').forEach(b=>b.onclick=()=>{anSrc=b.dataset.ansrc;drawRec()});
 $('anOrder').onclick=()=>{$('swap').onclick();drawAnalyzer()};
-$('anCopy').onclick=()=>{['R','L'].forEach(e=>['s','c','a'].forEach(k=>{$('nw'+e+k).value=$('an'+e+k).value||(k==='a'?'0':'0.00')}));drawAnalyzer();paintNeg()};
-$('anClear').onclick=()=>{['R','L'].forEach(e=>['s','c','a'].forEach(k=>{$('nw'+e+k).value=''}));drawAnalyzer()};
 $('anDlg').addEventListener('input',drawAnalyzer);
 $('anDlg').addEventListener('change',e=>{
   const el=e.target;
@@ -1605,43 +1697,78 @@ function markNumeric(){
 }
 markNumeric();
 new MutationObserver(markNumeric).observe(document.body,{childList:true,subtree:true});
-let padAnchor=null,padIn=null,padOrig='',padStep=0.25;
-let padHist=[],padPos=0; // every value the box has had since the pad opened: Undo and Redo walk along it one change at a time
+let padAnchor=null,padIn=null,padStep=0.25;
+let padHist=[],padPos=0; // every change since the pad opened: Undo and Redo walk along it one at a time
 const padNum=s=>{const v=Number(String(s).trim().replace(',','.').replace('−','-'));return isFinite(v)?v:0};
 const padFmtV=(v,axis)=>axis?String(v):(v===0?'0.00':(v<0?'-':'')+Math.abs(v).toFixed(2));
-const padFmt=s=>(s.trim()===''?(padIn&&padAxis(padIn)?'0':'0.00'):s.trim()).replace('-','−');
+// Sph, Cyl and Axis that belong together: the pad edits all three
+const TRIO=/^(?:[LRB]|V[LR]|M[LR]|S[23][LR]|(?:an|nw)[LR]|m(?:\d|q)[LR])[sca]$/;
+const PART={s:'Sph',c:'Cyl',a:'Axis'};
+const trioOf=el=>TRIO.test(el.id)?['s','c','a'].map(k=>$(el.id.slice(0,-1)+k)):[el];
+let padOrigs={},padCleans={}; // per box: the value when the pad opened, and an imported value to leave untouched
+const padFmt=(v,el)=>(v.trim()===''?(padAxis(el)?'0':'0.00'):v.trim()).replace('-','−');
+// remember the starting values of the boxes on show
+function padTrack(){trioOf(padIn).forEach(i=>{if(!(i.id in padOrigs))padOrigs[i.id]=i.value})}
 function padShow(){
-  const cur=padFmt(padOrig),now=padFmt(padIn.value);
-  $('padCur').textContent=cur;$('padVal').textContent=now;
-  // minus numbers are red, plus numbers stay black
-  $('padCur').classList.toggle('neg',cur.startsWith('−'));
-  $('padVal').classList.toggle('neg',now.startsWith('−'));
+  const list=trioOf(padIn);
+  const cell=(i,v,tag,attr)=>{
+    const t=padFmt(v,i),name=list.length>1?PART[i.id.slice(-1)]:'';
+    return`<${tag} class="part"${attr}>${name?`<small>${name}</small>`:''}<b${t.startsWith('−')?' class="neg"':''}>${t}</b></${tag}>`;
+  };
+  $('padCur').innerHTML='<span>Current</span>'+list.map(i=>cell(i,padOrigs[i.id],'div','')).join('');
+  $('padVal').innerHTML='<span>Typing</span>'+list.map(i=>cell(i,i.value,'button',` type="button" data-part="${i.id}" aria-pressed="${i===padIn}"`)).join('');
   $('padUndo').disabled=padPos===0;
   $('padRedo').disabled=padPos>=padHist.length-1;
+  drawImport();drawOne();
 }
-function padWrite(text){padIn.value=text;padIn.dispatchEvent(new Event('input',{bubbles:true}))}
-function padGo(i){padPos=i;padWrite(padHist[i]);padShow()}
-function padChange(text){
-  if(text===padIn.value)return;
-  padHist.length=padPos+1;padHist.push(text);padPos=padHist.length-1; // a new change drops anything that could have been redone
-  padWrite(text);padShow();
+function padWrite(el,text){el.value=text;el.dispatchEvent(new Event('input',{bubbles:true}))}
+// the same rounding a box gets when typed into
+function padFinish(el){
+  if(el.value===padOrigs[el.id]||el.value===padCleans[el.id])return;
+  if(padAxis(el)&&num(el)>180)el.value='180';
+  el.dispatchEvent(new Event('change',{bubbles:true}));
 }
-function openPad(el,anchor=el){
-  const isAge=el.id==='age';
-  padAnchor=anchor;padIn=el;padOrig=el.value;padHist=[padOrig];padPos=0;
-  const grp=el.closest('.qeye')?.querySelector('h3')?.firstChild?.textContent||(el.closest('#qBoth')?'Both':'')||el.closest('[data-group]')?.querySelector('h3')?.firstChild?.textContent||el.closest('.duo')?.querySelector('b')?.textContent||'';
-  const lab=document.querySelector(`label[for="${el.id}"]`)?.textContent;
-  $('padTitle').textContent=el.dataset.padtitle||(lab?[grp,lab].filter(Boolean).join(' · '):(el.getAttribute('aria-label')||''));
-  const ax=padAxis(el);
+// the step buttons follow whichever of Sph, Cyl or Axis is selected
+function padSetup(el){
+  padIn=el;padTrack();
+  const isAge=el.id==='age',ax=padAxis(el);
   const mini=/^nw[RL][sca]$/.test(el.id); // analyzer New Rx: usually copied then nudged, so only one step each way
   $('pad').dataset.mini=mini?'1':'';
   padStep=ax?(mini?5:/^q.a$/.test(el.id)?15:(isEye(el.dataset.rx||el.id)&&lens==='cl'?10:5)):0.25;
   $('pad').dataset.axis=ax||isAge?'1':'';
-  $('pad').querySelector('[data-k="clear"]').disabled=isAge;
+  $('pad').querySelectorAll('[data-k^="clear"]').forEach(b=>{b.disabled=isAge});
   $('padDown').textContent=ax?`−${padStep}°`:'−0.25';$('padUp').textContent=ax?`+${padStep}°`:'+0.25';
   $('padDown1').textContent=ax?'−30°':'−1.00';$('padUp1').textContent=ax?'+30°':'+1.00';
   $('padDown3').textContent=ax?'−90°':'−3.00';$('padUp3').textContent=ax?'+90°':'+3.00';
   if(isAge)[['Down3','−10'],['Down1','−5'],['Down','−1'],['Up','+1'],['Up1','+5'],['Up3','+10']].forEach(([id,t])=>{$('pad'+id).textContent=t});
+}
+// after switching between binocular and monocular, move to the vector box that is now on show
+function padRetarget(){
+  const id=padIn.id,mono=!$('mon').hidden;
+  const next=mono&&/^B[sca]$/.test(id)?'VL'+id.slice(-1):!mono&&/^V[LR][sca]$/.test(id)?'B'+id.slice(-1):null;
+  if(next)padSetup($(next));
+}
+function padGo(i){
+  const back=i<padPos,step=padHist[back?padPos:i];
+  padPos=i;
+  if(step.imp){rxRestore(back?step.imp.before:step.imp.after);padRetarget()}
+  else if(step.multi)step.multi.forEach(c=>padWrite($(c.id),back?c.from:c.to));
+  else{const el=$(step.id);padSetup(el);padWrite(el,back?step.from:step.to)}
+  padShow();
+}
+function padChange(text){
+  if(text===padIn.value)return;
+  padHist.length=padPos+1;padHist.push({id:padIn.id,from:padIn.value,to:text});padPos=padHist.length-1; // a new change drops anything that could have been redone
+  padWrite(padIn,text);padShow();
+}
+$('pad').addEventListener('click',e=>{
+  const p=e.target.closest('[data-part]');
+  if(!p||p.dataset.part===padIn.id)return;
+  padFinish(padIn);padSetup($(p.dataset.part));padShow();
+});
+function openPad(el,anchor=el){
+  padAnchor=anchor;padHist=[null];padPos=0;padOrigs={};padCleans={};
+  padSetup(el);
   padShow();
   anchor.classList.add('padfocus');
   // bring the box into view first, then open the pad on whichever side has room
@@ -1694,6 +1821,17 @@ $('pad').addEventListener('click',e=>{
   const k=b.dataset.k,ax=padAxis(padIn);
   if(k==='undo'){if(padPos>0)padGo(padPos-1);return}
   if(k==='redo'){if(padPos<padHist.length-1)padGo(padPos+1);return}
+  if(k==='clearall'){
+    const list=trioOf(padIn);
+    askThen('Are you sure?',list.length>1?'Sph, Cyl and Axis will all be set to 0.':'This will be set to 0.',()=>{
+      const multi=list.map(i=>({id:i.id,from:i.value,to:padAxis(i)?'0':'0.00'})).filter(c=>c.from!==c.to);
+      if(!multi.length)return;
+      padHist.length=padPos+1;padHist.push({multi});padPos=padHist.length-1;
+      multi.forEach(c=>padWrite($(c.id),c.to));
+      padShow();
+    });
+    return;
+  }
   if(k==='clear'){padChange(ax?'0':'0.00');return}
   const m=/^(up|down)(\d?)$/.exec(k);
   if(!m)return;
@@ -1713,10 +1851,10 @@ $('pad').addEventListener('click',e=>{
 });
 $('pad').addEventListener('close',()=>{
   const el=padIn;padIn=null;padDrag=null;
-  if(el){el.classList.remove('padfocus');padAnchor.classList.remove('padfocus')}
-  if(!el||el.value===padOrig)return;
-  if(padAxis(el)&&num(el)>180)el.value='180';
-  el.dispatchEvent(new Event('change',{bubbles:true}));
+  if(!el)return;
+  padAnchor.classList.remove('padfocus');
+  trioOf(el).forEach(padFinish);
+  drawOne();
 });
 document.querySelectorAll('dialog').forEach(d=>{
   const box=document.createElement('div');box.className='dlgin';box.tabIndex=-1;box.autofocus=true; // opening a window focuses the window, not its first field
@@ -1761,7 +1899,7 @@ document.querySelectorAll('dialog:not(#pad)').forEach(d=>{
 ['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
-const isEye=id=>/^[LR][sca]$/.test(id);
+const isEye=id=>/^(S[23])?[LR][sca]$/.test(id);
 document.addEventListener('change',e=>{
   const el=e.target,k=el.dataset.kind;
   if(!k||el.value.trim()===''||!isFinite(num(el)))return;
@@ -1790,7 +1928,7 @@ function showCyl(){$('cylForm').textContent=$('qCyl').textContent=`Cyl format: $
 $('cylForm').onclick=()=>{
   cylPlus=!cylPlus;
   // rewrite what is already keyed in, then redraw the results
-  (lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR','ML','MR']).forEach(g=>toForm(g,plusForm()));
+  (lens==='cl'?['B','VL','VR']:['L','R','B','VL','VR','ML','MR',...XG]).forEach(g=>toForm(g,plusForm()));
   showCyl();calc();
 };
 $('swap').onclick=()=>{rightFirst=!rightFirst;applyOrder()};
@@ -1815,10 +1953,16 @@ document.addEventListener('click',e=>{
   ask.querySelector('p').textContent=`${$('nm').value.trim()||'Patient '+(book.active+1)}: name, age, gender and phone are kept.`;
   ask.showModal();
 },true);
+let onYes=null;
+function askThen(title,text,fn){onYes=fn;$('askT').textContent=title;ask.querySelector('p').textContent=text;ask.showModal()}
+const askText=ask.querySelector('p').textContent;
+ask.addEventListener('close',()=>{onYes=null;ask.querySelector('p').textContent=askText});
 ask.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
   if(!b)return;
+  const fn=onYes;onYes=null;
   ask.close();
+  if(fn){if(b.dataset.a==='yes')fn();return}
   if(b.dataset.a!=='yes')return;
   if(removeAt===null){clearOk=true;$('clear').click();clearOk=false}
   else{
@@ -1831,6 +1975,7 @@ $('clear').onclick=()=>{
   farManual=null;addManual=null;used.L=used.R=used.A='calc';
   Object.values(duoState).forEach(st=>st.on=false);
   store.glasses=null;store.cl=null;
+  opened[2]=opened[3]=false;
   NW.forEach(id=>{$(id).value=''});
   calc();save();
 };
@@ -1883,7 +2028,7 @@ function convertEye(o,g,toCL){
   const ax=cc?String(toCL?snapAxis(a):Math.round(((a%180)+180)%180)||180):'';
   return{[g+'s']:dioptre(sph),[g+'c']:cc?dioptre(cc):'0.00',[g+'a']:ax};
 }
-const IDS=['L','R','B','VL','VR','ML','MR'].flatMap(g=>['s','c','a'].map(k=>g+k)).concat(['addC','addV','addM']);
+const IDS=['L','R','B','VL','VR','ML','MR'].flatMap(g=>['s','c','a'].map(k=>g+k)).concat(['addC','addV','addM'],XG.flatMap(g=>['s','c','a'].map(k=>g+k)),['S2add','S3add']);
 const store={glasses:null,cl:null},KEY='rx-calculator-v1';
 const snap=()=>{const o=Object.fromEntries(IDS.map(id=>[id,$(id).value]));return IDS.every(id=>!o[id])?null:o};
 const fill=o=>IDS.forEach(id=>{
@@ -2022,8 +2167,8 @@ function syncOther(){
   const cur=Object.fromEntries(IDS.map(id=>[id,$(id).value]));
   const other=lens==='cl'?'glasses':'cl',o={...(store[other]||{})};
   ['B','VL','VR'].forEach(g=>['s','c','a'].forEach(k=>o[g+k]=cur[g+k]));
-  o.addC=cur.addC;o.addV=cur.addV;
-  ['L','R'].forEach(g=>{
+  o.addC=cur.addC;o.addV=cur.addV;o.S2add=cur.S2add;o.S3add=cur.S3add;
+  ['L','R',...XG].forEach(g=>{
     const r=convertEye(cur,g,lens==='glasses');
     if(r===undefined)return;
     ['s','c','a'].forEach(k=>o[g+k]=r?r[g+k]:'');
@@ -2074,6 +2219,157 @@ $('nm').addEventListener('input',drawTabs);
   if(qSend(k)){calc();syncOther()}
 }));
 $('clear').addEventListener('click',()=>{qSel.B=qSel.L=qSel.R=null;qTop.B=qTop.L=qTop.R=0;qFor=''});
+
+// ---- Current Rx sets and quick enter
+function setGroup(n,e){return(n===1?'':'S'+n)+e}
+function setAdd(n){return n===1?'addC':'S'+n+'add'}
+function eyeIds(g){return['s','c','a'].map(k=>g+k)}
+function setIds(n){return[...eyeIds(setGroup(n,'L')),...eyeIds(setGroup(n,'R')),setAdd(n)]}
+function filled(ids){return ids.some(id=>$(id).value.trim()!=='')}
+function drawSets(){
+  [2,3].forEach(n=>{
+    const box=document.querySelector(`.rxset[data-set="${n}"]`),on=opened[n]||filled(setIds(n));
+    box.querySelector('.setopen').hidden=on;box.querySelector('.setbody').hidden=!on;
+  });
+  document.querySelectorAll('[data-end]').forEach(b=>{b.disabled=true});
+  document.querySelectorAll('[data-trade]').forEach(b=>{
+    const [x,y]=[...b.dataset.trade].map(Number);
+    // needs something on both sides, so a swap can never leave Main blank by accident
+    b.disabled=locked||!filled(setIds(x))||!filled(setIds(y));
+  });
+}
+function changed(){
+  calc();syncOther();save();
+  if($('quick').open){qLoad();calc()}
+  drawAnalyzer();paintNeg();
+}
+// Which whole prescription does the box under the number pad belong to?
+// 1, 2, 3 = current Rx sets, 'man' = manual, 'vec' = vectors, 'nw' = analyzer New; null = not a prescription box
+function destOf(el){
+  if(!el)return null;
+  const id=el.dataset.rx||el.id;
+  let m;
+  if(id==='addC'||/^[LR][sca]$/.test(id))return 1;
+  if((m=/^S([23])([LR][sca]|add)$/.exec(id)))return Number(m[1]);
+  if(id==='addM'||/^M[LR][sca]$/.test(id))return'man';
+  if(id==='addV'||/^(B|V[LR])[sca]$/.test(id))return'vec';
+  if(/^nw[LR][sca]$/.test(id))return'nw';
+  return null;
+}
+// [from box, to box] pairs: both eyes, and the Add where there is one
+function pairs(from,to){
+  const both=(l,r)=>[['L',l],['R',r]].flatMap(([e,t])=>eyeIds(setGroup(from,e)).map((id,i)=>[id,t+'sca'[i]]));
+  if(to==='nw')return both('nwL','nwR');
+  if(to==='man')return[...both('ML','MR'),[setAdd(from),'addM']];
+  if(to==='vec')return[...both('VL','VR'),[setAdd(from),'addV']];
+  return[...both(setGroup(to,'L'),setGroup(to,'R')),[setAdd(from),setAdd(to)]];
+}
+function drawImport(){
+  const to=destOf(padIn);
+  $('padImp').hidden=to===null||typeof to==='number'; // not needed on current Rx
+  $('padImp').querySelectorAll('[data-from]').forEach(b=>{
+    const from=Number(b.dataset.from);
+    // greyed out: that set is empty, or it is the one being edited
+    b.disabled=locked||from===to||!filled(setIds(from));
+    b.setAttribute('aria-label',`Import ${from}: ${SET_NAME[from]} current prescription`);
+  });
+}
+// everything an import can change, so Undo can put all of it back
+function rxState(){
+  return{f:Object.fromEntries([...IDS,...NW].map(id=>[id,$(id).value])),o:{...opened},mono:!$('mon').hidden,store:{...store}};
+}
+function rxRestore(x){
+  Object.entries(x.f).forEach(([id,v])=>{const i=$(id);i.value=v;i.classList.remove('bad');delete i.dataset.dial});
+  Object.assign(opened,x.o);
+  mode(x.mono);changed();
+  Object.assign(store,x.store);save();
+}
+function importRx(from){
+  const to=destOf(padIn);
+  if(to===null)return;
+  const before=rxState();
+  pairs(from,to).forEach(([a,b])=>{const i=$(b);i.value=$(a).value;i.classList.remove('bad');delete i.dataset.dial});
+  if(typeof to==='number')opened[to]=true;
+  if(to==='vec')mode(true); // left and right differ, so show the monocular vector
+  changed();
+  const after=rxState();
+  if(JSON.stringify(before)!==JSON.stringify(after)){
+    padHist.length=padPos+1;
+    padHist.push({imp:{before,after}});padPos=padHist.length-1;
+  }
+  padRetarget();
+  trioOf(padIn).forEach(i=>{padCleans[i.id]=i.value});
+  padShow();
+}
+// swap two whole current Rx sets
+function trade(x,y){
+  const a=setIds(x),b=setIds(y);
+  a.forEach((id,i)=>{const p=$(id),r=$(b[i]),v=p.value;p.value=r.value;r.value=v;delete p.dataset.dial;delete r.dataset.dial;p.classList.remove('bad');r.classList.remove('bad')});
+  changed();
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-from]');
+  if(f){importRx(Number(f.dataset.from));return}
+  const t=e.target.closest('[data-trade]');
+  if(t){trade(...[...t.dataset.trade].map(Number));return}
+  const o=e.target.closest('[data-open]');
+  if(o){opened[o.dataset.open]=true;drawSets();return}
+  const w=e.target.closest('[data-swapset]');
+  if(w){const n=Number(w.dataset.swapset);swapEyes(setGroup(n,'L'),setGroup(n,'R'));changed();return}
+  const x=e.target.closest('[data-shut]');
+  if(x){
+    const n=Number(x.dataset.shut);
+    const shut=()=>{setIds(n).forEach(id=>{const i=$(id);i.value='';i.classList.remove('bad');delete i.dataset.dial});opened[n]=false;changed()};
+    if(filled(setIds(n)))askThen(`Close ${SET_NAME[n]} current Rx?`,'Its numbers will be erased.',shut);else shut();
+  }
+});
+// name the set on the number pad
+[2,3].forEach(n=>['L','R'].forEach(e=>[['s','Sph (D)'],['c','Cyl (D)'],['a','Axis (°)']].forEach(([k,name])=>{
+  $(setGroup(n,e)+k).dataset.padtitle=`${n}. ${SET_NAME[n]} · ${e==='L'?'Left':'Right'} ${name}`;
+})));
+// ---- tap outside a window to close it: real buttons, which iPad Safari always responds to
+document.querySelectorAll('dialog').forEach(d=>{
+  ['ot','ob','ol','or'].forEach(side=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='outside '+side;b.tabIndex=-1;b.setAttribute('aria-label','Close window');
+    b.addEventListener('click',e=>{e.preventDefault();d.close()});
+    d.appendChild(b);
+  });
+});
+drawSets();
+
+// ---- show each Sph / Cyl / Axis trio as one box; the three inputs stay underneath and hold the numbers
+function drawOne(){
+  document.querySelectorAll('[data-group],.rxed,.anrow').forEach(box=>{
+    const list=[...box.querySelectorAll('input')].filter(i=>/[sca]$/.test(i.id));
+    if(list.length!==3)return;
+    let b=box.querySelector(':scope>.rxone');
+    if(!b){
+      b=document.createElement('button');b.type='button';b.className='rxone';
+      box.classList.add('one');box.appendChild(b);
+      if(list[0].dataset.nopad){b.dataset.ro='1';b.tabIndex=-1}
+      else b.addEventListener('click',()=>openPad(list[0],b));
+    }
+    const text=vals=>{
+      const [sp,cy,ax]=vals.map(v=>{const t=v.replace('-','−');return t.startsWith('−')?`<span class="neg">${t}</span>`:t});
+      return`<span>${sp} / ${cy} × ${ax}</span>`;
+    };
+    const empty=list.every(i=>!i.value.trim()),id=list[0].id;
+    let html=empty&&/^nw/.test(id)?'Tap to enter':empty&&/^rc/.test(id)?'—':text(list.map((i,n)=>i.value.trim()||(n===2?'0':'0.00')));
+    const ap=list.map(i=>$('ap'+i.id));
+    if(ap[0])html+=`<small>Adj ${text(ap.map(a=>a.textContent))}</small>`;
+    if(b.dataset.html!==html){b.dataset.html=html;b.innerHTML=html}
+    b.classList.toggle('bad',list.some(i=>i.classList.contains('bad')));
+    if(!b.dataset.ro)b.disabled=list[0].disabled;
+    const eye=box.closest('[data-group],[data-eye]');
+    b.setAttribute('aria-label',`${eye?.querySelector('h3')?.firstChild?.textContent||''} ${b.textContent}`.trim());
+  });
+}
+['click','input','change'].forEach(t=>document.addEventListener(t,()=>setTimeout(drawOne)));
+new MutationObserver(()=>drawOne()).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+const drawSetsOnly=drawSets;
+drawSets=function(){drawSetsOnly();drawOne()};
+drawOne();
 
 </script>
 </body>
