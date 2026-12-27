@@ -936,7 +936,7 @@ html:root body #pcTools button:disabled{opacity:.4;cursor:default}
 /* Text x1.5: only this window */
 html:root body #pcDlg.big{--frx:21px;--fs:16.8px;--fl:21px}
 @media (max-width:699px){html:root body #pcDlg.big{--frx:16.8px;--fl:16.8px}}
-html:root body #pcDlg.big .pcrow input{height:72px}
+html:root body #pcDlg.big .pcrow input{height:52px}
 html:root body #pcDlg.big .pcres>.cur{flex-wrap:wrap}
 html:root body #pcDlg h2{margin:0 0 8px;text-align:left;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
 .pcrow{display:grid;grid-template-columns:var(--lab) repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:5px}
@@ -949,10 +949,29 @@ html:root body #pcDlg .pccard>h3{display:flex;align-items:center;justify-content
 .pcvec>h3{border-bottom:1px solid var(--line)}
 .pccols>span{text-align:center;color:var(--mute)}
 @media (max-width:699px){.pceyes{grid-template-columns:minmax(0,1fr)}}
-html:root body #pcDlg .pcrow input{box-sizing:border-box;width:100%;min-width:0;height:60px;min-height:60px;padding:2px 4px;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:var(--frx)!important}
+html:root body #pcDlg .pcrow input{box-sizing:border-box;width:100%;min-width:0;height:38px;min-height:38px;padding:2px 4px;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:var(--frx)!important}
 html:root body #pcDlg .pcrow input:focus{border-color:var(--acc);background:var(--bg)}
 html:root body #pcDlg .pcrow input.bad{border-color:#d0453a}
 .pcrow.off{opacity:.45}
+html:root body #pcDlg :is(input,.cur,.cur *,.inse,.inse *){font-weight:400!important}
+html:root body #pcDlg .pccard>h3{position:relative}
+html:root body #pcDlg .pcclr{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:34px;height:32px;min-height:0;margin:0;padding:0;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;font-size:var(--fl)!important;cursor:pointer}
+html:root body #pcDlg .pcvec{margin-top:14px;border:3px solid var(--ink);background:color-mix(in srgb,var(--ink) 12%,var(--card))}
+html:root body #pcDlg .pcvec>h3{background:var(--ink);color:var(--bg);border:0}
+html:root body #pcDlg .pcvec .pccard{background:var(--card)}
+.pccyl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 0 calc(var(--lab) + 6px)}
+html:root body #pcDlg .pccyl button:disabled{background:color-mix(in srgb,var(--mute) 18%,var(--card));color:var(--mute);opacity:.55;cursor:default}
+/* a slight tint on both result boxes, brown for Spec mode and blue for CL mode */
+html:root body #pcDlg .pccard .pcres>.cur{background:color-mix(in srgb,var(--acc) 11%,var(--card))}
+html:root body #pcDlg .pccyl button{min-height:36px;margin:0;padding:4px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:var(--frx)!important;cursor:pointer}
+html:root body #pcDlg .pccyl button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:var(--on)}
+html:root body #pcDlg :is(.pcrow,.pcres)>b.on{padding:6px 0;border-radius:8px;background:var(--acc);color:var(--on);text-align:center}
+.pcapply{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+html:root body #pcDlg .pcapply button{min-height:44px;margin:0;padding:6px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
+html:root body #pcDlg .pcapply button[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.pccard>.pchd{margin:8px 0 2px;text-align:left}
+.pccard>.pcsep{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
+html:root body #pcDlg .pccard .pcres{margin-top:8px;padding-top:0;border-top:0}
 html:root body #pcDlg .pcrow input.minus{color:var(--neg)}
 .pcvec .pccard .pcrow{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pcvec>.pcboth{margin-top:4px;background:none}
@@ -968,13 +987,18 @@ html:root body #pcDlg :is(.pcse,.pcres) .inse{display:block;margin:0;text-align:
 html:root body #pcDlg .pcres>.cur{flex-direction:column}
 /* SE and result: separate boxes with room around them */
 html:root body #pcDlg .pcse{margin-top:10px}
-html:root body #pcDlg .pcse>.cur{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:none}
+html:root body #pcDlg .pcse>.cur{display:flex;align-items:center;justify-content:center;min-height:32px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:none}
 html:root body #pcDlg .pcvec .pcse{grid-template-columns:minmax(0,1fr)}
 html:root body #pcDlg .pcvec .pcse>.cur{grid-column:1}
 html:root body #pcDlg .pcres{margin-top:14px;padding-top:14px}
-html:root body #pcDlg .pcres>.cur{display:flex;gap:10px;min-height:0;padding:14px 8px;border:1.5px solid var(--line);border-radius:12px}
-html:root body #pcDlg .pcres>.cur>span:not(.inse),html:root body #pcDlg .pcres>.cur>span:not(.inse) *{font-size:calc(var(--frx) * 1.3)!important;line-height:1.3}
-html:root body #pcDlg .pcres>.cur>.inse{align-self:stretch;padding-top:10px;border-top:1px solid var(--line)}
+html:root body #pcDlg .pcres>.cur{display:flex;gap:4px;min-height:0;padding:6px 8px;border:1.5px solid var(--line);border-radius:12px}
+html:root body #pcDlg .pcres>.cur>.inse{align-self:stretch;padding-top:4px;border-top:1px solid var(--line)}
+/* all windows 10% wider */
+html:root body :is(#guide,#duo,#quick,#curRx,#anDlg,#pcDlg){width:calc(min(83.45vw,795.3px)/.75);max-width:calc(83.45vw/.75)}
+html:root body dialog#manRx{width:calc(min(92.29vw,805.2px)/.75)}
+html:root body dialog#ptDlg{width:calc(min(106.26vw,693px)/.75);max-width:calc(106.26vw/.75)}
+html:root body dialog#pad{width:calc(clamp(300.3px,57.75vw,106.26vw)/.75);max-width:calc(106.26vw/.75)}
+html:root body dialog#askClear{width:calc(346.5px/.75);max-width:calc(106.26vw/.75)}
 </style>
 </head>
 <body>
@@ -2312,7 +2336,16 @@ function showLens(){
   $('lensBtn').setAttribute('aria-label',tip);$('lensBtn').title=tip;
 }
 let skipSync=false;
-// Whatever you edit, the other mode is recalculated from it (vectors are shared)
+// Whatever you edit, the other mode is recalculated from it (vectors are shared).
+// An eye is only recalculated when it has really changed, so a typed Spec / CL pair is not rounded again later
+const pair={};
+function pairKey(o,g){
+  const r=parseEye(o,g);
+  if(!r)return String(r);
+  let{s,c,a}=r;
+  if(c>0){s+=c;c=-c;a+=90}
+  return[s,c,c?a%180:0].join();
+}
 function syncOther(){
   if(skipSync)return;
   const cur=Object.fromEntries(IDS.map(id=>[id,$(id).value]));
@@ -2320,9 +2353,12 @@ function syncOther(){
   ['B','VL','VR'].forEach(g=>['s','c','a'].forEach(k=>o[g+k]=cur[g+k]));
   o.addC=cur.addC;o.addV=cur.addV;o.S2add=cur.S2add;o.S3add=cur.S3add;
   ['L','R',...XG].forEach(g=>{
+    const now=pairKey(cur,g),p=pair[g];
+    if(p?p[lens]===now:['s','c','a'].some(k=>o[g+k])){pair[g]={[lens]:now,[other]:pairKey(o,g)};return}
     const r=convertEye(cur,g,lens==='glasses');
     if(r===undefined)return;
     ['s','c','a'].forEach(k=>o[g+k]=r?r[g+k]:'');
+    pair[g]={[lens]:now,[other]:pairKey(o,g)};
   });
   store[other]=IDS.every(id=>!o[id])?null:o;
 }
@@ -2530,124 +2566,248 @@ $('finalEye').addEventListener('click',()=>{
 });
 
 // ---- PC entry: typed boxes that write straight into the page's own fields (same data-rx mirroring as the charts)
-const PC_EYE={R:'Right',L:'Left'};
+const PC_EYE={R:'Right',L:'Left'},PC_LENS={glasses:'Spec',cl:'CL'},PC_K=['s','c','a'],PC_N={s:'Sph',c:'Cyl',a:'Axis'};
+const PC_VEC=['B','VR','VL'].flatMap(g=>PC_K.map(k=>g+k));
 const pcOrder=()=>main.classList.contains('swapped')?['R','L']:['L','R'];
-function pcRow(group,label,name){
-  return`<div class="pcrow" data-pc="${group}"><b>${label}</b>${[['s','Sph'],['c','Cyl'],['a','Axis']].map(([k,n])=>`<input id="pc${group}${k}" data-rx="${group}${k}" data-nopad="1" aria-label="${name} ${n}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">`).join('')}</div>`;
+const pcNum=v=>Number(String(v).trim().replace(',','.').replace('−','-'));
+const pcMinus=v=>/^\s*[-−]/.test(v);
+const pcOtherLens=()=>lens==='cl'?'glasses':'cl';
+// a current value of either lens: the page's own fields hold the lens in use, the store holds the other one
+const curGet=(l,id)=>l===lens?$(id).value:(store[l]?.[id]||'');
+const pcSide=(o,g)=>Object.fromEntries(PC_K.map(k=>[g+k,o[g+k]||'']));
+function pcDispatch(ids){ids.forEach(id=>['input','change'].forEach(t=>$(id).dispatchEvent(new Event(t,{bubbles:true}))))}
+// write Spec and CL for one eye together, exactly as given, so neither is worked out again from the other
+function curSet(g,spec,cl){
+  const v={glasses:spec,cl},o=pcOtherLens();
+  pair[g]={glasses:pairKey(spec,g),cl:pairKey(cl,g)};
+  store[o]={...(store[o]||{}),...v[o]};
+  PC_K.forEach(k=>{$(g+k).value=v[lens][g+k];delete $(g+k).dataset.dial});
+  pcDispatch(PC_K.map(k=>g+k));
 }
-const pcHead=t=>`<div class="pcrow pchd"><b>${t}</b><span>Sph</span><span>Cyl</span><span>Axis</span></div>`;
-// Current and Result: one panel per eye. Vector panel underneath: Both on top, then Right and Left side by side
+// typing in either row fills the other one
+function curType(l,g,k,value){
+  const typed=Object.fromEntries(PC_K.map(n=>[g+n,curGet(l,g+n)]));
+  typed[g+k]=value;
+  const conv=convertEye(typed,g,l==='glasses');
+  if(conv===undefined){ // still being typed, such as a lone minus sign
+    if(l===lens)$(g+k).value=value;else store[l]={...(store[l]||{}),[g+k]:value};
+    return;
+  }
+  const other=conv||pcSide({},g);
+  curSet(g,l==='glasses'?typed:other,l==='cl'?typed:other);
+}
+function pcInputs(attr,id,name){
+  return PC_K.map(k=>`<input id="${id}${k}" ${attr(k)} data-k="${k}" data-nopad="1" aria-label="${name} ${PC_N[k]}" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false">`).join('');
+}
+const pcSeBox=id=>`<div class="pcse"><div class="cur"><span class="inse" id="${id}"></span></div></div>`;
+const pcX=(g,name)=>`<button type="button" class="pcclr" data-wipe="${g}" aria-label="Clear ${name}" title="Clear ${name}">✕</button>`;
+const pcCylRow=(id,attr,e,name)=>`<div class="pccyl" id="${id}" role="group" aria-label="${name}">${[['2.75','−2.75'],['2.25','−2.25'],['','Original']].map(([v,t])=>`<button type="button" ${attr}="${v}" data-for="${e}" disabled>${t}</button>`).join('')}</div>`;
+// The current CL choice changes the CL boxes only; Spec stays as it is. This remembers the lens it started from
+const pcCurPick={R:null,L:null};
+const pcHigh=c=>Math.abs(pcNum(c))>=2.75-1e-9;
+function pcCurState(e){
+  const now=PC_K.map(k=>curGet('cl',e+k)),st=pcCurPick[e];
+  if(st&&st.set===now.join())return st;
+  // after reopening or undo: a -2.75 or -2.25 lens with the same axis and SE as the one Spec converts to
+  const conv=convertEye(Object.fromEntries(PC_K.map(k=>[e+k,curGet('glasses',e+k)])),e,true);
+  if(conv){
+    const o=PC_K.map(k=>conv[e+k]),se=l=>pcNum(l[0])+pcNum(l[1])/2,c=Math.abs(pcNum(now[1]));
+    if(pcHigh(o[1])&&(c===2.75||c===2.25)&&pcNum(o[2])===pcNum(now[2])&&Math.abs(se(o)-se(now))<0.01&&o.join()!==now.join())return{orig:o,v:c.toFixed(2),set:now.join()};
+  }
+  return{orig:now,v:'',set:now.join()};
+}
+function pcCurChoose(e,v){
+  const{orig}=pcCurState(e);let next=[...orig];
+  if(v){const C=-Number(v),S=pcNum(orig[0])+pcNum(orig[1])/2-C/2;next=[dioptre(S)||'0.00',dioptre(C),orig[2]]}
+  pcCommit();
+  curSet(e,pcObj(e,PC_K.map(k=>curGet('glasses',e+k))),pcObj(e,next));
+  pcCurPick[e]={orig,v,set:next.join()};
+  calc();drawPc();pcCommit();
+}
+// Current (Spec, then CL) and Result: one panel per eye. Vector panel underneath: Both on top, then Right and Left
 function pcBuild(){
-  const cols='<div class="pcrow pccols"><b></b><span>Sph</span><span>Cyl</span><span>Axis</span></div>',eyes=pcOrder();
-  const card=(e,body)=>`<section class="pccard eye-${e.toLowerCase()}"><h3>${PC_EYE[e]}</h3>${cols}${body}</section>`;
-  // the vector panels need no row label: each header already says which eye it is
-  const vec=(g,name)=>pcRow(g,'',`Vector ${name}`).replace('<b></b>','')+`<div class="pcse"><div class="cur"><span class="inse" id="pcSe${g}"></span></div></div>`;
-  $('pcBody').innerHTML='<div class="pceyes">'+eyes.map(e=>card(e,pcRow(e,'Current',`Current ${PC_EYE[e]}`)+`<div id="pcOut${e}" aria-live="polite"></div>`)).join('')+'</div>'
-    +`<section class="pccard pcvec"><h3>Vector</h3><section class="pccard pcboth"><h3>Both</h3>${cols.replace('<b></b>','')}${vec('B','Both')}</section><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}"><h3>${PC_EYE[e]}</h3>${cols.replace('<b></b>','')}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div></section>`;
+  const cols=b=>`<div class="pcrow pccols">${b?'<b></b>':''}<span>Sph</span><span>Cyl</span><span>Axis</span></div>`,eyes=pcOrder();
+  const head=(title,g,name)=>`<h3>${title}${pcX(g,name)}</h3>`;
+  const curRow=(l,e)=>`<div class="pcrow" data-cur="${l}"><b>${PC_LENS[l]}</b>${pcInputs(()=>`data-lens="${l}" data-eye="${e}"`,`pc_${l}_${e}`,`Current ${PC_LENS[l]} ${PC_EYE[e]}`)}</div>`+pcSeBox(`pcSe_${l}_${e}`)+(l==='cl'?pcCylRow(`pcCurCyl${e}`,'data-curcyl',e,`${PC_EYE[e]} current CL cyl`):'');
+  const vec=(g,name)=>`<div class="pcrow" data-pc="${g}">${pcInputs(k=>`data-rx="${g}${k}"`,`pc${g}`,`Vector ${name}`)}</div>`+pcSeBox(`pcSe${g}`);
+  $('pcBody').innerHTML='<div class="pceyes">'+eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],e,`${PC_EYE[e]} current`)}<div class="pchd">Current</div>${cols(true)}${curRow('glasses',e)}${curRow('cl',e)}<div class="pchd pcsep">Result</div><div id="pcOut${e}" aria-live="polite"></div>${pcCylRow(`pcCyl${e}`,'data-cyl',e,`${PC_EYE[e]} result CL cyl`)}</section>`).join('')+'</div>'
+    +`<section class="pccard pcvec"><h3>Vector</h3><div class="pcapply" role="group" aria-label="Where the vector is applied"><button type="button" data-apply="glasses">Apply on Spec</button><button type="button" data-apply="cl">Apply to CL</button></div><section class="pccard pcboth">${head('Both','B','Both vector')}${cols()}${vec('B','Both')}</section><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div></section>`;
+}
+const pcRed=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
+// CL cyl choice for each eye: '' keeps the calculated lens. It only changes what the CL result shows here
+const pcPick={R:'',L:''};
+const pcRxHtml=(S,C,A)=>`<span>${pcRed(sign(S)+(C?' / '+sign(C)+' × '+A:''))}</span> <span class="inse">${seText(S+C/2)}</span>`;
+// The result in either lens: worked out for the lens in use, then converted the same way the current Rx is
+function pcNums(e,want){
+  let base=read(e);const add=read($('mon').hidden?'B':'V'+e);
+  if(base.err||add.err)return null;
+  // a -2.75 / -2.25 lens is a limit of lens products, so the Spec result starts from the lens before that choice
+  if(want==='glasses'&&lens==='cl'){
+    const st=pcCurState(e);
+    if(st.v){const[s,c,a]=st.orig.map(pcNum),t=2*a*Math.PI/180;base={M:s+c/2,J0:-(c/2)*Math.cos(t),J45:-(c/2)*Math.sin(t)}}
+  }
+  const M=base.M+add.M,J0=base.J0+add.J0,J45=base.J45+add.J45;
+  let c=-2*Math.hypot(J0,J45),a=Math.atan2(J45,J0)*90/Math.PI,s;
+  if(lens==='cl'){c=-snapCyl(c)+0;a=snapAxis(a)}
+  else{c=q(c);a=axis25(((a%180)+180)%180)%180||180}
+  s=qDn(M-c/2);
+  if(want===lens)return{s,c,a};
+  const r=convertEye({[e+'s']:String(s),[e+'c']:String(c),[e+'a']:String(a)},e,lens==='glasses');
+  let S=pcNum(r[e+'s']),C=pcNum(r[e+'c']),A=pcNum(r[e+'a']);
+  if(want==='glasses'&&cylPlus&&C){S+=C;C=-C;A=(A+90)%180||180}
+  return{s:S,c:C,a:A};
 }
 function drawPc(){
   if(!$('pcDlg').open)return;
   const mono=!$('mon').hidden;
-  // the vector row that is not being used is faded
-  document.querySelectorAll('#pcBody [data-pc]').forEach(r=>{
-    const g=r.dataset.pc;
-    r.classList.toggle('off',g==='B'?mono:/^V/.test(g)&&!mono);
-    r.querySelectorAll('input').forEach(i=>{i.classList.toggle('bad',$(i.dataset.rx).classList.contains('bad'));i.classList.toggle('minus',/^\s*[-−]/.test(i.value))});
+  document.querySelectorAll('#pcBody input[data-lens]').forEach(i=>{
+    const{lens:l,eye:e,k}=i.dataset;
+    if(i!==document.activeElement)i.value=curGet(l,e+k);
+    i.classList.toggle('bad',l===lens&&$(e+k).classList.contains('bad'));
+    i.classList.toggle('minus',pcMinus(i.value));
   });
-  // SE under each vector, the same figure the main page shows; it fades with its boxes
+  // the vector row that is not being used is faded, with its SE
   ['B','VR','VL'].forEach(g=>{
-    const r=read(g),el=$('pcSe'+g),box=el.closest('.pcse');
+    const row=document.querySelector(`#pcBody [data-pc="${g}"]`),off=g==='B'?mono:!mono,r=read(g),el=$('pcSe'+g);
+    row.classList.toggle('off',off);
+    row.querySelectorAll('input').forEach(i=>{i.classList.toggle('bad',$(i.dataset.rx).classList.contains('bad'));i.classList.toggle('minus',pcMinus(i.value))});
     el.innerHTML=r.err?'SE —':seText(r.M);
-    box.style.opacity=(g==='B'?mono:!mono)?'.45':'';
+    el.closest('.pcse').style.opacity=off?'.45':'';
   });
   pcOrder().forEach(e=>{
-    const v=$('o'+e).querySelector(`[data-use="${e}:full"] .cur`);
-    // current SE, worked out the same way as the main page's Current row
-    const base=read(e);let se='SE —';
-    if(!base.err){toRx(base);se=seText(lastSE)}
-    $('pcOut'+e).innerHTML=`<div class="pcse"><div class="cur"><span class="inse">${se}</span></div></div><div class="pcres"><b>Result</b><div class="cur">${v?v.innerHTML:'—'}</div></div>`;
+    Object.keys(PC_LENS).forEach(l=>{
+      const[s,c]=PC_K.map(k=>pcNum(curGet(l,e+k)));
+      $(`pcSe_${l}_${e}`).innerHTML=isFinite(s+c)?seText(s+c/2):'SE —';
+    });
+    const page=$('o'+e).querySelector(`[data-use="${e}:full"] .cur`),other=pcNums(e,pcOtherLens()),html={[lens]:page?page.innerHTML:'—',[pcOtherLens()]:other?pcRxHtml(other.s,other.c,other.a):'—'};
+    // CL lenses with -2.75 cyl or more: offer -2.75 or -2.25, with Sph changed so the SE stays the same
+    const cl=pcNums(e,'cl'),high=!!cl&&Math.abs(cl.c)>=2.75-1e-9,box=$('pcCyl'+e);
+    if(high&&pcPick[e]){const C=-Number(pcPick[e]);html.cl=pcRxHtml(cl.s+cl.c/2-C/2,C,cl.a)}
+    box.querySelectorAll('button').forEach(b=>{b.disabled=!high;b.setAttribute('aria-pressed',high&&b.dataset.cyl===pcPick[e])});
+    $('pcOut'+e).innerHTML=Object.keys(PC_LENS).map(l=>`<div class="pcres"><b class="${l===lens?'on':''}">${PC_LENS[l]}</b><div class="cur">${html[l]}</div></div>`).join('');
   });
+  // the lens the vector is applied to is highlighted: blue for CL, brown for Spec
+  document.querySelectorAll('#pcBody [data-cur]>b').forEach(b=>b.classList.toggle('on',b.parentElement.dataset.cur===lens));
+  pcOrder().forEach(e=>{
+    const st=pcCurState(e),box=$('pcCurCyl'+e);
+    const on=pcHigh(st.orig[1]);
+    box.querySelectorAll('button').forEach(b=>{b.disabled=!on;b.setAttribute('aria-pressed',on&&b.dataset.curcyl===st.v)});
+  });
+  document.querySelectorAll('#pcBody [data-apply]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.apply===lens));
 }
 const drawSetsBeforePc=drawSets;
 drawSets=function(){drawSetsBeforePc();drawPc()};
 // typing in Both uses the binocular vector; typing in Right or Left uses the monocular one
 $('pcBody').addEventListener('input',e=>{
-  const id=e.target.dataset.rx;
-  if(/^B/.test(id)&&!$('mon').hidden)mode(false);
+  const i=e.target,d=i.dataset,id=d.rx;
+  i.classList.toggle('minus',pcMinus(i.value));
+  if(d.lens){curType(d.lens,d.eye,d.k,i.value);calc()}
+  else if(/^B/.test(id)&&!$('mon').hidden)mode(false);
   else if(/^V/.test(id)&&$('mon').hidden){
     // carry the Both vector over, so the other eye does not lose it
-    if(['s','c','a'].some(k=>$('B'+k).value.trim()))['VL','VR'].forEach(g=>['s','c','a'].forEach(k=>{if(g+k!==id)$(g+k).value=$('B'+k).value}));
+    if(PC_K.some(k=>$('B'+k).value.trim()))['VL','VR'].forEach(g=>PC_K.forEach(k=>{if(g+k!==id)$(g+k).value=$('B'+k).value}));
     mode(true);
   }
+  pcButtons();
 });
-// Enter moves to the next box (Shift+Enter goes back); a box is selected when you land on it, ready to overtype
+// a finished current box is tidied into the same form the page uses
+$('pcBody').addEventListener('change',e=>{
+  const i=e.target,{lens:l,eye,k}=i.dataset;
+  if(!l||!i.value.trim()||!isFinite(pcNum(i.value)))return;
+  const v=pcNum(i.value),cl=l==='cl';
+  const tidy=k==='a'?String(cl?snapAxis(v):v):k==='c'&&cl?(snapCyl(v)?dioptre(-snapCyl(v)):'0.00'):(dioptre(q(v))||'0.00');
+  if(tidy!==i.value){i.value=tidy;curType(l,eye,k,tidy);calc()}
+});
+// Enter moves to the next box (Shift+Enter goes back). From Spec it skips the CL rows, which fill themselves
 $('pcBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;
   e.preventDefault();
-  const all=[...$('pcBody').querySelectorAll('input')],i=all.indexOf(e.target),next=all[i+(e.shiftKey?-1:1)];
+  const skip=e.target.dataset.lens==='cl'?'glasses':'cl';
+  const all=[...$('pcBody').querySelectorAll('input')].filter(i=>i.dataset.lens!==skip),i=all.indexOf(e.target),next=all[i+(e.shiftKey?-1:1)];
   if(next)next.focus();else e.target.blur();
 });
-// Up / Down arrows: Sph and Cyl step by 0.25, Axis by 1 degree (wraps between 180 and 1)
+// Up / Down arrows: Sph and Cyl step by 0.25, Axis by 1 degree. CL Cyl and Axis step through the lens steps
 $('pcBody').addEventListener('keydown',e=>{
   const i=e.target,step={ArrowUp:1,ArrowDown:-1}[e.key];
   if(!step||i.tagName!=='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
   e.preventDefault();
-  const was=Number(i.value.trim().replace(',','.').replace('−','-'));
+  const was=pcNum(i.value),k=i.dataset.k,cl=i.dataset.lens==='cl';
   if(!isFinite(was))return;
-  if(/a$/.test(i.dataset.rx))i.value=String(((Math.round(was)+step-1)%180+180)%180+1);
-  else{const v=Math.round((was+step*.25)*1000)/1000;i.value=(v>0?'+':'')+v.toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2)}
+  if(k==='a'){const u=cl?10:1;i.value=String(((Math.round(was/u)*u+step*u-u)%180+180)%180+u)}
+  else{
+    let v=Math.round((was+step*.25)*1000)/1000;
+    if(cl&&k==='c')v=-stepCylCL(Math.abs(was),-step*.5);
+    i.value=(v>0?'+':'')+(v+0).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
+  }
   ['input','change'].forEach(t=>i.dispatchEvent(new Event(t,{bubbles:true})));
   i.select();
 });
 $('pcBody').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.target.select()}); // at once, so very fast typing is never overwritten
 $('pcBody').addEventListener('mouseup',e=>{if(e.target.tagName==='INPUT')e.preventDefault()}); // keeps the selection after a click
+$('pcBody').addEventListener('focusout',()=>setTimeout(()=>{drawPc();pcCommit()}));
 $('pcBtn').addEventListener('click',()=>{
+  pcPick.R=pcPick.L='';
   pcBuild();$('pcDlg').showModal();calc();
   $('pcBody').querySelector('input').focus();
+  pcHist=[pcSnap()];pcAt=0;pcButtons();
 });
 $('pcX').addEventListener('click',()=>$('pcDlg').close());
 
-// ---- PC entry buttons: undo and redo (one step per finished box or button press), 0.00 all, clear all, bigger text
-const PC_IDS=['R','L','B','VR','VL'].flatMap(g=>['s','c','a'].map(k=>g+k));
+// ---- PC entry buttons: undo and redo (one step per finished box or button press), clearing, 0.00 all, bigger text
 let pcHist=[],pcAt=0;
-const pcSnap=()=>JSON.stringify([!$('mon').hidden,PC_IDS.map(i=>[$(i).value,$(i).dataset.dial??null])]);
+const pcSnap=()=>JSON.stringify([!$('mon').hidden,
+  ['R','L'].map(g=>['glasses','cl'].map(l=>PC_K.map(k=>curGet(l,g+k)))),PC_VEC.map(id=>$(id).value)]);
 function pcButtons(){
   const same=pcSnap()===pcHist[pcAt];
   $('pcUndo').disabled=same&&pcAt===0;
   $('pcRedo').disabled=!same||pcAt>=pcHist.length-1;
 }
 function pcCommit(){
+  if(!$('pcDlg').open)return;
   const now=pcSnap();
   if(now!==pcHist[pcAt]){pcHist.length=pcAt+1;pcHist.push(now);pcAt++}
   pcButtons();
 }
-function pcWrite(id,value,dial){
-  const el=$(id);
-  el.value=value;
-  if(dial==null)delete el.dataset.dial;else el.dataset.dial=dial;
-  ['input','change'].forEach(t=>el.dispatchEvent(new Event(t,{bubbles:true})));
+function pcWrite(id,value){
+  $(id).value=value;delete $(id).dataset.dial;
+  pcDispatch([id]);
 }
+const pcObj=(g,list)=>Object.fromEntries(PC_K.map((k,n)=>[g+k,list[n]]));
 function pcRestore(){
-  const [mono,list]=JSON.parse(pcHist[pcAt]);
-  PC_IDS.forEach((id,n)=>{if($(id).value!==list[n][0])pcWrite(id,...list[n])});
+  const[mono,cur,vec]=JSON.parse(pcHist[pcAt]);
+  ['R','L'].forEach((g,n)=>curSet(g,pcObj(g,cur[n][0]),pcObj(g,cur[n][1])));
+  PC_VEC.forEach((id,n)=>{if($(id).value!==vec[n])pcWrite(id,vec[n])});
   mode(mono);pcButtons();
 }
-function pcFill(value){
+// set the listed panels (R, L = current; B, VR, VL = vector) to blank or to plano
+function pcFill(groups,value){
   pcCommit();
-  PC_IDS.forEach(id=>{if(!$(id).disabled)pcWrite(id,value(id),null)});
+  groups.forEach(g=>{
+    const v=pcObj(g,PC_K.map(value));
+    if(g==='R'||g==='L')curSet(g,v,{...v});
+    else PC_K.forEach(k=>pcWrite(g+k,v[g+k]));
+  });
   calc();pcCommit();
 }
+const PC_ALL=['R','L','B','VR','VL'];
+$('pcBody').addEventListener('click',e=>{
+  const wipe=e.target.closest('[data-wipe]'),apply=e.target.closest('[data-apply]');
+  const curCyl=e.target.closest('[data-curcyl]');
+  if(curCyl)pcCurChoose(curCyl.dataset.for,curCyl.dataset.curcyl);
+  const cyl=e.target.closest('[data-cyl]');
+  if(cyl){pcPick[cyl.dataset.for]=cyl.dataset.cyl;drawPc()}
+  if(wipe)pcFill([wipe.dataset.wipe],()=>'');
+  // the toggle is the page's own Spec / CL switch, so the colours change with it
+  if(apply&&apply.dataset.apply!==lens){$('lensBtn').click();drawPc();pcCommit()}
+});
 $('pcUndo').addEventListener('click',()=>{pcCommit();if(pcAt){pcAt--;pcRestore()}});
 $('pcRedo').addEventListener('click',()=>{if(pcSnap()===pcHist[pcAt]&&pcAt<pcHist.length-1){pcAt++;pcRestore()}});
-$('pcZero').addEventListener('click',()=>pcFill(id=>id.endsWith('a')?'0':'0.00'));
-$('pcWipe').addEventListener('click',()=>pcFill(()=>''));
+$('pcZero').addEventListener('click',()=>pcFill(PC_ALL,k=>k==='a'?'0':'0.00'));
+$('pcWipe').addEventListener('click',()=>pcFill(PC_ALL,()=>''));
 $('pcBig').addEventListener('click',()=>{
   const big=$('pcDlg').classList.toggle('big');
   $('pcBig').textContent=big?'Text ×1':'Text ×1.5';$('pcBig').setAttribute('aria-pressed',big);
 });
-$('pcBody').addEventListener('input',e=>{e.target.classList.toggle('minus',/^\s*[-−]/.test(e.target.value));pcButtons()});
-$('pcBody').addEventListener('focusout',pcCommit);
-$('pcBtn').addEventListener('click',()=>{pcHist=[pcSnap()];pcAt=0;pcButtons()});
 
 </script>
 </body>
