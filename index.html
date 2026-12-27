@@ -819,14 +819,27 @@ body.showap .rxone small{display:block}
 /* unselected Rx stay solid; the selection box still shows which one is in use */
 .pr.full,.pr.use.dim .sub,.pr.use.dim .cur,.pr.use.dim .manbtn{opacity:1!important}
 /* one size for every Rx */
-:root{--frx:20px}
-@media (max-width:699px){:root{--frx:16px}}
+:root{--frx:14px}
+@media (max-width:699px){:root{--frx:11.2px}}
 html:root:root body :is(#_,.cur,.cur :not(.inse,.inse *,.mute),.rx,.rx :not(.inse,.inse *),.rxone,.rxone *,.anmain,.anmain *,.fcyl input,#addC,#addV,#addM,#S2add,#S3add,#quick .qeye th,#quick .qeye th label,#quick .qeye td,#quick .qeye td *,#pad .part b){font-size:var(--frx)!important}
 /* spacing for the moved parts */
 #guide .rxnow,#duo .rxnow{margin:0 0 12px}
 #anDlg #anHeat{margin:0 0 10px}
 #quick #qBoth{margin-top:14px}
 #quick .tabs{margin-top:14px}
+/* Hide / Show the final prescription: the space stays, so nothing below moves */
+.colB{position:relative}
+.colB>h2{display:flex;align-items:center;gap:12px}
+html:root #finalEye{order:1;margin-left:auto;min-width:88px;height:36px;min-height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;letter-spacing:normal;text-transform:none;visibility:visible}
+#sharp{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:0 20px;text-align:center;pointer-events:none;color:var(--acc);font-weight:700;letter-spacing:.04em}
+html:root body #sharp{font-size:34px!important}
+.colB.hideF>*{visibility:hidden}
+.colB.hideF>h2::after{visibility:hidden}
+.colB.hideF>#sharp{display:flex;visibility:visible}
+/* only Sph / Cyl / Axis use the smaller size; Add, SE balance and power labels keep their previous size */
+:root{--fother:20px}
+@media (max-width:699px){:root{--fother:16px}}
+html:root:root body :is(#oA .cur,#oA .cur :not(.mute),#addC,#addV,#addM,#S2add,#S3add,#quick .qeye th,#quick .qeye th label,#duo .duoin input,#pad .part b:only-child){font-size:var(--fother)!important}
 </style>
 </head>
 <body>
@@ -840,8 +853,9 @@ html:root:root body :is(#_,.cur,.cur :not(.inse,.inse *,.mute),.rx,.rx :not(.ins
   <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
   <button type="button" id="stampBtn" aria-live="polite">Date stamp</button>
 </div>
-<div class="colB">
-<h2>Final prescription</h2>
+<div class="colB hideF">
+<h2>Final prescription<button type="button" id="finalEye" aria-pressed="true">Show final prescription</button></h2>
+<div id="sharp">Sharper Vision Starts Here</div>
 <div class="pctpanel">
 <div class="pctbar">
   <label for="pct">Far <b id="pctVal">—</b></label>
@@ -1372,7 +1386,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!setMenu.hidden){to
 let locked=false;
 $('lock').onclick=()=>{
   locked=!locked;
-  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','setBtn','closeInfo','curX','curBtn','manX','quickX','duoX'].includes(el.id)&&!el.classList.contains('outside'))el.disabled=locked});
+  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','setBtn','closeInfo','curX','curBtn','manX','quickX','duoX'].includes(el.id)&&el.id!=='finalEye'&&!el.classList.contains('outside'))el.disabled=locked});
   drawSets();
   $('lock').textContent=locked?'Unlock':'Lock';
 };
@@ -2370,6 +2384,13 @@ new MutationObserver(()=>drawOne()).observe(document.body,{subtree:true,attribut
 const drawSetsOnly=drawSets;
 drawSets=function(){drawSetsOnly();drawOne()};
 drawOne();
+
+// ---- Show / Hide the final prescription: hidden each time the page opens
+$('finalEye').addEventListener('click',()=>{
+  const hide=document.querySelector('.colB').classList.toggle('hideF');
+  $('finalEye').textContent=hide?'Show final prescription':'Hide';
+  $('finalEye').setAttribute('aria-pressed',hide);
+});
 
 </script>
 </body>
