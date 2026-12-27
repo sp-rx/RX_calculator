@@ -961,8 +961,9 @@ html:root body #pcDlg .pcvec>h3{background:var(--ink);color:var(--bg);border:0}
 html:root body #pcDlg .pcvec .pccard{background:var(--card)}
 .pccyl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 0 calc(var(--lab) + 6px)}
 html:root body #pcDlg .pccyl button:disabled{background:color-mix(in srgb,var(--mute) 18%,var(--card));color:var(--mute);opacity:.55;cursor:default}
-/* a slight tint on both result boxes, brown for Spec mode and blue for CL mode */
-html:root body #pcDlg .pccard .pcres>.cur{background:color-mix(in srgb,var(--acc) 11%,var(--card))}
+/* a slight tint on the lens the vector is applied to: brown for Spec, blue for CL */
+html:root body #pcDlg .pccard .pcres>.cur{background:var(--card)}
+html:root body #pcDlg .pccard :is(.pcres.on>.cur,.pcse.on>.cur,.pcrow.on input:not(.bad):not(:focus)){background:color-mix(in srgb,var(--acc) 13%,var(--card))}
 html:root body #pcDlg .pccyl button{min-height:36px;margin:0;padding:4px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:var(--frx)!important;cursor:pointer}
 html:root body #pcDlg .pccyl button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:var(--on)}
 html:root body #pcDlg :is(.pcrow,.pcres)>b.on{padding:6px 0;border-radius:8px;background:var(--acc);color:var(--on);text-align:center}
@@ -999,6 +1000,7 @@ html:root body dialog#manRx{width:calc(min(92.29vw,805.2px)/.75)}
 html:root body dialog#ptDlg{width:calc(min(106.26vw,693px)/.75);max-width:calc(106.26vw/.75)}
 html:root body dialog#pad{width:calc(clamp(300.3px,57.75vw,106.26vw)/.75);max-width:calc(106.26vw/.75)}
 html:root body dialog#askClear{width:calc(346.5px/.75);max-width:calc(106.26vw/.75)}
+#anDlg .anheat.empty{opacity:.3;filter:grayscale(1)}
 </style>
 </head>
 <body>
@@ -1776,21 +1778,21 @@ function drawHeat(){
     return{M:nw.M-cur.M,J0:nw.J0-cur.J0,J45:nw.J45-cur.J45};
   };
   const R=eye('R'),L=eye('L');
-  if(!R||!L){$('anMap').innerHTML='<p class="anhint">Key in the new Rx for both eyes to see the map.</p>';return}
+  const none=!R||!L,zero={M:0,J0:0,J45:0};
   let out='';
   for(let i=0;i<24;i+=2){ // whole clock hours only
     const clock=i*Math.PI/12,sin=Math.sin(clock),cos=Math.cos(clock),th=Math.PI/2-clock;
     const power=v=>v.M+v.J0*Math.cos(2*th)+v.J45*Math.sin(2*th);
-    const dv=power(R)-power(L),v=Math.sign(dv)*Math.round(Math.abs(dv)*100+1e-6)/100, // round halves the same way at both ends of a line
+    const dv=none?0:power(R)-power(L),v=Math.sign(dv)*Math.round(Math.abs(dv)*100+1e-6)/100, // round halves the same way at both ends of a line
       hot=Math.abs(v)>0&&Math.abs(v)>=t;
     const at=r=>[(r*sin).toFixed(1),(-r*cos).toFixed(1)],[x1,y1]=at(60),[x2,y2]=at(130),[tx,ty]=at(166);
-    out+=`<g class="${hot?'hot':'cool'}" data-clock="${i/2}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><path class="tip" d="M${at(149)}L${(134*sin+7*cos).toFixed(1)},${(-134*cos+7*sin).toFixed(1)}L${(134*sin-7*cos).toFixed(1)},${(-134*cos-7*sin).toFixed(1)}Z"/><text x="${tx}" y="${ty}">${Math.abs(v).toFixed(2)}</text></g>`;
+    out+=`<g class="${hot?'hot':'cool'}" data-clock="${i/2}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><path class="tip" d="M${at(149)}L${(134*sin+7*cos).toFixed(1)},${(-134*cos+7*sin).toFixed(1)}L${(134*sin-7*cos).toFixed(1)},${(-134*cos-7*sin).toFixed(1)}Z"/><text x="${tx}" y="${ty}">${none?'—':Math.abs(v).toFixed(2)}</text></g>`;
   }
   // centre: difference of the two deltas' spherical equivalents, coloured by the same slider step
-  const se=+(R.M-L.M).toFixed(2);
-  out+=`<g class="se ${Math.abs(se)>0&&Math.abs(se)>=t?'hot':'cool'}"><text y="22">SE ${Math.abs(se).toFixed(2)}</text></g>`;
+  const se=none?0:+(R.M-L.M).toFixed(2);
+  out+=`<g class="se ${Math.abs(se)>0&&Math.abs(se)>=t?'hot':'cool'}"><text y="22">SE ${none?'—':Math.abs(se).toFixed(2)}</text></g>`;
   out+=[-22,22].map(x=>`<g class="eye" transform="translate(${x} -10)"><path d="M-18 0Q0 -17 18 0Q0 17 -18 0Z"/><circle r="6"/></g>`).join('');
-  $('anMap').innerHTML=`<svg class="anheat" viewBox="-195 -185 390 370" role="img" aria-label="Right vector delta minus Left vector delta by clock direction">${out}</svg>`;
+  $('anMap').innerHTML=`<svg class="anheat${none?' empty':''}" viewBox="-195 -185 390 370" role="img" aria-label="Right vector delta minus Left vector delta by clock direction">${out}</svg><p class="anhint"${none?'':' style="visibility:hidden"'}>Key in the new Rx for both eyes to see the map.</p>`;
 }
 // Recommended Rx: both eyes take the same delta (one eye's new − current), at the chosen strength, on top of their own current Rx
 let anSrc='R';
@@ -2601,7 +2603,7 @@ function pcInputs(attr,id,name){
 }
 const pcSeBox=id=>`<div class="pcse"><div class="cur"><span class="inse" id="${id}"></span></div></div>`;
 const pcX=(g,name)=>`<button type="button" class="pcclr" data-wipe="${g}" aria-label="Clear ${name}" title="Clear ${name}">✕</button>`;
-const pcCylRow=(id,attr,e,name)=>`<div class="pccyl" id="${id}" role="group" aria-label="${name}">${[['2.75','−2.75'],['2.25','−2.25'],['','Original']].map(([v,t])=>`<button type="button" ${attr}="${v}" data-for="${e}" disabled>${t}</button>`).join('')}</div>`;
+const pcCylRow=(id,attr,e,name)=>`<div class="pccyl" id="${id}" role="group" aria-label="${name}">${[['','Original'],['2.75','−2.75'],['2.25','−2.25']].map(([v,t])=>`<button type="button" ${attr}="${v}" data-for="${e}" disabled>${t}</button>`).join('')}</div>`;
 // The current CL choice changes the CL boxes only; Spec stays as it is. This remembers the lens it started from
 const pcCurPick={R:null,L:null};
 const pcHigh=c=>Math.abs(pcNum(c))>=2.75-1e-9;
@@ -2684,10 +2686,13 @@ function drawPc(){
     const cl=pcNums(e,'cl'),high=!!cl&&Math.abs(cl.c)>=2.75-1e-9,box=$('pcCyl'+e);
     if(high&&pcPick[e]){const C=-Number(pcPick[e]);html.cl=pcRxHtml(cl.s+cl.c/2-C/2,C,cl.a)}
     box.querySelectorAll('button').forEach(b=>{b.disabled=!high;b.setAttribute('aria-pressed',high&&b.dataset.cyl===pcPick[e])});
-    $('pcOut'+e).innerHTML=Object.keys(PC_LENS).map(l=>`<div class="pcres"><b class="${l===lens?'on':''}">${PC_LENS[l]}</b><div class="cur">${html[l]}</div></div>`).join('');
+    $('pcOut'+e).innerHTML=Object.keys(PC_LENS).map(l=>`<div class="pcres ${l===lens?'on':''}"><b class="${l===lens?'on':''}">${PC_LENS[l]}</b><div class="cur">${html[l]}</div></div>`).join('');
   });
   // the lens the vector is applied to is highlighted: blue for CL, brown for Spec
-  document.querySelectorAll('#pcBody [data-cur]>b').forEach(b=>b.classList.toggle('on',b.parentElement.dataset.cur===lens));
+  document.querySelectorAll('#pcBody [data-cur]>b').forEach(b=>{
+    const row=b.parentElement,on=row.dataset.cur===lens;
+    [b,row,row.nextElementSibling].forEach(el=>el.classList.toggle('on',on));
+  });
   pcOrder().forEach(e=>{
     const st=pcCurState(e),box=$('pcCurCyl'+e);
     const on=pcHigh(st.orig[1]);
