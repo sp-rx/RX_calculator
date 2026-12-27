@@ -415,7 +415,7 @@ main [data-group="B"]>h3,main [data-group^="V"]>h3{margin-left:-14px;margin-righ
 .qhint{text-align:center;color:var(--mute);margin:14px 0 0!important}
 @media (max-width:699px){#quick{--dp:12px 8px}.qeye{padding:10px 6px}}
 /* The whole page uses two text sizes: --fs for everything, --fl for what matters most */
-:root{--fs:11.2px;--fl:15.2px}
+:root{--fs:min(11.2px,var(--frx));--fl:min(15.2px,var(--frx))}
 *,*::before,*::after{font-size:var(--fs)!important}
 h1,h2,h3,input,.cur,.cur *,.rx,.rx *,.addf>b,.side span:first-child,.qnote{font-size:var(--fl)!important}
 .inse,.inse *,.mute,.pr.use.dim .cur,.pr.use.dim .cur *{font-size:var(--fs)!important}
@@ -496,7 +496,7 @@ input[readonly]{cursor:pointer;caret-color:transparent;-webkit-user-select:none;
 .padrow b.neg,.padrow output.neg{color:var(--neg)}
 /* the one place that uses a bigger size: the two prescriptions at the top of the pad */
 .padrow{padding:8px 12px}
-.padrow b,.padrow output{font-size:23px!important;line-height:1.15}
+.padrow b,.padrow output{font-size:min(23px,var(--frx))!important;line-height:1.15}
 .padkeys button.t{font-weight:700}
 .padkeys{display:grid;gap:6px}
 .padkeys div{display:grid;gap:6px}
@@ -611,7 +611,7 @@ dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duo
 .anheat line{stroke-width:4;stroke-linecap:round}
 .anheat .cool line{stroke:var(--ink)}.anheat .cool text{fill:var(--ink)}
 .anheat .hot line{stroke:var(--neg)}.anheat .hot text{fill:var(--neg)}
-#anDlg .anheat text{font-size:12px!important;font-weight:400;text-anchor:middle;dominant-baseline:central}
+#anDlg .anheat text{font-size:min(12px,var(--frx))!important;font-weight:400;text-anchor:middle;dominant-baseline:central}
 #anDlg .anheat text.hr{fill:var(--mute)}
 /* small number pad for the analyzer's New Rx */
 #pad[data-mini="1"] .padkeys [data-k$="1"],#pad[data-mini="1"] .padkeys [data-k$="3"]{display:none}
@@ -758,8 +758,8 @@ html:root body:not(.showap) main #vec [data-group] .in .ap{visibility:hidden}
 #manRx[data-only="A"] .addbar{margin-top:0!important}
 /* quick chart: bigger Rx and taller rows */
 #quick .qeye th,#quick .qeye td{height:clamp(68px,11dvh,140px);padding-top:12px;padding-bottom:12px}
-#quick .qeye td,#quick .qeye td *{font-size:clamp(18px,3vw,25px)!important}
-#quick .qeye th,#quick .qeye th label{font-size:clamp(14px,2vw,17px)!important}
+#quick .qeye td,#quick .qeye td *{font-size:min(clamp(18px,3vw,25px),var(--frx))!important}
+#quick .qeye th,#quick .qeye th label{font-size:min(clamp(14px,2vw,17px),var(--frx))!important}
 /* the dimmed area around a window is made of four large see-through buttons; any of them closes it */
 button.outside{position:absolute!important;display:block;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;max-width:none!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:1!important;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
 button.outside.ot{left:-200vw;width:500vw;bottom:100%;height:300vh}
@@ -792,20 +792,20 @@ html:root main :is(#curRx,#manRx) section[data-group]>.in input{width:100%;min-w
 /* one box per Rx: Sph / Cyl x Axis */
 .one>label,.one>.in,.one>.anfld{display:none!important}
 html:root body main #vec [data-group].one>.in{display:none!important}
-html:root body .one>button.rxone{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:100%!important;min-width:0;min-height:48px;height:auto!important;margin:4px 0;padding:6px 8px!important;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:19px;white-space:nowrap}
+html:root body .one>button.rxone{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:100%!important;min-width:0;min-height:48px;height:auto!important;margin:4px 0;padding:6px 8px!important;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:min(19px,var(--frx));white-space:nowrap}
 html:root body .anrow.one>button.rxone{grid-column:2/-1;grid-row:auto;flex:1}
 html:root body .one>button.rxone[data-ro]{background:transparent;opacity:1;pointer-events:none}
 html:root body .one>button.rxone.bad{border-color:#d0453a}
 html:root body .one>button.rxone.padfocus{outline:3px solid var(--acc);outline-offset:1px}
 .rxone .neg{color:var(--neg)}
-.rxone small{display:none;font-size:13px;color:var(--mute)}
+.rxone small{display:none;font-size:min(13px,var(--frx));color:var(--mute)}
 body.showap .rxone small{display:block}
 #pad .padhd{min-height:calc(34px / var(--k))}
 #pad .padrow{display:grid;grid-template-columns:4.6em repeat(3,minmax(0,1fr));gap:6px;align-items:center;text-align:center;padding:6px 8px}
 #pad .padrow>span{text-align:left}
 #pad .padrow .part{display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px 2px;border:2px solid transparent;border-radius:10px;background:transparent;color:var(--ink);touch-action:manipulation}
-#pad .padrow .part small{font-size:12px;color:var(--mute);font-weight:600}
-#pad .padrow .part b{font-size:22px;line-height:1.2}
+#pad .padrow .part small{font-size:min(12px,var(--frx));color:var(--mute);font-weight:600}
+#pad .padrow .part b{font-size:min(22px,var(--frx));line-height:1.2}
 #pad .padrow .part b.neg{color:var(--neg)}
 #pad .padrow button.part[aria-pressed="true"]{border-color:var(--acc);background:var(--card)}
 /* Import buttons match the other pad buttons */
@@ -832,14 +832,20 @@ html:root:root body :is(#_,.cur,.cur :not(.inse,.inse *,.mute),.rx,.rx :not(.ins
 .colB>h2{display:flex;align-items:center;gap:12px}
 html:root #finalEye{order:1;margin-left:auto;min-width:88px;height:36px;min-height:36px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;letter-spacing:normal;text-transform:none;visibility:visible}
 #sharp{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:0 20px;text-align:center;pointer-events:none;color:var(--acc);font-weight:700;letter-spacing:.04em}
-html:root body #sharp{font-size:34px!important}
+html:root body #sharp{font-size:min(34px,var(--frx))!important}
 .colB.hideF>*{visibility:hidden}
 .colB.hideF>h2::after{visibility:hidden}
 .colB.hideF>#sharp{display:flex;visibility:visible}
-/* only Sph / Cyl / Axis use the smaller size; Add, SE balance and power labels keep their previous size */
-:root{--fother:20px}
-@media (max-width:699px){:root{--fother:16px}}
-html:root:root body :is(#oA .cur,#oA .cur :not(.mute),#addC,#addV,#addM,#S2add,#S3add,#quick .qeye th,#quick .qeye th label,#duo .duoin input,#pad .part b:only-child){font-size:var(--fother)!important}
+/* Sph / Cyl / Axis, Add and SE share the prescription size (--frx); power labels and Age keep their own */
+:root{--fother:min(20px,var(--frx))}
+@media (max-width:699px){:root{--fother:min(16px,var(--frx))}}
+html:root:root body :is(#_,#oA .cur,#oA .cur :not(.mute),#addC,#addV,#addM,#S2add,#S3add,#duo .duoin input,#quick .qctl input[data-kind="d"],#pad .part b:only-child,.se,.se *,.inse,.inse *,.cur .inse,.cur .inse *){font-size:var(--frx)!important}
+html:root:root body :is(#quick .qeye th,#quick .qeye th label,#pad[data-axis="1"] .part b:only-child){font-size:var(--fother)!important}
+/* quick chart: compact rows */
+html:root #quick .qeye th,html:root #quick .qeye td{height:38px;padding-top:2px;padding-bottom:2px}
+#quick .qeye th label{min-height:34px}
+@media (max-width:699px){html:root #quick .qeye th label{flex-direction:row;gap:4px}}
+#quick .qeye table{margin-top:4px}
 </style>
 </head>
 <body>
