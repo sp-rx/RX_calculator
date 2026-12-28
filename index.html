@@ -2815,5 +2815,69 @@ $('pcBig').addEventListener('click',()=>{
 });
 
 </script>
+<script>
+// ---- Sync: merges this device's patients with the shared copy, slot by slot
+(()=>{
+const CFG='rx-sync-cfg',BASE='rx-sync-base';
+const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.store?.glasses||r.store?.cl);
+const canon=v=>v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
+const sig=r=>empty(r)?'':canon({...r,lens:0,added:0});
+function merge(mine,theirs,base){
+  const out=[],extra=[];
+  for(let i=0;i<SLOTS;i++){
+    const m=mine[i],t=theirs[i],a=sig(m),b=sig(t),o=base[i]||'';
+    let r;
+    if(a===b)r=m;
+    else if(a===o)r=t;          // only the other device changed it
+    else if(b===o)r=m;          // only this device changed it
+    else if(!a)r=t;             // cleared here, edited there: keep the edit
+    else{r=m;if(b)extra.push(t)} // both edited: keep both
+    out[i]=empty(r)?null:r;
+  }
+  for(const r of extra){
+    const i=out.findIndex((x,n)=>!x&&n!==book.active);
+    if(i<0)throw new Error('No free patient box to keep both copies');
+    out[i]=r;
+  }
+  return out;
+}
+const btn=document.createElement('button'),msg=document.createElement('span');
+btn.type='button';btn.textContent='Sync';btn.style.cssText='padding:6px 22px;margin:0 10px 12px 0;font-weight:700';
+msg.setAttribute('role','status');
+document.querySelector('h1').after(btn,msg);
+msg.textContent=sessionStorage.getItem('rx-sync-msg')||'';sessionStorage.removeItem('rx-sync-msg');
+
+async function call(cfg,body){
+  const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...body}),signal:AbortSignal.timeout(30000)});
+  const d=await res.json();
+  if(d.error==='key'){localStorage.removeItem(CFG);throw new Error('Wrong password, tap Sync to enter it again')}
+  if(d.error)throw new Error(d.error);
+  return d;
+}
+btn.onclick=async()=>{
+  let cfg=JSON.parse(localStorage.getItem(CFG)||'null');
+  if(!cfg){
+    const url=prompt('Paste the web app URL (ends in /exec)')?.trim(),key=url&&prompt('Sync password')?.trim();
+    if(!key)return;
+    cfg={url,key};localStorage.setItem(CFG,JSON.stringify(cfg));
+  }
+  btn.disabled=true;document.querySelector('main').inert=true;msg.textContent='Syncing…';
+  try{
+    const remote=await call(cfg,{action:'get'});
+    if(save()===false)throw new Error('This browser is not saving');
+    const list=merge(book.list,remote.list||[],JSON.parse(localStorage.getItem(BASE)||'[]'));
+    await call(cfg,{action:'put',rev:remote.rev,list});
+    book.list=list;
+    if(!writeBook())throw new Error('This browser is not saving');
+    localStorage.setItem(BASE,JSON.stringify(list.map(sig)));
+    sessionStorage.setItem('rx-sync-msg','Synced at '+new Date().toLocaleTimeString());
+    switching=true;location.reload();
+  }catch(e){
+    msg.textContent='Not synced: '+e.message;
+    btn.disabled=false;document.querySelector('main').inert=false;
+  }
+};
+})();
+</script>
 </body>
 </html>
