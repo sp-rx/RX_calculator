@@ -131,7 +131,7 @@ h3 button.x{position:absolute;right:2px;top:50%;transform:translateY(-50%);width
 .apl{grid-column:1/-1;color:var(--mute)}
 
 .ap{display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 0;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--acc) 22%,var(--card));font-weight:700;font-variant-numeric:tabular-nums}
-.addbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.addbar{display:grid;grid-template-columns:110px minmax(0,1fr)!important;gap:12px;align-items:center;margin-top:10px}
 .addbar label{margin:0;color:var(--ink)}
 .addbar .in{max-width:300px;flex-wrap:nowrap}
 .addc{background:var(--card)}
@@ -163,7 +163,7 @@ input[type=range]{padding:0;background:transparent;border:0;accent-color:var(--a
 .panel .addbar,.addf{margin-top:8px;padding:6px 10px;background:var(--card);border-radius:10px}
 .panel .addbar{display:flex;justify-content:center}
 .panel .addbar .in{width:260px}
-.addf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.addf{display:grid;grid-template-columns:110px minmax(0,1fr)!important;gap:10px;align-items:center}
 .addf>b{}
 #oA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #oA>.sub{grid-column:1/-1}
@@ -581,7 +581,7 @@ dialog[open]{display:flex;flex-direction:column}
 dialog[open]{overflow:visible!important}
 dialog .dlgin{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .dlgfoot{display:flex;flex:none;padding:8px;cursor:auto}
-dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX,dialog #pcX#pcX,dialog #setX#setX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
+dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX,dialog #pcX#pcX,dialog #setX#setX,dialog #fitDlgX#fitDlgX,dialog #fitTwoX#fitTwoX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
 .dlgin:focus{outline:none}
 /* drag bar at the top of every window: 36px high on screen */
 .dlgbar{flex:none;height:calc(36px / var(--k));display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -902,7 +902,7 @@ html:root body #anDlg :is(.anout,#anRecDelta){display:grid;grid-template-columns
 html:root body #anDlg .ancapx{text-align:left;font-weight:700;color:var(--ink)}
 html:root body #anDlg .anout .anhint{grid-column:1/-1}
 /* quick chart */
-html:root body #quick .qcur{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px}
+html:root body #quick .qcur{display:grid;grid-template-columns:110px minmax(0,1fr)!important;align-items:center;column-gap:8px}
 html:root body #quick .qcur>label{justify-content:flex-start!important;margin:0}
 html:root body #quick .qcur .rxed{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 html:root body #quick .qctl>div{display:grid;grid-template-columns:8.5em 230px;align-items:center;column-gap:8px;max-width:100%}
@@ -1006,10 +1006,104 @@ html:root body dialog#askClear{width:calc(346.5px/.75);max-width:calc(106.26vw/.
 html:root body dialog#setDlg{width:calc(min(92vw,480px)/.75);max-width:calc(96vw/.75);height:auto}
 #setDlg h2{margin:0 0 12px}
 #setDlg .settings{position:static;width:auto;padding:0;border:0;box-shadow:none;background:none}
-.syncrow{display:flex;align-items:center;gap:12px;margin:16px 0 8px}
-#syncBtn{flex:0 0 120px;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:var(--on);font-weight:700}
-#syncPw{width:100%;min-height:44px;margin:0 0 8px}
-#syncClock{margin:8px 0;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<style>
+html:root body main .curbar{flex-wrap:nowrap;gap:8px}
+html:root body main .curbar>button:is(#curBtn,#lensBtn,#pcBtn,#setBtn,#syncTop,#clear){flex:1 1 0;width:auto;min-width:0;padding:0 4px;font-weight:700;line-height:1.15}
+html:root body main .curbar>#clear{flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px;height:44px;min-height:44px;padding:0;align-self:center;margin-left:32px}
+html:root body main .curbar>#syncTop{flex:1.4 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#syncTop small{font-size:11px;font-weight:400;line-height:1.15}
+</style>
+<style>
+html:root body dialog:is(#fitDlg,#fitTwo){width:calc(min(94vw,560px)/.75);max-width:calc(96vw/.75);height:calc(94dvh/.75);max-height:calc(94dvh/.75)}
+.fitopen{flex:none;width:48px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--acc)}
+:is(#fitDlg,#fitTwo) h2{margin:0 0 10px;text-align:center}
+:is(#fitDlg,#fitTwo) button{min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700}
+#fitCopy,.fitnav{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+#fitCopy[hidden]{display:none}
+#fitCopy button{flex:1}
+.fitnav h2{flex:1;margin:0}
+.fitnav button{width:56px}
+.fitpd,.fitnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;text-align:center}
+:is(#fitDlg,#fitTwo) label{display:block;font-weight:700}
+:is(#fitDlg,#fitTwo) :is(input,textarea,output){display:block;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+:is(.fitpd,.fitnums) :is(input,output){width:4.5em;min-height:40px;margin:2px auto 0;text-align:center}
+.fitdesign{margin-bottom:12px}
+html:root body :is(#fitDlg#fitDlg,#fitTwo#fitTwo) :is(.fitpd,.fitnums) :is(input,output){box-sizing:border-box;width:76px!important;min-width:0;max-width:100%;height:42px;margin:2px auto 0!important;text-align:center;font-size:var(--fl)!important;font-weight:700;line-height:28px}
+.fitnotes textarea{margin:6px 0 10px;min-height:170px}
+#fitAdd,#fitOther{width:100%;margin-bottom:8px}
+</style>
+<style>
+.fitrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+html:root body .fitrow>.fitpanel{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.noterow{margin:6px 0 10px;text-align:right}
+.noterow textarea{margin:0 0 4px!important}
+</style>
+<style>
+html:root body dialog:is(#fitDlg#fitDlg,#fitTwo#fitTwo,#setDlg#setDlg){box-sizing:border-box;width:calc(min(83.45vw,795.3px)/.75)!important;max-width:calc(83.45vw/.75)!important}
+html:root body dialog#fitDlg#fitDlg{height:calc(96dvh/.75);max-height:calc(96dvh/.75)}
+html:root body .fitrow>button.fitpanel{width:144px;gap:2px;cursor:pointer;color:var(--ink)}
+.fitpanel svg{color:var(--acc)}
+.noterow{position:relative}
+.noterow textarea{margin:0!important;padding-top:44px!important}
+html:root body .noterow button{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px}
+#fitUndo{width:100%;margin-bottom:8px}
+#fitUndo[hidden]{display:none}
+</style>
+<style>
+html:root body .fitnotes .noterow textarea{display:block;min-height:46px!important;height:46px;padding:11px 8px!important;line-height:22px;overflow:hidden;resize:none}
+html:root body .fitnotes .noterow.edit textarea{padding-right:236px!important}
+.noterow>span{position:absolute;top:5px;right:6px;display:flex;gap:6px}
+html:root body .noterow>span button{position:static;width:108px;min-height:36px!important;height:36px;padding:0}
+.noterow>span button:disabled{opacity:.4}
+</style>
+<style>
+.notehd{display:flex;align-items:center;gap:10px}
+html:root body #fitDlg .notehd button{width:44px;min-height:36px!important;padding:0;font-size:22px}
+#fitOther{margin-top:0}
+html:root body .fitrow:has(>.descpanel){grid-template-columns:210px 112px minmax(0,1fr)}
+html:root body .fitrow:has(>.descpanel)>.addbar{min-width:0}
+html:root body .fitrow>button.fitpanel:has(+.descpanel){width:112px;padding:3px;flex-direction:column!important;flex-wrap:nowrap!important;gap:0}
+html:root:root body #curRx#curRx#curRx .fitrow>button.fitpanel{display:flex!important;flex-direction:column!important}
+.fitpanel:has(+.descpanel) b{margin:0!important;line-height:1.1}
+html:root body .fitpanel:has(+.descpanel) svg{width:26px;height:22px;flex:none}
+html:root body .fitrow>label.descpanel{display:grid!important;grid-template-columns:110px minmax(0,1fr)!important;align-items:center;gap:8px;white-space:nowrap}
+html:root body .descpanel input{width:100%!important;max-width:none!important;min-width:0;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:left}
+@media (max-width:600px){html:root body .fitrow:has(>.descpanel){grid-template-columns:minmax(0,1fr) auto}html:root body .fitrow>.descpanel{grid-column:1/-1}}
+</style>
+<style>
+/* compare mode uses the page's own accent. Everything keeps its place: the magnifier only shows or hides */
+.fithead{position:sticky;top:-12px;z-index:3;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;margin-bottom:10px;padding:6px 0;background:var(--card);text-align:center}
+.fittitle{display:flex;align-items:center;justify-content:center;gap:12px}
+html:root body #fitDlg .fittitle h2{margin:0}
+html:root body #fitDlg #fitCmp{flex:none;width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--acc);border:2px solid var(--acc);color:var(--on)}
+html:root body #fitDlg #fitCmp[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc)}
+html:root body #fitDlg .fitgo{width:56px;height:56px;padding:0;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+#fitBarName{margin-top:4px;min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--acc);font-weight:700}
+.pair{display:block}
+.cmp{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;height:42px;padding:2px 4px;border:2px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--acc) 7%,var(--card));color:var(--ink);font-weight:700;white-space:nowrap;overflow:auto}
+.cmp,.cmp::before{font-size:var(--fl)!important}
+.cmp.diff{background:color-mix(in srgb,var(--acc) 30%,var(--card));border:2px solid var(--acc)}
+.fitpd .pair,.fitnums .pair{display:flex;gap:4px;margin-top:2px}
+html:root body #fitDlg#fitDlg :is(.fitpd,.fitnums) :is(input,output){flex:1 1 0;width:0!important;margin:0!important;padding-left:2px;padding-right:2px}
+.pair>.cmp{flex:1 1 0}
+.dif{display:block;height:1.4em;text-align:right;color:var(--acc);font-weight:700}
+.fitdesign .pair>.cmp{margin-top:4px;justify-content:safe center}
+#fitCmpNotes{margin:4px 0 8px;padding:8px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+#fitCmpNotes b{color:var(--acc)}
+#fitCmpNotes p{margin:6px 0 0;padding:8px;min-height:2.8em;background:var(--card);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* narrower boxes with room around them; comparison areas in the magnifier brown */
+html:root body #fitDlg :is(.fitpd,.fitnums){column-gap:22px;row-gap:14px;margin-bottom:20px}
+.fitpd .pair,.fitnums .pair{gap:8px;max-width:152px;margin:6px auto 0}
+.dif{max-width:152px;margin:4px auto 0}
+.fitdesign{text-align:center;margin-bottom:22px}
+.fitdesign .pair{max-width:340px;margin:6px auto 0}
+.fitdesign .pair>.cmp{margin-top:8px}
+.cmp,.cmp.diff{background:var(--acc);border:2px solid var(--acc);color:var(--on)}
+.cmp.diff{outline:2.5px solid var(--ink);outline-offset:2px}
+#fitCmpNotes{margin-top:14px;padding:10px;background:var(--acc);border-color:var(--acc)}
+#fitCmpNotes b{color:var(--on)}
+#fitDlg:not(.cmpon) :is(.cmp,.dif,.fitgo,#fitBarName,#fitCmpNotes){visibility:hidden}
 </style>
 </head>
 <body>
@@ -1045,16 +1139,17 @@ html:root body dialog#setDlg{width:calc(min(92vw,480px)/.75);max-width:calc(96vw
   <section class="card out eye-l"><h3>Left</h3><div id="oL"></div></section>
   <section class="card out eye-r"><h3>Right</h3><div id="oR"></div></section>
 </div>
-<div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div>
+<div class="fitrow"><div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div><button type="button" class="addf fitpanel" data-fitopen="new" aria-label="Final fitting details" title="Final fitting details"><b>Fitting details</b><svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="12" height="11" rx="4"/><rect x="18" y="4" width="12" height="11" rx="4"/><path d="M14 8q2-2 4 0"/><circle cx="8" cy="9.5" r="1.4" fill="currentColor"/><circle cx="24" cy="9.5" r="1.4" fill="currentColor"/><path d="M2 20h28v6H2zM7 20v3M12 20v3M17 20v3M22 20v3M27 20v3"/></svg></button></div>
 </div>
 </div>
 <div class="colA">
 <h2>Current prescription</h2>
 <div class="curbar">
-  <button id="curBtn" type="button">Key in current Rx here</button>
+  <button id="curBtn" type="button">Current Rx</button>
   <button id="lensBtn" type="button" aria-pressed="false" aria-label="Glasses Rx (tap for contact lens)" title="Glasses Rx (tap for contact lens)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="3.6"/><circle cx="17.5" cy="14" r="3.6"/><path d="M10.1 13.2c1.2-.8 2.6-.8 3.8 0"/><path d="M3 14.2 4.6 7M21 14.2 19.4 7"/></svg><span>Spec</span></button>
   <button id="pcBtn" type="button" aria-label="PC keyboard entry" title="PC keyboard entry"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
   <button id="setBtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <button id="syncTop" type="button">Sync</button>
   <button id="clear" type="button" aria-label="Reset Rx" title="Reset Rx"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button>
 </div>
 
@@ -1095,7 +1190,7 @@ html:root body dialog#setDlg{width:calc(min(92vw,480px)/.75);max-width:calc(96vw
   <section class="card eye-r" data-group="R"><h3>Right</h3></section>
 </div>
 
-<div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
+<div class="fitrow"><div class="addbar"><label for="addC">Add (D)</label><div class="in"><input id="addC" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div></div><button type="button" class="addbar fitpanel" data-fitopen="1" aria-label="Current 1 fitting details" title="Current 1 fitting details"><b>Fitting details</b><svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="12" height="11" rx="4"/><rect x="18" y="4" width="12" height="11" rx="4"/><path d="M14 8q2-2 4 0"/><circle cx="8" cy="9.5" r="1.4" fill="currentColor"/><circle cx="24" cy="9.5" r="1.4" fill="currentColor"/><path d="M2 20h28v6H2zM7 20v3M12 20v3M17 20v3M22 20v3M27 20v3"/></svg></button><label class="addbar descpanel">Description<input type="text" data-nopad="1" data-desc="1" autocomplete="off"></label></div>
 </div>
 <div class="rxset" data-set="2">
 <button type="button" class="setopen" data-open="2">+ Add 2. Secondary current prescription</button>
@@ -1105,7 +1200,7 @@ html:root body dialog#setDlg{width:calc(min(92vw,480px)/.75);max-width:calc(96vw
   <section class="card eye-l" data-group="S2L"><h3>Left</h3></section>
   <section class="card eye-r" data-group="S2R"><h3>Right</h3></section>
 </div>
-<div class="addbar"><label for="S2add">Add (D)</label><div class="in"><input id="S2add" data-kind="d" data-padtitle="2. Secondary · Add (D)" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
+<div class="fitrow"><div class="addbar"><label for="S2add">Add (D)</label><div class="in"><input id="S2add" data-kind="d" data-padtitle="2. Secondary · Add (D)" placeholder="0.00" autocomplete="off" inputmode="text"></div></div><button type="button" class="addbar fitpanel" data-fitopen="2" aria-label="Current 2 fitting details" title="Current 2 fitting details"><b>Fitting details</b><svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="12" height="11" rx="4"/><rect x="18" y="4" width="12" height="11" rx="4"/><path d="M14 8q2-2 4 0"/><circle cx="8" cy="9.5" r="1.4" fill="currentColor"/><circle cx="24" cy="9.5" r="1.4" fill="currentColor"/><path d="M2 20h28v6H2zM7 20v3M12 20v3M17 20v3M22 20v3M27 20v3"/></svg></button><label class="addbar descpanel">Description<input type="text" data-nopad="1" data-desc="2" autocomplete="off"></label></div>
 </div>
 </div>
 <div class="rxset" data-set="3">
@@ -1116,7 +1211,7 @@ html:root body dialog#setDlg{width:calc(min(92vw,480px)/.75);max-width:calc(96vw
   <section class="card eye-l" data-group="S3L"><h3>Left</h3></section>
   <section class="card eye-r" data-group="S3R"><h3>Right</h3></section>
 </div>
-<div class="addbar"><label for="S3add">Add (D)</label><div class="in"><input id="S3add" data-kind="d" data-padtitle="3. Tertiary · Add (D)" placeholder="0.00" autocomplete="off" inputmode="text"></div></div>
+<div class="fitrow"><div class="addbar"><label for="S3add">Add (D)</label><div class="in"><input id="S3add" data-kind="d" data-padtitle="3. Tertiary · Add (D)" placeholder="0.00" autocomplete="off" inputmode="text"></div></div><button type="button" class="addbar fitpanel" data-fitopen="3" aria-label="Current 3 fitting details" title="Current 3 fitting details"><b>Fitting details</b><svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="12" height="11" rx="4"/><rect x="18" y="4" width="12" height="11" rx="4"/><path d="M14 8q2-2 4 0"/><circle cx="8" cy="9.5" r="1.4" fill="currentColor"/><circle cx="24" cy="9.5" r="1.4" fill="currentColor"/><path d="M2 20h28v6H2zM7 20v3M12 20v3M17 20v3M22 20v3M27 20v3"/></svg></button><label class="addbar descpanel">Description<input type="text" data-nopad="1" data-desc="3" autocomplete="off"></label></div>
 </div>
 </div>
 </dialog>
@@ -1138,7 +1233,8 @@ html:root body dialog#setDlg{width:calc(min(92vw,480px)/.75);max-width:calc(96vw
       <button id="swap">Order: Left | Right </button>
       <button id="cylForm">Cyl format: minus</button>
       <button id="lock">Lock</button>
-    </div></div><div class="syncrow"><button type="button" id="syncBtn">Sync</button><span id="syncAgo" role="status"></span></div><input id="syncPw" type="password" placeholder="Sync password (first time only)" aria-label="Sync password" autocomplete="off" hidden><p id="syncClock"></p></dialog>
+    </div></div></dialog>
+<dialog id="fitDlg" aria-labelledby="fitDlgT"><button type="button" id="fitDlgX" aria-label="Close">✕</button><div class="fithead"><button type="button" class="fitgo" data-go="-1" aria-label="Compare with previous fitting">◀</button><div class="fitmid"><div class="fittitle"><h2 id="fitDlgT"></h2><button type="button" id="fitCmp" aria-pressed="false" aria-label="Compare with other fittings" title="Compare with other fittings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div><div id="fitBarName" aria-live="polite"></div></div><button type="button" class="fitgo" data-go="1" aria-label="Compare with next fitting">▶</button></div><div id="fitCopy">Copy from <button type="button" data-copy="1">Current 1</button><button type="button" data-copy="2">Current 2</button><button type="button" data-copy="3">Current 3</button></div><div class="fitpd"><label>Mono PD right<input data-nopad="1" data-fit="R" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>Mono PD left<input data-nopad="1" data-fit="L" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>Bino PD<output></output></label></div><div class="fitnums"><label>Fitting height<input data-nopad="1" data-fit="fh" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>NOC<input data-nopad="1" data-fit="noc" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>Corridor<input data-nopad="1" data-fit="cor" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>BVD<input data-nopad="1" data-fit="bvd" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>Panto<input data-nopad="1" data-fit="panto" inputmode="decimal" autocomplete="off" maxlength="5"></label><label>Wrap<input data-nopad="1" data-fit="wrap" inputmode="decimal" autocomplete="off" maxlength="5"></label></div><label class="fitdesign">Lens design<input data-nopad="1" data-fit="design" autocomplete="off"></label><div class="notehd"><b>Notes</b><button type="button" id="fitAdd" aria-label="Add note">+</button></div><div class="fitnotes"></div><div id="fitCmpNotes"></div></dialog>
 <dialog id="duo" aria-label="Duochrome"><button type="button" id="duoX" aria-label="Close">✕</button><h2>Duochrome (SE to balance)</h2><div class="rxnow two" aria-live="polite"></div><div id="duos"><div class="duo" data-g="B"><div class="duohd"><b>Both</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoB" data-nopad="1" readonly aria-label="Both SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VL"><div class="duohd"><b>Left</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVL" data-nopad="1" readonly aria-label="Left SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div><div class="duo" data-g="VR"><div class="duohd"><b>Right</b></div><div class="scale"><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><div class="side"><span>3&emsp;1</span><span>7 9 2</span><span>6 3 9 4</span></div><i></i></div><div class="duoin in fcyl"><button type="button" data-nstep="-1" aria-label="Decrease by 0.25">−</button><input id="duoVR" data-nopad="1" readonly aria-label="Right SE to balance" autocomplete="off"><button type="button" data-nstep="1" aria-label="Increase by 0.25">+</button></div><p></p><button type="button" class="rst duorst">Reset</button></div></div><div class="viewbar"><button type="button" id="duoView"></button></div></dialog>
 <dialog id="quick" aria-labelledby="qt"><button type="button" id="quickX" aria-label="Close">✕</button><h2 id="qt">Quick chart</h2><p class="qhint">Select a circle to send that Rx to the vector and Final.</p><div id="qEyes"></div><div id="qBoth" class="qctl"></div><div class="tabs"><button type="button" id="qBin" aria-pressed="true">Binocular</button><button type="button" id="qMon" aria-pressed="false">Monocular</button></div><div class="qopts"><button type="button" id="qSwapRx">⇄ Swap Left / Right</button><button type="button" id="qCyl">Cyl format: minus</button><button type="button" id="qSwap">Order: Left | Right</button></div></dialog>
 <dialog id="anDlg" aria-labelledby="anT"><button type="button" id="anX" aria-label="Close">✕</button><h2 id="anT">Vector analyzer</h2><section id="anHeat" class="ancard"><h3>Delta difference (R − L)</h3><div class="heatrow"><div id="anMap"></div><div class="anbar"><input id="anCut" type="range" min="0" max="3" step="1" value="0" aria-label="Difference shown in red"><b id="anCutVal"></b></div></div></section><p class="anhint">Key in the new Rx for each eye. The analyzer shows the vector delta from the current Rx to the new one (new − current), as sph / cyl × axis. The current Rx is the same as the page; changing it here changes it everywhere.</p><div class="anopts"><button type="button" id="anSwap">⇄ Swap Left / Right</button> <button type="button" id="anOrder"></button></div><div id="anEyes"></div><section id="anRec" class="ancard"><h3>Vector delta</h3><div id="anDeltas"><div class="anout" data-delta="R" aria-live="polite"></div><div class="anout" data-delta="L" aria-live="polite"></div></div><div id="anRecDelta" aria-live="polite"></div><b class="antitle"><span class="wide">Recommended</span><span class="narrow">Rec.</span> Rx</b><button type="button" data-ansrc="R">Use Right</button><button type="button" data-ansrc="L">Use Left</button><input id="anPct" type="range" min="0" max="100" step="1" value="100" aria-label="Intensity of the delta"><b id="anPctVal"></b><p class="anhint" id="anRecHint"></p></section></dialog>
@@ -2079,7 +2175,7 @@ document.querySelectorAll('dialog:not(#pad)').forEach(d=>{
   d.addEventListener('close',()=>{x=y=0;from=null;put()});
 });
 // Close has its own footer under the scrolling contents (not sticky: iPad Safari misplaces sticky items in a scaled window)
-['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX','pcX','setX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
+['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX','pcX','setX','fitDlgX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^(S[23])?[LR][sca]$/.test(id);
@@ -2223,15 +2319,16 @@ const fill=o=>IDS.forEach(id=>{
 // so nothing half-finished (fan chart, quick chart, analyzer) can carry over from one patient to the next
 const PKEY='rx-patients-v1',SLOTS=50,NW=['R','L'].flatMap(e=>['s','c','a'].map(k=>'nw'+e+k));
 let gender=''; // '', 'Male' or 'Female'
+let fitData={};
 let stamped=null; // date and time of this patient's test
 let book={active:0,cylPlus:false,list:Array(SLOTS).fill(null)},switching=false;
 function writeBook(){try{localStorage.setItem(PKEY,JSON.stringify(book));return true}catch(e){$('pwarn').hidden=false;return false}}
 function save(){
   if(switching)return;
   store[lens]=snap();
-  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl;
+  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl||Object.keys(fitData).length;
   const added=has?book.list[book.active]?.added||Date.now():null;
-  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,store,used,nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
+  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,store,used,...(Object.keys(fitData).length&&{fit:fitData}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
   book.cylPlus=cylPlus;
   drawTabs();
   return writeBook();
@@ -2239,7 +2336,7 @@ function save(){
 // Five latest patients on the page, then the folder; the window lists every slot
 const hasData=i=>{
   const on=i===book.active,r=book.list[i];
-  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||r?.store?.glasses||r?.store?.cl);
+  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||Object.keys((on?fitData:r?.fit)||{}).length||r?.store?.glasses||r?.store?.cl);
 };
 const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
 function openList(){
@@ -2393,6 +2490,7 @@ try{
   NW.forEach(id=>{$(id).value=o.nw?.[id]||''});
   stamped=o.stamp||null;
   gender=o.gender||'';
+  fitData=o.fit||{};
   if(writeBook()&&old)localStorage.removeItem(KEY);
 }catch(e){$('pwarn').hidden=false}
 fill(store[lens]);
@@ -2826,7 +2924,7 @@ $('pcBig').addEventListener('click',()=>{
 (()=>{
 const CFG='rx-sync-cfg',BASE='rx-sync-base',AT='rx-sync-at';
 const URL_='https://script.google.com/macros/s/AKfycbz92UpFFMC6DTU_4BE8FMkEELuuSH_vzxJqpUr4F8_xAyFweuNM5XoMYmodQmRZ8i1U/exec';
-const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.store?.glasses||r.store?.cl);
+const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.store?.glasses||r.store?.cl);
 const canon=v=>v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
 const sig=r=>empty(r)?'':canon({...r,lens:0,added:0});
 function merge(mine,theirs,base){
@@ -2848,19 +2946,16 @@ function merge(mine,theirs,base){
   }
   return out;
 }
-const btn=$('syncBtn'),msg=$('syncAgo'),pw=$('syncPw');
+const btn=$('syncTop');
 const saved=()=>{try{return JSON.parse(localStorage.getItem(CFG))?.key||''}catch(e){return''}};
-const unit=(n,w)=>n+' '+w+(n===1?'':'s');
 function ago(ms){
-  const s=Math.max(0,Math.floor(ms/1000)),m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);
-  return (s<60?unit(s,'second'):m<60?unit(m,'minute'):h<24?unit(h,'hour'):unit(d,'day')+' '+unit(h%24,'hour'))+' ago';
+  const m=Math.floor(Math.max(0,ms)/60000),h=Math.floor(m/60),d=Math.floor(h/24);
+  return m<1?Math.max(0,Math.floor(ms/1000))+' sec ago':m<60?m+' min ago':h<24?h+' hr ago':d+' d '+h%24+' hr ago';
 }
-let error='';
+let state=''; // 'Syncing…' or 'Failed', otherwise the time since the last sync
 function tick(){
-  const at=Number(localStorage.getItem(AT));
-  msg.textContent=error||(at?'Synced '+ago(Date.now()-at):'Not synced yet');
-  $('syncClock').textContent=new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
-  pw.hidden=!!saved();
+  const at=Number(localStorage.getItem(AT)),note=state||(at?'last '+ago(Date.now()-at):'never');
+  btn.innerHTML='Sync<small>'+note+'</small>';
 }
 async function call(cfg,body){
   const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...body}),signal:AbortSignal.timeout(30000)});
@@ -2871,11 +2966,10 @@ async function call(cfg,body){
 }
 async function sync(auto){
   if(btn.disabled)return;
-  const key=saved()||pw.value.trim();
-  if(!key){error='Type the password, then tap Sync';tick();pw.focus();return}
+  const key=saved()||(auto?'':prompt('Sync password (first time only)')?.trim());
+  if(!key)return;
   const cfg={url:URL_,key};localStorage.setItem(CFG,JSON.stringify(cfg));
-  error='';
-  btn.disabled=true;document.querySelector('main').inert=$('setDlg').inert=true;error='Syncing…';tick();
+  btn.disabled=true;document.querySelector('main').inert=true;state='Syncing…';tick();
   try{
     const remote=await call(cfg,{action:'get'});
     if(save()===false)throw new Error('This browser is not saving');
@@ -2887,17 +2981,16 @@ async function sync(auto){
     localStorage.setItem(BASE,JSON.stringify(list.map(sig)));
     localStorage.setItem(AT,Date.now());
     if(reload){
-      if(!auto)sessionStorage.setItem('rx-sync-done','1');
       switching=true;location.reload();return;
     }
-    error='';drawTabs();findPatient();tick();
-    btn.disabled=false;document.querySelector('main').inert=$('setDlg').inert=false;
+    state='';drawTabs();findPatient();tick();
+    btn.disabled=false;document.querySelector('main').inert=false;
   }catch(e){
-    error='Not synced: '+e.message;tick();
-    btn.disabled=false;document.querySelector('main').inert=$('setDlg').inert=false;
+    state='Failed';tick();if(!auto)alert('Not synced: '+e.message);
+    btn.disabled=false;document.querySelector('main').inert=false;
   }
-};
-btn.onclick=()=>sync(false);
+}
+btn.onclick=e=>{e.stopPropagation();sync(false)};
 // Auto sync: when 10 minutes have passed, no window is open and the screen has been left alone for a minute
 let touched=0,tried=0;
 ['pointerdown','keydown','input'].forEach(t=>document.addEventListener(t,()=>{touched=Date.now()},true));
@@ -2909,7 +3002,126 @@ function autoSync(){
 }
 tick();setInterval(tick,1000);setInterval(autoSync,15000);setTimeout(autoSync,2000);
 document.addEventListener('visibilitychange',autoSync);
-if(sessionStorage.getItem('rx-sync-done')){sessionStorage.removeItem('rx-sync-done');toggleSettings(true)}
+})();
+</script>
+<script>
+// ---- Fitting details: one set for each current Rx and one for the final Rx
+(()=>{
+const NAME={1:'Current 1',2:'Current 2',3:'Current 3',new:'Final'},one=$('fitDlg');
+let tab='1',other='2',comparing=false;
+// every box gets a partner beside it (below it for Lens design) that shows the other fitting
+const pairs=[...one.querySelectorAll('[data-fit],output')].map(el=>{
+  const pair=document.createElement('span'),cmp=document.createElement('span'),dif=document.createElement('small');
+  el.setAttribute('aria-label',el.parentNode.firstChild.textContent);
+  pair.className='pair';cmp.className='cmp';dif.className='dif';
+  el.before(pair);pair.append(el,cmp);
+  if(el.dataset.fit!=='design')pair.after(dif);
+  return {el,cmp,dif};
+});
+const number=v=>v.trim()===''?NaN:Number(v.trim().replace(',','.'));
+function compare(){
+  one.classList.toggle('cmpon',comparing);
+  $('fitCmp').setAttribute('aria-pressed',comparing);
+  // filled in even while hidden, so the space it takes is already right
+  if(!others().includes(other))other=others()[0];
+  const o=fitData[other]||{},name=NAME[other];
+  const sum=()=>{
+    const [r,l]=['R','L'].map(k=>number(o[k]||''));
+    const v=isFinite(r)&&isFinite(l)?r+l:isFinite(r)?r*2:isFinite(l)?l*2:NaN;
+    return isFinite(v)?String(Math.round(v*100)/100):'';
+  };
+  pairs.forEach(({el,cmp,dif})=>{
+    const bin=el.tagName==='OUTPUT';
+    const mine=(bin?el.textContent:el.value).trim(),theirs=(bin?sum():o[el.dataset.fit]||'').trim();
+    const d=number(theirs)-number(mine);
+    const differs=mine!==''&&theirs!==''&&(isFinite(d)?d!==0:mine.toLowerCase()!==theirs.toLowerCase());
+    cmp.textContent=theirs||'–';cmp.title=name;cmp.classList.toggle('diff',differs);
+    dif.textContent=differs&&isFinite(d)?(d>0?'+':'−')+Math.round(Math.abs(d)*100)/100:'';
+  });
+  $('fitBarName').textContent='vs '+name+(Object.keys(o).length?'':' (empty)');
+  $('fitBarName').title=`Shaded: different. + or − is ${name} minus ${NAME[tab]}.`;
+  const head=document.createElement('b');head.textContent=name+' notes';
+  $('fitCmpNotes').replaceChildren(head,...(o.notes?.length?o.notes:['No notes']).map(n=>{
+    const p=document.createElement('p');p.textContent=n;return p;
+  }));
+}
+const boxes=d=>[...d.querySelectorAll('[data-fit]:not(textarea)')];
+function bino(d){
+  const [r,l]=['R','L'].map(k=>parseFloat(d.querySelector(`[data-fit=${k}]`).value.replace(',','.')));
+  const sum=isFinite(r)&&isFinite(l)?r+l:isFinite(r)?r*2:isFinite(l)?l*2:'';
+  d.querySelector('output').textContent=sum===''?'':Math.round(sum*100)/100;
+}
+function fit(t){ // box grows and shrinks with its text
+  t.style.height='auto';t.style.height=t.scrollHeight+2+'px';
+}
+function note(d,text){
+  const row=document.createElement('div'),t=document.createElement('textarea');
+  row.className='noterow';t.rows=1;t.value=text;t.setAttribute('aria-label','Note');
+  t.addEventListener('input',()=>fit(t));row.append(t);
+  row.classList.add('edit');
+  const acts=document.createElement('span'),x=document.createElement('button'),u=document.createElement('button');
+  let lost='';
+  x.type=u.type='button';x.textContent='Delete note';u.textContent='Undo delete';u.disabled=true;
+  x.onclick=()=>{
+    if(t.value){lost=t.value;t.value='';u.disabled=false;fit(t)} // clear the text, can be undone
+    else if(one.querySelectorAll('.noterow').length>1)row.remove(); // already empty: remove the box
+    keep();
+  };
+  u.onclick=()=>{t.value=t.value?lost+'\n'+t.value:lost;u.disabled=true;fit(t);keep()};
+  acts.append(x,u);row.append(acts);
+  d.querySelector('.fitnotes').append(row);requestAnimationFrame(()=>fit(t));return t;
+}
+function show(d,key){
+  const o=fitData[key]||{};
+  boxes(d).forEach(el=>{el.value=o[el.dataset.fit]||''});
+  d.querySelector('.fitnotes').replaceChildren();
+  (o.notes?.length?o.notes:['']).forEach(n=>note(d,n));
+  d.querySelector('h2').textContent=NAME[key]+' fitting';
+  bino(d);compare();
+}
+function keep(){
+  const o=Object.fromEntries(boxes(one).filter(el=>el.value).map(el=>[el.dataset.fit,el.value]));
+  const notes=[...one.querySelectorAll('textarea')].map(t=>t.value).filter(v=>v.trim());
+  if(notes.length)o.notes=notes;
+  if(Object.keys(o).length)fitData[tab]=o;else delete fitData[tab];
+  save();
+}
+document.querySelectorAll('[data-desc]').forEach(el=>{
+  const t=el.dataset.desc;
+  el.value=fitData.desc?.[t]||'';
+  el.addEventListener('input',()=>{
+    const o={...fitData.desc};if(el.value)o[t]=el.value;else delete o[t];
+    if(Object.keys(o).length)fitData.desc=o;else delete fitData.desc;
+    save();
+  });
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-fitopen]');if(!b)return;
+  tab=b.dataset.fitopen;comparing=false;other=others().find(k=>fitData[k])||others()[0];show(one,tab);$('fitCopy').hidden=tab!=='new';one.showModal();
+});
+one.addEventListener('input',()=>{bino(one);keep();compare()});
+$('fitAdd').onclick=()=>note(one,'').focus();
+const others=()=>Object.keys(NAME).filter(k=>k!==tab);
+$('fitCmp').onclick=()=>{
+  comparing=!comparing;
+  compare();
+};
+one.querySelector('.fithead').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(!g)return;
+  const keys=others();
+  other=keys[(keys.indexOf(other)+Number(g.dataset.go)+keys.length)%keys.length];compare();
+});
+$('fitDlgX').onclick=()=>one.close();
+$('fitCopy').addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');if(!c)return;
+  const from=fitData[c.dataset.copy];
+  if(!from){alert(NAME[c.dataset.copy]+' has no fitting details yet');return}
+  if(fitData.new&&!c.dataset.sure){
+    c.dataset.sure=1;c.textContent='Tap again to replace';
+    setTimeout(()=>{delete c.dataset.sure;c.textContent=NAME[c.dataset.copy]},3000);return;
+  }
+  fitData.new=structuredClone(from);show(one,'new');save();
+});
 })();
 </script>
 </body>
