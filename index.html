@@ -1111,11 +1111,16 @@ html:root body #fitDlg :is(.fitpd,.fitnums){column-gap:22px;row-gap:14px;margin-
 html:root body #photoDlg .photoadd button{flex:1;min-height:48px}
 html:root body #photoDlg #photoTake{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #photoMsg{text-align:center;color:var(--mute);min-height:1.4em}
-#photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-html:root body #photoDlg #photoGrid button{display:block;padding:4px;min-height:130px}
+#photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+html:root body #photoDlg .shot>button:first-child{display:block;width:100%;padding:4px;min-height:130px}
+html:root body #photoDlg .shot>.shotDel{width:100%;margin-top:6px;min-height:40px;color:#c62828;border-color:#c62828}
 #photoGrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 #photoGrid small{display:block;color:var(--mute)}
-#photoBig{display:block;max-width:100%;margin:0 auto;border-radius:8px}
+#photoView{text-align:center;color:var(--mute)}
+html:root body #photoDlg #photoShrink{display:block;margin:0 auto;padding:0;border:0;background:none;min-height:0;height:auto}
+#photoBig{display:block;max-width:min(50%,400px);max-height:35vh;margin:0 auto;border-radius:8px}
+html:root body #photoDlg #photoShrink{width:100%}
+html:root body #ptList .pt img{display:block;width:100%;height:64px;object-fit:cover;border-radius:6px;margin:4px 0 0}
 </style>
 <style>
 .syncbox{display:flex;flex-direction:column;gap:16px;margin:14px 0}
@@ -1252,7 +1257,7 @@ html:root body #syncDlg .syncbox button:disabled{opacity:.45}
 <dialog id="photoDlg" aria-labelledby="photoT"><button type="button" id="photoX" aria-label="Close">✕</button><h2 id="photoT">Photos</h2>
 <div class="photoadd"><button type="button" id="photoTake">Take photo</button><button type="button" id="photoPick">Choose from library</button></div>
 <p id="photoMsg" role="status"></p><div id="photoGrid"></div>
-<div id="photoView" hidden><img id="photoBig" alt="Patient photo, full size"><div class="photoadd"><button type="button" id="photoBack">Back to all photos</button><button type="button" id="photoDel">Delete photo</button></div></div>
+<div id="photoView" hidden><button type="button" id="photoShrink" aria-label="Back to thumbnails"><img id="photoBig" alt="Patient photo, full size"></button><p>Tap the photo to make it small again</p></div>
 <input type="file" id="photoCam" accept="image/*" capture="environment" hidden><input type="file" id="photoLib" accept="image/*" multiple hidden></dialog>
 <dialog id="syncDlg" aria-labelledby="syncT"><button type="button" id="syncX" aria-label="Close">✕</button><h2 id="syncT">Sync Menu</h2>
 <div id="syncPass" hidden><label for="syncKey">Sync password (first time only)</label><input id="syncKey" type="password" autocomplete="off" autocapitalize="off" data-nopad><button type="button" id="syncKeyOk">Save password</button></div>
@@ -2372,7 +2377,7 @@ const hasData=i=>{
 const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
 function openList(){
   $('ptFind').value='';$('ptMsg').textContent='';loadPending=null;$('ptLoad').textContent='Load backup file';
-  drawTabs();findPatient();$('ptDlg').showModal();$('ptList').children[book.active].scrollIntoView({block:'center'});
+  drawTabs();findPatient();$('ptDlg').showModal();photoThumbs();$('ptList').children[book.active].scrollIntoView({block:'center'});
 }
 // A dashed tab starts a new patient in the first free box
 function newPatient(){
@@ -2423,6 +2428,7 @@ function drawTabs(){
     b.title=nameOf(i);b.setAttribute('aria-current',on);b.classList.toggle('recent',latest.includes(i));
     setX(w.lastChild,hasData(i)?i:undefined,nameOf(i));
   });
+  if($('ptDlg').open)photoThumbs();
 }
 function findPatient(){
   const t=$('ptFind').value.trim().toLowerCase();
@@ -2980,7 +2986,7 @@ const photoStore=(()=>{
 })();
 (()=>{
 const dlg=$('photoDlg'),grid=$('photoGrid'),msg=t=>{$('photoMsg').textContent=t};
-let viewing=null,drawing=0;
+let drawing=0;
 const count=()=>{$('photoN').textContent=photos.length?`Photos (${photos.length})`:'Photos'};
 async function load(id){
   let p=await photoStore.get(id);
@@ -2991,7 +2997,6 @@ async function load(id){
   return p;
 }
 function view(id){
-  viewing=id;
   $('photoView').hidden=!id;grid.hidden=!!id;
 }
 async function draw(){
@@ -3001,7 +3006,10 @@ async function draw(){
   for(const {id,t} of photos){
     const b=document.createElement('button'),img=document.createElement('img'),note=document.createElement('small');
     b.type='button';img.alt='Photo taken '+new Date(t).toLocaleDateString('en-GB');note.textContent='Loading…';
-    b.append(img,note);grid.append(b);
+    const shot=document.createElement('div'),del=document.createElement('button');
+    shot.className='shot';del.type='button';del.className='shotDel';del.textContent='Delete';
+    del.onclick=()=>remove(id);
+    b.append(img,note);shot.append(b,del);grid.append(shot);
     try{
       const p=await load(id);
       if(run!==drawing)return;
@@ -3045,14 +3053,26 @@ $('photoX').onclick=()=>dlg.close();
 $('photoTake').onclick=()=>$('photoCam').click();
 $('photoPick').onclick=()=>$('photoLib').click();
 ['photoCam','photoLib'].forEach(i=>$(i).addEventListener('change',e=>add(e.target)));
-$('photoBack').onclick=()=>view(null);
-$('photoDel').onclick=()=>{
-  const id=viewing;
-  askThen('Delete this photo?','It is removed from your other devices at the next sync.',()=>{
+$('photoShrink').onclick=()=>view(null);
+function remove(id){
+  askThen('Delete this photo?','Your other devices lose it once you save as latest and they load it.',()=>{
     photos=photos.filter(p=>p.id!==id);save();
     photoStore.remove(id).catch(()=>{});draw();
   });
-};
+}
+// small preview of each patient's newest photo in the folder
+window.photoThumbs=()=>[...$('ptList').children].forEach(async(w,i)=>{
+  const b=w.firstChild,list=i===book.active?photos:book.list[i]?.photos,id=list?.at(-1)?.id||'';
+  if((b.dataset.photo||'')===id)return;
+  b.dataset.photo=id;b.querySelector('img')?.remove();
+  if(!id)return;
+  try{
+    const p=await load(id);
+    if(b.dataset.photo!==id)return;
+    const img=document.createElement('img');img.src=p.data;img.alt='';
+    b.querySelector('img')?.remove();b.append(img);
+  }catch(e){b.dataset.photo=''} // not downloadable yet: try again next time
+});
 count();
 })();
 </script>
@@ -3131,7 +3151,10 @@ async function upload(rev){
   }
   for(const [n,p] of waiting.entries()){
     say(`Uploading photo ${n+1} of ${waiting.length}…`);
-    const d=await call(config(),{action:'photoPut',id:p.id,data:p.data});
+    const d=await call(config(),{action:'photoPut',id:p.id,data:p.data}).catch(e=>{
+      // the old script answers a photo upload with the "another device" message
+      throw /Another device/.test(e.message)?new Error('Your Apps Script is still the old version. Paste the new one, then deploy it as a New version'):e;
+    });
     if(!d.photo)throw new Error('The Apps Script needs updating for photos');
     await photoStore.put({...p,up:true});
   }
