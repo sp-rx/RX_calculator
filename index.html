@@ -1134,6 +1134,41 @@ html:root body #syncDlg .syncbox :is(button,small),html:root body #syncDlg #sync
 #syncPass{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 #syncMsg{text-align:center;min-height:1.4em}
 </style>
+<style>
+.tri{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:stretch}
+html:root body .tri.tri>*{min-width:0;margin:0!important}
+html:root body .tri.tri>:is(.addbar,.addf){display:flex!important;flex-direction:column;flex-wrap:nowrap!important;justify-content:center;align-items:stretch;gap:10px;width:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+html:root body .tri.tri>.addbar>label,html:root body .tri.tri>.addbar>.sub,.tri>.addf>b{flex:none;text-align:center;font-weight:700}
+html:root body .tri.tri>.addbar>.in{display:flex;justify-content:center;width:100%!important;max-width:100%!important;flex-wrap:nowrap}
+html:root body .tri.tri>.addbar>.in>input{flex:1 1 40px!important;width:40px!important;min-width:0}
+html:root body .tri.tri>.addf #oA#oA{display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;gap:8px;width:100%}
+html:root body .fitrow.fitrow{grid-template-columns:minmax(0,1fr);margin-top:8px}
+html:root body .fitrow.fitrow:has(>.descpanel){grid-template-columns:210px minmax(0,1fr)}
+html:root body .fitrow>button.fitpanel:is(#_#_#_#_,[data-fitopen]){display:flex!important;flex-direction:row!important;justify-content:center;gap:10px;width:100%;margin:0!important;min-height:40px;height:auto;padding:4px 10px}
+html:root body .fitrow>button.fitpanel:is(#_#_#_#_,[data-fitopen]) b{margin:0!important}
+#manRx[data-only="A"] .tri{grid-template-columns:minmax(0,1fr)}
+@media (max-width:600px){.tri{grid-template-columns:minmax(0,1fr)}html:root body .fitrow.fitrow:has(>.descpanel){grid-template-columns:minmax(0,1fr)}}
+/* give Add the same titled card shape as Right and Left */
+html:root body .tri.tri>:is(#_#_#_#_,.addbar,.addf){display:flex!important;flex-direction:column;justify-content:center;gap:10px;padding:0 8px 8px!important;overflow:hidden}
+html:root body .tri.tri>.addf{justify-content:flex-start}
+html:root body .tri.tri>.addbar>label:is(#_#_#_#_,label),html:root body .tri.tri>.addf>b{margin:0 -8px auto!important;padding:5px 8px;background:var(--ink);color:var(--card);text-align:center!important;line-height:1.4;align-self:stretch;width:auto!important;max-width:none!important}
+html:root body .tri.tri>.addbar>.in:last-child{margin-bottom:auto!important}
+html:root body .tri.tri>.addbar>.sub{margin-bottom:auto!important}
+/* folder: equal boxes, only real customers plus one dashed + box */
+html:root body #ptList{grid-auto-rows:118px;align-content:start;min-height:130px}
+html:root body #ptList .pt{display:flex}
+html:root body #ptList .pt>button:first-child{flex:1;width:100%;height:100%;overflow:hidden}
+html:root body #ptList .pt img{height:56px;min-height:0}
+html:root body #ptList #ptNew{border:2px dashed var(--acc);background:transparent;color:var(--acc);font-size:34px!important;border-radius:10px}
+#ptMonths{position:sticky;bottom:-12px;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:var(--card)}
+html:root body #ptDlg #ptMonths button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700;white-space:nowrap}
+html:root body #ptDlg #ptMonths button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#custDlg{width:min(90vw,520px);text-align:center}
+#custImg{display:block;max-width:100%;max-height:35vh;margin:10px auto;border-radius:10px}
+.custbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+html:root body #custDlg button{min-height:56px;font-size:var(--fl)!important;font-weight:700;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc)}
+html:root body #custDlg #custYes{background:var(--acc);color:var(--on)}
+</style>
 </head>
 <body>
 <main>
@@ -1267,7 +1302,8 @@ html:root body #syncDlg .syncbox :is(button,small),html:root body #syncDlg #sync
 <div id="syncPass" hidden><label for="syncKey">Sync password (first time only)</label><input id="syncKey" type="password" autocomplete="off" autocapitalize="off" data-nopad><button type="button" id="syncKeyOk">Save password</button></div>
 <div class="syncbox"><button type="button" id="syncLoad">Load latest sync<small id="syncInfo"></small></button><button type="button" id="syncSave">Update and save as latest<small id="syncMine"></small></button></div>
 <p id="syncMsg" role="status"></p></dialog>
-<dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div class="ptio"><button type="button" id="ptSave">Save backup file</button><button type="button" id="ptLoad">Load backup file</button></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
+<dialog id="custDlg" aria-labelledby="custName"><h2 id="custName"></h2><p id="custInfo"></p><img id="custImg" alt="" hidden><p id="custQ">Continue with this customer?</p><div class="custbtns"><button type="button" id="custNo">No</button><button type="button" id="custYes">Yes, continue</button></div></dialog>
+<dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div id="ptMonths" role="group" aria-label="Month"></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
 <dialog id="setDlg" aria-labelledby="setT"><button type="button" id="setX" aria-label="Close">✕</button><h2 id="setT">Settings</h2><div id="settings" class="settings"><div class="row">
       <button id="swap">Order: Left | Right </button>
       <button id="cylForm">Cyl format: minus</button>
@@ -2356,7 +2392,7 @@ const fill=o=>IDS.forEach(id=>{
 });
 // Fifty patients, picked from a list. Switching saves this one, then reloads the page from the other one's record,
 // so nothing half-finished (fan chart, quick chart, analyzer) can carry over from one patient to the next
-const PKEY='rx-patients-v1',SLOTS=50,NW=['R','L'].flatMap(e=>['s','c','a'].map(k=>'nw'+e+k));
+const PKEY='rx-patients-v1',SLOTS=500,NW=['R','L'].flatMap(e=>['s','c','a'].map(k=>'nw'+e+k));
 let gender=''; // '', 'Male' or 'Female'
 let fitData={};
 let photos=[]; // [{id,t}] for this patient; the pictures themselves are kept in IndexedDB
@@ -2380,8 +2416,9 @@ const hasData=i=>{
 };
 const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
 function openList(){
-  $('ptFind').value='';$('ptMsg').textContent='';loadPending=null;$('ptLoad').textContent='Load backup file';
-  drawTabs();findPatient();$('ptDlg').showModal();photoThumbs();$('ptList').children[book.active].scrollIntoView({block:'center'});
+  $('ptFind').value='';$('ptMsg').textContent='';month=monthOf(Date.now());
+  drawTabs();findPatient();$('ptDlg').showModal();photoThumbs();
+  $('ptMonths').querySelector('[aria-pressed="true"]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 // A dashed tab starts a new patient in the first free box
 function newPatient(){
@@ -2408,10 +2445,17 @@ function drawTabs(){
     open.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 3h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>';
     open.onclick=openList;$('ptabs').appendChild(open);
     for(let i=0;i<SLOTS;i++){
-      const w=makeSlot(()=>{if(i===book.active)$('ptDlg').close();else openTab(i)});
+      const w=makeSlot(()=>askContinue(i));
       w.firstChild.innerHTML='<b></b><span></span>';
       $('ptList').appendChild(w);
     }
+    const plus=document.createElement('button');plus.type='button';plus.id='ptNew';plus.textContent='+';plus.setAttribute('aria-label','New customer');
+    plus.onclick=()=>{
+      if(!hasData(book.active)){$('ptDlg').close();$('nm').focus();return}
+      const free=slots().find(i=>!hasData(i));
+      if(free===undefined)$('ptMsg').textContent='The folder is full. Delete an old customer to add a new one';else openTab(free);
+    };
+    $('ptList').appendChild(plus);
   }
   // newest date stamp first, or when first keyed in if not stamped
   const when=i=>(i===book.active?stamped:book.list[i]?.stamp)||book.list[i]?.added||(i===book.active?Date.now():0);
@@ -2423,7 +2467,7 @@ function drawTabs(){
     b.setAttribute('aria-pressed',empty?n===latest.length&&!hasData(book.active):i===book.active);
     setX(w.lastChild,i,empty?'':nameOf(i));
   });
-  [...$('ptList').children].forEach((w,i)=>{
+  [...$('ptList').querySelectorAll('.pt')].forEach((w,i)=>{
     const b=w.firstChild,on=i===book.active,r=book.list[i];
     const phone=(on?$('ph').value:r?.phone||'').trim(),when=on?stamped:r?.stamp;
     b.querySelector('b').textContent=(on?$('nm').value:r?.name||'').trim()||String(i+1);
@@ -2432,12 +2476,41 @@ function drawTabs(){
     b.title=nameOf(i);b.setAttribute('aria-current',on);b.classList.toggle('recent',latest.includes(i));
     setX(w.lastChild,hasData(i)?i:undefined,nameOf(i));
   });
-  if($('ptDlg').open)photoThumbs();
+  if($('ptDlg').open){findPatient();photoThumbs()}
 }
+// The folder shows one month of customers at a time; a search looks through every month
+let month=0;
+const monthOf=t=>t?new Date(t).getFullYear()*12+new Date(t).getMonth():-1;
+const dateOf=i=>{const on=i===book.active,r=book.list[i];return (on?stamped:r?.stamp)||r?.added||(on?Date.now():0)};
 function findPatient(){
-  const t=$('ptFind').value.trim().toLowerCase();
-  [...$('ptList').children].forEach(b=>{b.hidden=!!t&&!b.dataset.find.includes(t)});
+  const t=$('ptFind').value.trim().toLowerCase(),used=slots().filter(hasData),months=new Map([[monthOf(Date.now()),0]]);
+  used.forEach(i=>{const m=monthOf(dateOf(i));months.set(m,(months.get(m)||0)+1)});
+  if(!months.has(month))month=monthOf(Date.now());
+  [...$('ptList').querySelectorAll('.pt')].forEach((w,i)=>{
+    w.hidden=!hasData(i)||(t?!w.dataset.find.includes(t):monthOf(dateOf(i))!==month);
+  });
+  $('ptNew').hidden=!!t;
+  $('ptMonths').replaceChildren(...[...months].sort((a,b)=>a[0]-b[0]).map(([m,n])=>{
+    const c=document.createElement('button');c.type='button';
+    c.textContent=(m<0?'No date':new Date(Math.floor(m/12),m%12).toLocaleDateString('en-GB',{month:'short',year:'numeric'}))+` (${n})`;
+    c.setAttribute('aria-pressed',!t&&m===month);
+    c.onclick=()=>{month=m;$('ptFind').value='';findPatient();photoThumbs()};
+    return c;
+  }));
 }
+// a closer look before switching to a customer
+let chosen=0;
+function askContinue(i){
+  chosen=i;
+  const on=i===book.active,r=book.list[i]||{},t=dateOf(i);
+  $('custName').textContent=(on?$('nm').value:r.name||'').trim()||'Patient '+(i+1);
+  $('custInfo').textContent=[t&&new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),(on?$('ph').value:r.phone||'').trim(),on?gender:r.gender,'Age '+(on?$('age').value:r.age||30)].filter(Boolean).join(' · ');
+  const src=$('ptList').children[i].querySelector('img')?.src;
+  $('custImg').hidden=!src;if(src)$('custImg').src=src;else $('custImg').removeAttribute('src');
+  $('custDlg').showModal();
+}
+$('custNo').onclick=()=>$('custDlg').close();
+$('custYes').onclick=()=>{$('custDlg').close();if(chosen===book.active)$('ptDlg').close();else openTab(chosen)};
 $('ptFind').addEventListener('input',findPatient);
 function openTab(i){
   if(i===book.active||save()===false)return;
@@ -2449,31 +2522,6 @@ function showGender(){$('genBtn').textContent=gender||'Select'}
 $('genBtn').onclick=()=>{gender=gender==='Male'?'Female':'Male';showGender();save()};
 function showStamp(){$('stampBtn').textContent=stamped?new Date(stamped).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'Date stamp'}
 $('stampBtn').onclick=()=>{stamped=stamped?null:Date.now();showStamp();save()};
-// Backup: every patient in one file. Loading replaces the whole list, so it takes a second tap
-let loadPending=null;
-$('ptSave').onclick=()=>{
-  save();
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(book)],{type:'application/json'}));
-  a.download=`rx-patients-${new Date().toLocaleDateString('en-CA')}.json`;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
-  $('ptMsg').textContent=`Backup made: ${a.download}`;
-};
-$('ptLoad').onclick=()=>{
-  if(!loadPending){$('ptFile').value='';$('ptFile').click();return}
-  book=loadPending;
-  if(writeBook()){switching=true;location.reload()}
-};
-$('ptFile').addEventListener('change',async()=>{
-  const f=$('ptFile').files[0];if(!f)return;
-  try{
-    const d=JSON.parse(await f.text());
-    if(!Array.isArray(d.list)||d.list.length>SLOTS||!(d.active>=0&&d.active<SLOTS))throw 0;
-    loadPending=d;$('ptLoad').textContent='Tap again to replace all';
-    $('ptMsg').textContent=`${f.name} will replace every patient on this device.`;
-  }catch(e){loadPending=null;$('ptMsg').textContent='That is not a patient backup file.'}
-});
 function showLens(){
   document.documentElement.dataset.mode=lens;
   $('lensBtn').setAttribute('aria-pressed',lens==='cl');
@@ -3065,7 +3113,8 @@ function remove(id){
   });
 }
 // small preview of each patient's newest photo in the folder
-window.photoThumbs=()=>[...$('ptList').children].forEach(async(w,i)=>{
+window.photoThumbs=()=>[...$('ptList').querySelectorAll('.pt')].forEach(async(w,i)=>{
+  if(w.hidden)return;
   const b=w.firstChild,list=i===book.active?photos:book.list[i]?.photos,id=list?.at(-1)?.id||'';
   if((b.dataset.photo||'')===id)return;
   b.dataset.photo=id;b.querySelector('img')?.remove();
@@ -3104,8 +3153,15 @@ const config=()=>{
 // the shared copy: up to SLOTS patients, then one extra entry saying when it was saved and who was on screen
 async function latest(){
   const d=await call(config(),{action:'get'}),all=d.list||[];
-  return {rev:d.rev,list:Array.from({length:SLOTS},(_,i)=>all[i]||null),meta:all[SLOTS]?.meta};
+  return {rev:d.rev,list:Array.from({length:SLOTS},(_,i)=>all[i]&&!all[i].meta?all[i]:null),meta:all.find(x=>x?.meta)?.meta};
 }
+let peek=null; // the check in progress or just done
+function check(){
+  const p={at:Date.now(),data:latest()};
+  p.data.catch(()=>{if(peek===p)peek=null});
+  return (peek=p).data;
+}
+const recent=()=>peek&&Date.now()-peek.at<30000?peek.data:check();
 const describe=m=>m?`${new Date(m.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})} · ${m.name}`:'';
 const info=r=>{$('syncInfo').textContent=describe(r.meta)||(r.list.every(empty)?'Nothing saved yet':'Saved before this update, no date kept')};
 // has this device got edits that are not in the shared copy?
@@ -3141,7 +3197,7 @@ async function load(remote){
 $('syncLoad').onclick=()=>job(async()=>{
   say('Checking…');
   if(save()===false)throw new Error('This browser is not saving');
-  const remote=await latest();info(remote);say('');
+  const remote=await recent();info(remote);say('');
   if(remote.list.every(empty))return say('Nothing has been saved yet, so there is nothing to load');
   if(!unsaved())return load(remote);
   confirmThen('Replace what is on this device?','This device has changes that were not saved as latest. They will be lost.',()=>load(remote));
@@ -3165,7 +3221,7 @@ async function upload(rev){
   say('Saving…');
   const meta={at:Date.now(),slot:book.active,name:$('nm').value.trim()||'Patient '+(book.active+1)};
   await call(config(),{action:'put',rev,list:[...list,{meta}]});
-  done(list,rev+1);
+  done(list,rev+1);peek=null;
   await photoStore.prune().catch(()=>{});
   info({meta,list});mine();say('Saved as latest');
 }
@@ -3185,7 +3241,7 @@ function refresh(){
   $('syncLoad').disabled=$('syncSave').disabled=busy||!has;
   if(!has){$('syncInfo').textContent='';return}
   $('syncInfo').textContent='Checking…';
-  latest().then(info).catch(e=>{$('syncInfo').textContent='';$('syncPass').hidden=!!saved();say(e.message)});
+  check().then(info).catch(e=>{$('syncInfo').textContent='';$('syncPass').hidden=!!saved();say(e.message)});
 }
 $('syncTop').onclick=e=>{
   e.stopPropagation();
@@ -3322,6 +3378,36 @@ $('fitCopy').addEventListener('click',e=>{
   }
   fitData.new=structuredClone(from);show(one,'new');save();
 });
+})();
+</script>
+<script>
+// Add sits in its own column to the right of the two eyes, whichever way Right and Left are ordered
+(()=>{
+  const put=(eyes,add)=>{
+    const tri=document.createElement('div');tri.className='tri';
+    eyes.before(tri);tri.append(eyes,add);
+  };
+  put($('oL').closest('.two'),$('oA').parentElement);
+  for(const id of ['addC','S2add','S3add','addM'])
+    put(document.querySelector(`#${id}`).closest('.panel').querySelector('.two'),$(id).closest('.addbar'));
+  put($('vec'),$('addV').closest('.addbar'));
+  // line the Add rows up with the matching rows of the eyes
+  const right=$('oR'),add=$('oA');
+  const rows=el=>[...el.querySelectorAll('.pr')].filter(e=>e.offsetHeight);
+  const align=()=>{
+    const want=rows(right),have=rows(add);
+    have.forEach(e=>{e.style.removeProperty('height');e.style.removeProperty('margin-top')});
+    if(innerWidth<=600||want.length!==have.length)return;
+    have.forEach((e,i)=>{
+      const gap=parseFloat(getComputedStyle(e).marginTop)||0;
+      e.style.setProperty('height',want[i].offsetHeight+'px','important');
+      e.style.setProperty('margin-top',gap+want[i].getBoundingClientRect().top-e.getBoundingClientRect().top+'px','important');
+    });
+  };
+  const later=()=>requestAnimationFrame(align);
+  new ResizeObserver(later).observe(right);
+  new MutationObserver(later).observe(right.closest('.tri'),{childList:true,subtree:true,characterData:true});
+  later();
 })();
 </script>
 </body>
