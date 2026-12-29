@@ -581,7 +581,7 @@ dialog[open]{display:flex;flex-direction:column}
 dialog[open]{overflow:visible!important}
 dialog .dlgin{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .dlgfoot{display:flex;flex:none;padding:8px;cursor:auto}
-dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX,dialog #pcX#pcX,dialog #setX#setX,dialog #fitDlgX#fitDlgX,dialog #fitTwoX#fitTwoX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
+dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX,dialog #pcX#pcX,dialog #setX#setX,dialog #fitDlgX#fitDlgX,dialog #photoX#photoX,dialog #fitTwoX#fitTwoX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
 .dlgin:focus{outline:none}
 /* drag bar at the top of every window: 36px high on screen */
 .dlgbar{flex:none;height:calc(36px / var(--k));display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -1105,6 +1105,18 @@ html:root body #fitDlg :is(.fitpd,.fitnums){column-gap:22px;row-gap:14px;margin-
 #fitCmpNotes b{color:var(--on)}
 #fitDlg:not(.cmpon) :is(.cmp,.dif,.fitgo,#fitBarName,#fitCmpNotes){visibility:hidden}
 </style>
+<style>
+#photoBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.photoadd{display:flex;gap:12px;margin:10px 0}
+html:root body #photoDlg .photoadd button{flex:1;min-height:48px}
+html:root body #photoDlg #photoTake{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#photoMsg{text-align:center;color:var(--mute);min-height:1.4em}
+#photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+html:root body #photoDlg #photoGrid button{display:block;padding:4px;min-height:130px}
+#photoGrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+#photoGrid small{display:block;color:var(--mute)}
+#photoBig{display:block;max-width:100%;margin:0 auto;border-radius:8px}
+</style>
 </head>
 <body>
 <main>
@@ -1116,6 +1128,7 @@ html:root body #fitDlg :is(.fitpd,.fitnums){column-gap:22px;row-gap:14px;margin-
   <div><label for="genBtn">Gender</label><button type="button" id="genBtn">Select</button></div>
   <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
   <button type="button" id="stampBtn" aria-live="polite">Date stamp</button>
+  <button type="button" id="photoBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg> <span id="photoN">Photos</span></button>
 </div>
 <div class="colB hideF">
 <h2>Final prescription<button type="button" id="finalEye" aria-pressed="true">Show final prescription</button></h2>
@@ -1228,6 +1241,11 @@ html:root body #fitDlg :is(.fitpd,.fitnums){column-gap:22px;row-gap:14px;margin-
 </div>
 </dialog>
 </main>
+<dialog id="photoDlg" aria-labelledby="photoT"><button type="button" id="photoX" aria-label="Close">✕</button><h2 id="photoT">Photos</h2>
+<div class="photoadd"><button type="button" id="photoTake">Take photo</button><button type="button" id="photoPick">Choose from library</button></div>
+<p id="photoMsg" role="status"></p><div id="photoGrid"></div>
+<div id="photoView" hidden><img id="photoBig" alt="Patient photo, full size"><div class="photoadd"><button type="button" id="photoBack">Back to all photos</button><button type="button" id="photoDel">Delete photo</button></div></div>
+<input type="file" id="photoCam" accept="image/*" capture="environment" hidden><input type="file" id="photoLib" accept="image/*" multiple hidden></dialog>
 <dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div class="ptio"><button type="button" id="ptSave">Save backup file</button><button type="button" id="ptLoad">Load backup file</button></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
 <dialog id="setDlg" aria-labelledby="setT"><button type="button" id="setX" aria-label="Close">✕</button><h2 id="setT">Settings</h2><div id="settings" class="settings"><div class="row">
       <button id="swap">Order: Left | Right </button>
@@ -2175,7 +2193,7 @@ document.querySelectorAll('dialog:not(#pad)').forEach(d=>{
   d.addEventListener('close',()=>{x=y=0;from=null;put()});
 });
 // Close has its own footer under the scrolling contents (not sticky: iPad Safari misplaces sticky items in a scaled window)
-['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX','pcX','setX','fitDlgX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
+['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX','pcX','setX','fitDlgX','photoX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^(S[23])?[LR][sca]$/.test(id);
@@ -2320,15 +2338,16 @@ const fill=o=>IDS.forEach(id=>{
 const PKEY='rx-patients-v1',SLOTS=50,NW=['R','L'].flatMap(e=>['s','c','a'].map(k=>'nw'+e+k));
 let gender=''; // '', 'Male' or 'Female'
 let fitData={};
+let photos=[]; // [{id,t}] for this patient; the pictures themselves are kept in IndexedDB
 let stamped=null; // date and time of this patient's test
 let book={active:0,cylPlus:false,list:Array(SLOTS).fill(null)},switching=false;
 function writeBook(){try{localStorage.setItem(PKEY,JSON.stringify(book));return true}catch(e){$('pwarn').hidden=false;return false}}
 function save(){
   if(switching)return;
   store[lens]=snap();
-  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl||Object.keys(fitData).length;
+  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl||Object.keys(fitData).length||photos.length;
   const added=has?book.list[book.active]?.added||Date.now():null;
-  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,store,used,...(Object.keys(fitData).length&&{fit:fitData}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
+  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,store,used,...(Object.keys(fitData).length&&{fit:fitData}),...(photos.length&&{photos}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
   book.cylPlus=cylPlus;
   drawTabs();
   return writeBook();
@@ -2336,7 +2355,7 @@ function save(){
 // Five latest patients on the page, then the folder; the window lists every slot
 const hasData=i=>{
   const on=i===book.active,r=book.list[i];
-  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||Object.keys((on?fitData:r?.fit)||{}).length||r?.store?.glasses||r?.store?.cl);
+  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||Object.keys((on?fitData:r?.fit)||{}).length||(on?photos:r?.photos)?.length||r?.store?.glasses||r?.store?.cl);
 };
 const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
 function openList(){
@@ -2491,6 +2510,7 @@ try{
   stamped=o.stamp||null;
   gender=o.gender||'';
   fitData=o.fit||{};
+  photos=o.photos||[];
   if(writeBook()&&old)localStorage.removeItem(KEY);
 }catch(e){$('pwarn').hidden=false}
 fill(store[lens]);
@@ -2920,11 +2940,116 @@ $('pcBig').addEventListener('click',()=>{
 
 </script>
 <script>
+// ---- Photos: kept in IndexedDB on each device, shared through Drive by Sync
+const photoStore=(()=>{
+  let db;
+  const open=()=>db||=new Promise((ok,no)=>{
+    const q=indexedDB.open('rx-photos',1);
+    q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});
+    q.onsuccess=()=>ok(q.result);q.onerror=()=>{db=null;no(q.error)};
+  });
+  const run=async(mode,fn)=>{
+    const d=await open();
+    return new Promise((ok,no)=>{
+      const t=d.transaction('p',mode),q=fn(t.objectStore('p'));
+      t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error);
+    });
+  };
+  return {
+    get:id=>run('readonly',s=>s.get(id)),
+    put:p=>run('readwrite',s=>s.put(p)),
+    remove:id=>run('readwrite',s=>s.delete(id)),
+    // drop pictures no patient refers to any more
+    async prune(){
+      const used=new Set(book.list.flatMap(r=>r?.photos||[]).map(p=>p.id));
+      for(const id of await run('readonly',s=>s.getAllKeys()))if(!used.has(id))await this.remove(id);
+    }
+  };
+})();
+(()=>{
+const dlg=$('photoDlg'),grid=$('photoGrid'),msg=t=>{$('photoMsg').textContent=t};
+let viewing=null,drawing=0;
+const count=()=>{$('photoN').textContent=photos.length?`Photos (${photos.length})`:'Photos'};
+async function load(id){
+  let p=await photoStore.get(id);
+  if(!p){
+    const data=await photoStore.fetch(id);
+    p={id,data,up:true};await photoStore.put(p);
+  }
+  return p;
+}
+function view(id){
+  viewing=id;
+  $('photoView').hidden=!id;grid.hidden=!!id;
+}
+async function draw(){
+  const run=++drawing;
+  view(null);count();grid.replaceChildren();
+  msg(photos.length?'':'No photos for this patient yet');
+  for(const {id,t} of photos){
+    const b=document.createElement('button'),img=document.createElement('img'),note=document.createElement('small');
+    b.type='button';img.alt='Photo taken '+new Date(t).toLocaleDateString('en-GB');note.textContent='Loading…';
+    b.append(img,note);grid.append(b);
+    try{
+      const p=await load(id);
+      if(run!==drawing)return;
+      img.src=p.data;
+      note.textContent=new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+(p.up?'':' · not synced');
+      b.onclick=()=>{$('photoBig').src=p.data;view(id)};
+    }catch(e){
+      if(run!==drawing)return;
+      note.textContent='Not available';msg(e.message);
+    }
+  }
+}
+// shrink to at most 1600 px, so each photo is a few hundred KB
+async function shrink(file){
+  const url=URL.createObjectURL(file),img=new Image();
+  try{
+    img.src=url;await img.decode();
+    const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.8);
+  }finally{URL.revokeObjectURL(url)}
+}
+async function add(input){
+  const files=[...input.files];input.value='';
+  if(!files.length)return;
+  msg('Saving…');
+  try{
+    for(const f of files){
+      const id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+      await photoStore.put({id,data:await shrink(f),up:false});
+      photos=[...photos,{id,t:Date.now()}];
+      if(save()===false)throw new Error('This browser is not saving');
+    }
+    navigator.storage?.persist?.();
+    await draw();
+  }catch(e){await draw();msg('Photo not saved: '+e.message)}
+}
+$('photoBtn').onclick=()=>{dlg.showModal();draw()};
+$('photoX').onclick=()=>dlg.close();
+$('photoTake').onclick=()=>$('photoCam').click();
+$('photoPick').onclick=()=>$('photoLib').click();
+['photoCam','photoLib'].forEach(i=>$(i).addEventListener('change',e=>add(e.target)));
+$('photoBack').onclick=()=>view(null);
+$('photoDel').onclick=()=>{
+  const id=viewing;
+  askThen('Delete this photo?','It is removed from your other devices at the next sync.',()=>{
+    photos=photos.filter(p=>p.id!==id);save();
+    photoStore.remove(id).catch(()=>{});draw();
+  });
+};
+count();
+})();
+</script>
+<script>
 // ---- Sync: merges this device's patients with the shared copy, slot by slot
 (()=>{
 const CFG='rx-sync-cfg',BASE='rx-sync-base',AT='rx-sync-at';
 const URL_='https://script.google.com/macros/s/AKfycbz92UpFFMC6DTU_4BE8FMkEELuuSH_vzxJqpUr4F8_xAyFweuNM5XoMYmodQmRZ8i1U/exec';
-const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.store?.glasses||r.store?.cl);
+const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.photos?.length||r.store?.glasses||r.store?.cl);
 const canon=v=>v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
 const sig=r=>empty(r)?'':canon({...r,lens:0,added:0});
 function merge(mine,theirs,base){
@@ -2958,7 +3083,7 @@ function tick(){
   btn.innerHTML='Sync<small>'+note+'</small>';
 }
 async function call(cfg,body){
-  const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...body}),signal:AbortSignal.timeout(30000)});
+  const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...body}),signal:AbortSignal.timeout(60000)});
   const d=await res.json();
   if(d.error==='key'){localStorage.removeItem(CFG);throw new Error('Wrong password, type it again')}
   if(d.error)throw new Error(d.error);
@@ -2974,12 +3099,24 @@ async function sync(auto){
     const remote=await call(cfg,{action:'get'});
     if(save()===false)throw new Error('This browser is not saving');
     const list=merge(book.list,remote.list||[],JSON.parse(localStorage.getItem(BASE)||'[]'));
+    const waiting=[];
+    for(const {id} of list.flatMap(r=>r?.photos||[])){
+      const p=await photoStore.get(id);
+      if(p&&!p.up)waiting.push(p);
+    }
+    for(const [n,p] of waiting.entries()){
+      state=`Photo ${n+1} of ${waiting.length}…`;tick();
+      const d=await call(cfg,{action:'photoPut',id:p.id,data:p.data});
+      if(!d.photo)throw new Error('The Apps Script needs updating for photos');
+      await photoStore.put({...p,up:true});
+    }
     await call(cfg,{action:'put',rev:remote.rev,list});
     const reload=sig(list[book.active])!==sig(book.list[book.active]); // is the patient on screen different?
     book.list=list;
     if(!writeBook())throw new Error('This browser is not saving');
     localStorage.setItem(BASE,JSON.stringify(list.map(sig)));
     localStorage.setItem(AT,Date.now());
+    await photoStore.prune().catch(()=>{});
     if(reload){
       switching=true;location.reload();return;
     }
@@ -2991,6 +3128,11 @@ async function sync(auto){
   }
 }
 btn.onclick=e=>{e.stopPropagation();sync(false)};
+photoStore.fetch=async id=>{
+  const key=saved();
+  if(!key)throw new Error('Press Sync once to enter the password');
+  return (await call({url:URL_,key},{action:'photoGet',id})).data;
+};
 // Auto sync: when 10 minutes have passed, no window is open and the screen has been left alone for a minute
 let touched=0,tried=0;
 ['pointerdown','keydown','input'].forEach(t=>document.addEventListener(t,()=>{touched=Date.now()},true));
