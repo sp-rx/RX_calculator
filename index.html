@@ -974,7 +974,7 @@ html:root body #pcDlg .pcapply button[aria-pressed="true"]{background:var(--acc)
 .pccard>.pcsep{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 html:root body #pcDlg .pccard .pcres{margin-top:8px;padding-top:0;border-top:0}
 html:root body #pcDlg .pcrow input.minus{color:var(--neg)}
-.pcvec .pccard .pcrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcvec .pccard .pcrow,.pcvec>.pcrow{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pcvec>.pcboth{margin-top:4px;background:none}
 html:root body #pcDlg .pcboth>h3{background:var(--ink);color:var(--bg);border:0}
 .pcres{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);gap:6px;align-items:center;min-height:48px;margin-top:6px;border-top:1px solid var(--line)}
@@ -1135,7 +1135,7 @@ html:root body #syncDlg .syncbox :is(button,small),html:root body #syncDlg #sync
 #syncMsg{text-align:center;min-height:1.4em}
 </style>
 <style>
-.tri{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.tri{display:grid;grid-template-columns:minmax(0,5fr) minmax(92px,1fr);gap:10px;align-items:stretch}
 html:root body .tri.tri>*{min-width:0;margin:0!important}
 html:root body .tri.tri>:is(.addbar,.addf){display:flex!important;flex-direction:column;flex-wrap:nowrap!important;justify-content:center;align-items:stretch;gap:10px;width:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 html:root body .tri.tri>.addbar>label,html:root body .tri.tri>.addbar>.sub,.tri>.addf>b{flex:none;text-align:center;font-weight:700}
@@ -1168,6 +1168,27 @@ html:root body #ptDlg #ptMonths button[aria-pressed="true"]{background:var(--acc
 .custbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
 html:root body #custDlg button{min-height:56px;font-size:var(--fl)!important;font-weight:700;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc)}
 html:root body #custDlg #custYes{background:var(--acc);color:var(--on)}
+</style>
+<style>
+/* keep the narrow Add column readable */
+html:root body .tri.tri>.addbar>.sub,html:root body .tri.tri>.addbar>.sub *{white-space:normal!important;overflow-wrap:anywhere;min-width:0}
+html:root body .tri.tri>.addbar>.in>input:is(#_#_#_#_,input){padding-left:0!important;padding-right:0!important;text-align:center}
+html:root.big body .tri.tri{grid-template-columns:minmax(0,5fr) minmax(118px,1fr)}
+html:root body #ptabs #ptOpen{min-width:48px}
+html:root body .tri.tri>.addbar>.in:is(#_#_#_#_,.in){width:100%!important;align-self:stretch}
+html:root.big{--frx:21px;--fs:16.8px;--fl:21px}
+@media (max-width:699px){html:root.big{--frx:16.8px;--fl:16.8px}}
+html:root body #ptabs{grid-template-columns:repeat(5,minmax(0,1fr)) auto auto}
+html:root body #ptabs #textBig{padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;white-space:nowrap}
+html:root body #ptabs #textBig[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#syncTop,#syncLoad,#syncSave{position:relative;overflow:visible}
+#syncTop.warn::after,#syncLoad.warn::after,#syncSave.warn::after{content:"!";position:absolute;top:-11px;right:-9px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:2px solid var(--card);border-radius:50%;background:#d32f2f;color:#fff;font-weight:700;font-size:18px!important}
+</style>
+<style>
+html:root body #pcDlg .pcvec>.pcapply{margin:8px 0 4px}
+</style>
+<style>
+.rxerr,html:root body :is(#guide,#duo,#quick,#anDlg) .rxnow .rxerr{display:none}
 </style>
 </head>
 <body>
@@ -1359,7 +1380,7 @@ function drawQuick(){
     box.querySelector('.qctl').style.display=qMono?'':'none';
     const axis=num($('q'+g+'a')),adj=num($('q'+g+'e'));
     const msg=base.err?base.err:!(axis>=0&&axis<=180)?'Axis must be 0 to 180.':!isFinite(adj)?'SE adjust must be a number.':'';
-    if(msg){out.innerHTML=`<p>${msg}</p>`;return}
+    out.style.visibility=msg?'hidden':'';if(msg)return;
     const row=(P,label,m)=>{
       const x=qVector(P,axis,adj),on=qSel[g]===P;
       const rx=toRx({M:base.M+x.M,J0:base.J0+x.J0,J45:base.J45+x.J45},P>0);
@@ -1441,7 +1462,7 @@ function swapEyes(a,b){
     x.value=y.value;y.value=v;delete x.dataset.dial;delete y.dataset.dial;
   });
 }
-$('swapC').onclick=()=>{swapEyes('L','R');calc();syncOther()};
+$('swapC').onclick=()=>{swapEyes('L','R');[pcPick.L,pcPick.R]=[pcPick.R,pcPick.L];calc();syncOther()};
 $('zeroC').onclick=()=>{
   ['L','R'].forEach(g=>['s','c','a'].forEach(k=>{const i=$(g+k);i.value='';i.classList.remove('bad');delete i.dataset.dial}));
   $('addC').value='';calc();syncOther();save();
@@ -1502,12 +1523,14 @@ function axis25(a){
   return gap(lo*2.5)<gap(lo*2.5+2.5)?lo*2.5:lo*2.5+2.5;
 }
 
-function toRx(v,result){
+function toRx(v,result,eye){
   let c=-2*Math.hypot(v.J0,v.J45);
   let a=Math.atan2(v.J45,v.J0)*90/Math.PI;
   if(lens==='cl'){
-    const cc=-snapCyl(c),s=qDn(v.M-cc/2);
+    let cc=-snapCyl(c),s=qDn(v.M-cc/2);
     lastSE=s+cc/2;
+    // a chosen -2.75 or -2.25 cyl keeps the same SE
+    if(eye&&pcPick[eye]&&-cc>=2.75-1e-9){cc=-Number(pcPick[eye]);s=lastSE-cc/2}
     return cc?`${sign(s)} / ${sign(cc)} × ${snapAxis(a)}`:sign(s);
   }
   c=q(c);
@@ -1583,7 +1606,7 @@ function manRow(eye){
   const r=read('M'+eye),blank=['s','c','a'].every(k=>!$('M'+eye+k).value.trim());
   let h;
   if(blank)h='<span class="mute">Tap to enter</span>';
-  else if(r.err)h='<span class="mute">'+r.err+'</span>';
+  else if(r.err)h='<span>—</span> <span class="inse">SE —</span>';
   else h='<span>'+rxText(r.s,r.c,r.a).replace(/−[\d.]+/g,'<span class="neg">$&</span>')+'</span> <span class="inse">'+seText(r.M)+'</span>';
   return `<div class="${useCls(eye,'manual')} manual" data-use="${eye}:manual"><div class="sub"><span class="lbl">Manual Rx</span></div><div class="cur manbtn">${h}${penBtn(eye)}</div></div>`;
 }
@@ -1627,18 +1650,22 @@ function calc(){
   ['L','R'].forEach(eye=>{
     const base=read(eye),add=plusCyl(read(mono?'V'+eye:'B')),out=$('o'+eye);
     const err=(base&&base.err)||(add&&add.err);
-    if(err){out.innerHTML=`<div>${err}</div>`+manRow(eye);return}
+    if(err){
+      const dash=(w,label,extra='')=>`<div class="${useCls(eye,w)}" data-use="${eye}:${w}"><div class="sub">${label}${extra}</div><div class="cur rec"><span>—</span> <span class="inse">SE —</span></div></div>`;
+      out.innerHTML=dash('current','Current')+dash('calc',farManual===null?'Recommended':'Adjusted',eyeBtn())+manRow(eye)+dash('full','Final (full)');
+      return;
+    }
     const v={M:base.M,J0:base.J0,J45:base.J45};
     if(add){v.M+=add.M;v.J0+=add.J0;v.J45+=add.J45}
     const sz=Math.abs(add.s)+0.48*Math.abs(add.c),rec=compromise(add.s,add.c,pct>=100?Infinity:sz*pct/100),t=2*add.a*Math.PI/180;
     const vr={M:base.M+rec.s+rec.c/2,J0:base.J0-(rec.c/2)*Math.cos(t),J45:base.J45-(rec.c/2)*Math.sin(t)};
-    const none=!add.s&&!add.c;toRx(base);seSum[eye]={c:lastSE};toRx(vr,true);seSum[eye].r=lastSE;toRx(v,true);seSum[eye].f=lastSE;
+    const none=!add.s&&!add.c;toRx(base);seSum[eye]={c:lastSE};toRx(vr,true,eye);seSum[eye].r=lastSE;toRx(v,true,eye);seSum[eye].f=lastSE;
     
     const red=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
     out.innerHTML=`<div class="${useCls(eye,'current')}" data-use="${eye}:current"><div class="sub">Current</div><div class="cur rec"><span>${red(toRx(base))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
-      <div class="${useCls(eye,'calc')}" data-use="${eye}:calc"><div class="sub">${farManual===null?'Recommended':'Adjusted'}${eyeBtn()}</div><div class="cur rec"><span>${red(toRx(vr,true))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
+      <div class="${useCls(eye,'calc')}" data-use="${eye}:calc"><div class="sub">${farManual===null?'Recommended':'Adjusted'}${eyeBtn()}</div><div class="cur rec"><span>${red(toRx(vr,true,eye))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
       ${manRow(eye)}
-      <div class="${useCls(eye,'full')}" data-use="${eye}:full"><div class="sub">Final (full)</div><div class="cur rec"><span>${red(toRx(v,true))}</span> <span class="inse">${seText(lastSE)}</span></div></div>`;
+      <div class="${useCls(eye,'full')}" data-use="${eye}:full"><div class="sub">Final (full)</div><div class="cur rec"><span>${red(toRx(v,true,eye))}</span> <span class="inse">${seText(lastSE)}</span></div></div>`;
   });
   updateAdd(seSum,addManual===null?'Recommended':'Adjusted',pctA);
   drawQuick();
@@ -1667,8 +1694,7 @@ function drawRxNow(){
     if(box.firstElementChild!==lead)box.prepend(lead);
     ['L','R'].forEach(e=>{
       const card=box.querySelector(`[data-eye="${e}"]`),base=read(e),add=read(mono?'V'+e:'B'),err=base.err||add.err;
-      card.querySelector('.rxerr').textContent=err||'';
-      card.querySelector('.cur span').innerHTML=err?'—':red(toRx({M:base.M+add.M,J0:base.J0+add.J0,J45:base.J45+add.J45},true));
+            card.querySelector('.cur span').innerHTML=err?'—':red(toRx({M:base.M+add.M,J0:base.J0+add.J0,J45:base.J45+add.J45},true,e));
     });
   });
   syncRx();
@@ -1682,10 +1708,9 @@ const NEAR=3; // near demand, same at every age (33 cm)
 function updateAdd(se,label,pct){
   const n=id=>{const t=$(id).value.trim().replace(',','.').replace('\u2212','-');return t===''?0:Number(t)};
   const c=n('addC'),vv=n('addV'),out=$('oA');
-  if(!isFinite(c)||!isFinite(vv)){out.innerHTML='<div class="sub">Add must be a number.</div>';return}
   const eyes=Object.values(se);
   const shift=k=>eyes.length?eyes.reduce((t,e)=>t+(e.c-e[k]),0)/eyes.length:0; // positive = SE went more minus
-  const fmt=v=>sign(q(v));
+  const fmt=v=>isFinite(v)?sign(q(v)):'—';
   const age=ageLimit().age,amp=age<=40?Math.max(0,18.5-0.3*age):Math.max(0,6.5-0.36*(age-40)),reserve=amp/2; // Hofstetter average to 40, then a steeper fall to 0 at 58, so older eyes get more Add
   // Add the age needs = near demand + minus SE shift - reserve, rounded up to 0.25; zero while the reserve is enough
   const need=k=>Math.ceil(Math.max(0,NEAR+Math.max(0,shift(k))-reserve)*4-1e-9)/4;
@@ -2005,7 +2030,7 @@ function drawAnalyzer(){
     const e=card.dataset.eye,out=$('anDeltas').querySelector(`[data-delta="${e}"]`),name=e==='R'?'Right':'Left',cur=read('an'+e),nw=read('nw'+e);
     const msg=cur.err||nw.err||'';
     const none=['s','c','a'].every(k=>!$('nw'+e+k).value.trim());
-    if(msg||none){out.innerHTML=`<div class="ancapx">${name} vector delta</div><div class="anmain">—</div>${msg?`<p class="anhint">${msg}</p>`:''}`;return}
+    if(msg||none){out.innerHTML=`<div class="ancapx">${name} vector delta</div><div class="anmain">—</div>`;return}
     const dM=nw.M-cur.M,d0=nw.J0-cur.J0,d45=nw.J45-cur.J45,astig=Math.hypot(d0,d45);
     // the change written as an ordinary Rx (not rounded to 0.25)
     const c=astig<0.005?0:-2*astig;
@@ -2336,6 +2361,7 @@ $('clear').onclick=()=>{
 
 // ---- Glasses and contact lens modes, each with its own saved data
 let lens='glasses';
+const pcPick={R:'',L:''}; // CL cyl chosen for each eye's result: '' keeps the calculated lens
 // Contact lens cyl: none below 0.50, then 0.75, 1.25, 1.75, 2.25 ... with no upper limit (ties go lower)
 const snapCyl=c=>{
   const a=Math.abs(c);
@@ -2404,7 +2430,7 @@ function save(){
   store[lens]=snap();
   const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl||Object.keys(fitData).length||photos.length;
   const added=has?book.list[book.active]?.added||Date.now():null;
-  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,store,used,...(Object.keys(fitData).length&&{fit:fitData}),...(photos.length&&{photos}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
+  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,...(!$('mon').hidden&&{mono:1}),...((pcPick.R||pcPick.L)&&{cp:{...pcPick}}),store,used,...(Object.keys(fitData).length&&{fit:fitData}),...(photos.length&&{photos}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
   book.cylPlus=cylPlus;
   drawTabs();
   return writeBook();
@@ -2444,6 +2470,11 @@ function drawTabs(){
     const open=document.createElement('button');open.type='button';open.id='ptOpen';open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','All patients');open.title='All patients';
     open.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a1 1 0 011-1h5l2 3h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>';
     open.onclick=openList;$('ptabs').appendChild(open);
+    const big=document.createElement('button');big.type='button';big.id='textBig';big.textContent='Text 1.5×';
+    const size=on=>{document.documentElement.classList.toggle('big',on);big.setAttribute('aria-pressed',on)};
+    big.onclick=()=>{const on=!document.documentElement.classList.contains('big');size(on);try{localStorage.setItem('rx-text-big',on?'1':'')}catch(e){}};
+    let was='';try{was=localStorage.getItem('rx-text-big')}catch(e){}
+    size(!!was);$('ptabs').appendChild(big);
     for(let i=0;i<SLOTS;i++){
       const w=makeSlot(()=>askContinue(i));
       w.firstChild.innerHTML='<b></b><span></span>';
@@ -2575,6 +2606,7 @@ try{
   farManual=typeof o.dFar==='number'?o.dFar:null;addManual=typeof o.dAdd==='number'?o.dAdd:null;
   Object.assign(store,o.store||{});Object.assign(used,o.used||{});
   lens=o.lens==='cl'?'cl':'glasses';
+  Object.assign(pcPick,o.cp);
   cylPlus=!!book.cylPlus;
   NW.forEach(id=>{$(id).value=o.nw?.[id]||''});
   stamped=o.stamp||null;
@@ -2590,7 +2622,7 @@ showGender();
 showLens();
 showCyl();
 applyForm();
-calc();
+mode(!!book.list[book.active]?.mono);
 drawTabs();
 if(!$('pwarn').hidden)$('ptabs').querySelectorAll('button').forEach(b=>{b.disabled=true});
 $('nm').addEventListener('input',drawTabs);
@@ -2601,7 +2633,7 @@ $('nm').addEventListener('input',drawTabs);
   const k=el.id[1];
   if(qSend(k)){calc();syncOther()}
 }));
-$('clear').addEventListener('click',()=>{qSel.B=qSel.L=qSel.R=null;qTop.B=qTop.L=qTop.R=0;qFor=''});
+$('clear').addEventListener('click',()=>{pcPick.R=pcPick.L='';qSel.B=qSel.L=qSel.R=null;qTop.B=qTop.L=qTop.R=0;qFor=''});
 
 // ---- Current Rx sets and quick enter
 function setGroup(n,e){return(n===1?'':'S'+n)+e}
@@ -2827,31 +2859,33 @@ function pcBuild(){
   const curRow=(l,e)=>`<div class="pcrow" data-cur="${l}"><b>${PC_LENS[l]}</b>${pcInputs(()=>`data-lens="${l}" data-eye="${e}"`,`pc_${l}_${e}`,`Current ${PC_LENS[l]} ${PC_EYE[e]}`)}</div>`+pcSeBox(`pcSe_${l}_${e}`)+(l==='cl'?pcCylRow(`pcCurCyl${e}`,'data-curcyl',e,`${PC_EYE[e]} current CL cyl`):'');
   const vec=(g,name)=>`<div class="pcrow" data-pc="${g}">${pcInputs(k=>`data-rx="${g}${k}"`,`pc${g}`,`Vector ${name}`)}</div>`+pcSeBox(`pcSe${g}`);
   $('pcBody').innerHTML='<div class="pceyes">'+eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],e,`${PC_EYE[e]} current`)}<div class="pchd">Current</div>${cols(true)}${curRow('glasses',e)}${curRow('cl',e)}<div class="pchd pcsep">Result</div><div id="pcOut${e}" aria-live="polite"></div>${pcCylRow(`pcCyl${e}`,'data-cyl',e,`${PC_EYE[e]} result CL cyl`)}</section>`).join('')+'</div>'
-    +`<section class="pccard pcvec"><h3>Vector</h3><div class="pcapply" role="group" aria-label="Where the vector is applied"><button type="button" data-apply="glasses">Apply on Spec</button><button type="button" data-apply="cl">Apply to CL</button></div><section class="pccard pcboth">${head('Both','B','Both vector')}${cols()}${vec('B','Both')}</section><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div></section>`;
+    +`<section class="pccard pcvec">${head('Vector Both','B','Both vector')}${cols()}${vec('B','Both')}<div class="pcapply" role="group" aria-label="Use the binocular vector on"><button type="button" data-apply="glasses" data-mono="0">Apply on Spec</button><button type="button" data-apply="cl" data-mono="0">Apply to CL</button></div></section><section class="pccard pcvec"><h3>Vector Mono</h3><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div><div class="pcapply" role="group" aria-label="Use the monocular vector on"><button type="button" data-apply="glasses" data-mono="1">Apply on Spec</button><button type="button" data-apply="cl" data-mono="1">Apply to CL</button></div></section>`;
 }
+const PC_DASH='<span>—</span> <span class="inse">SE —</span>';
 const pcRed=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
 // CL cyl choice for each eye: '' keeps the calculated lens. It only changes what the CL result shows here
-const pcPick={R:'',L:''};
 const pcRxHtml=(S,C,A)=>`<span>${pcRed(sign(S)+(C?' / '+sign(C)+' × '+A:''))}</span> <span class="inse">${seText(S+C/2)}</span>`;
-// The result in either lens: worked out for the lens in use, then converted the same way the current Rx is
+// The result in either lens, worked out the way the front page does it once that lens is applied:
+// that lens's own current Rx plus the vector in use, rounded to that lens's steps
+function pcBase(l,e){
+  if(l===lens)return read(e);
+  const raw=PC_K.map(k=>curGet(l,e+k).trim());
+  if(/^(pl|plano)$/i.test(raw[0]))raw[0]='0';
+  const[s,c,a]=raw.map(v=>v===''?0:pcNum(v));
+  if(!isFinite(s+c)||!(a>=0&&a<=180))return{err:true};
+  const t=2*a*Math.PI/180;
+  return{M:s+c/2,J0:-(c/2)*Math.cos(t),J45:-(c/2)*Math.sin(t)};
+}
 function pcNums(e,want){
-  let base=read(e);const add=read($('mon').hidden?'B':'V'+e);
+  const base=pcBase(want,e),add=read($('mon').hidden?'B':'V'+e);
   if(base.err||add.err)return null;
-  // a -2.75 / -2.25 lens is a limit of lens products, so the Spec result starts from the lens before that choice
-  if(want==='glasses'&&lens==='cl'){
-    const st=pcCurState(e);
-    if(st.v){const[s,c,a]=st.orig.map(pcNum),t=2*a*Math.PI/180;base={M:s+c/2,J0:-(c/2)*Math.cos(t),J45:-(c/2)*Math.sin(t)}}
-  }
   const M=base.M+add.M,J0=base.J0+add.J0,J45=base.J45+add.J45;
-  let c=-2*Math.hypot(J0,J45),a=Math.atan2(J45,J0)*90/Math.PI,s;
-  if(lens==='cl'){c=-snapCyl(c)+0;a=snapAxis(a)}
-  else{c=q(c);a=axis25(((a%180)+180)%180)%180||180}
-  s=qDn(M-c/2);
-  if(want===lens)return{s,c,a};
-  const r=convertEye({[e+'s']:String(s),[e+'c']:String(c),[e+'a']:String(a)},e,lens==='glasses');
-  let S=pcNum(r[e+'s']),C=pcNum(r[e+'c']),A=pcNum(r[e+'a']);
-  if(want==='glasses'&&cylPlus&&C){S+=C;C=-C;A=(A+90)%180||180}
-  return{s:S,c:C,a:A};
+  let c=-2*Math.hypot(J0,J45),a=Math.atan2(J45,J0)*90/Math.PI;
+  if(want==='cl'){c=-snapCyl(c)+0;a=snapAxis(a)}
+  else{c=q(c);a=Math.round(axis25(((a%180)+180)%180))%180||180}
+  let s=qDn(M-c/2);
+  if(want!==lens&&want==='glasses'&&cylPlus&&c){s+=c;c=-c;a=(a+90)%180||180}
+  return{s,c,a};
 }
 function drawPc(){
   if(!$('pcDlg').open)return;
@@ -2875,7 +2909,7 @@ function drawPc(){
       const[s,c]=PC_K.map(k=>pcNum(curGet(l,e+k)));
       $(`pcSe_${l}_${e}`).innerHTML=isFinite(s+c)?seText(s+c/2):'SE —';
     });
-    const page=$('o'+e).querySelector(`[data-use="${e}:full"] .cur`),other=pcNums(e,pcOtherLens()),html={[lens]:page?page.innerHTML:'—',[pcOtherLens()]:other?pcRxHtml(other.s,other.c,other.a):'—'};
+    const page=$('o'+e).querySelector(`[data-use="${e}:full"] .cur`),other=pcNums(e,pcOtherLens()),html={[lens]:page?page.innerHTML:PC_DASH,[pcOtherLens()]:other?pcRxHtml(other.s,other.c,other.a):PC_DASH};
     // CL lenses with -2.75 cyl or more: offer -2.75 or -2.25, with Sph changed so the SE stays the same
     const cl=pcNums(e,'cl'),high=!!cl&&Math.abs(cl.c)>=2.75-1e-9,box=$('pcCyl'+e);
     if(high&&pcPick[e]){const C=-Number(pcPick[e]);html.cl=pcRxHtml(cl.s+cl.c/2-C/2,C,cl.a)}
@@ -2892,7 +2926,7 @@ function drawPc(){
     const on=pcHigh(st.orig[1]);
     box.querySelectorAll('button').forEach(b=>{b.disabled=!on;b.setAttribute('aria-pressed',on&&b.dataset.curcyl===st.v)});
   });
-  document.querySelectorAll('#pcBody [data-apply]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.apply===lens));
+  document.querySelectorAll('#pcBody [data-apply]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.apply===lens&&(b.dataset.mono==='1')===mono));
 }
 const drawSetsBeforePc=drawSets;
 drawSets=function(){drawSetsBeforePc();drawPc()};
@@ -2945,7 +2979,6 @@ $('pcBody').addEventListener('focusin',e=>{if(e.target.tagName==='INPUT')e.targe
 $('pcBody').addEventListener('mouseup',e=>{if(e.target.tagName==='INPUT')e.preventDefault()}); // keeps the selection after a click
 $('pcBody').addEventListener('focusout',()=>setTimeout(()=>{drawPc();pcCommit()}));
 $('pcBtn').addEventListener('click',()=>{
-  pcPick.R=pcPick.L='';
   pcBuild();$('pcDlg').showModal();calc();
   $('pcBody').querySelector('input').focus();
   pcHist=[pcSnap()];pcAt=0;pcButtons();
@@ -2994,10 +3027,13 @@ $('pcBody').addEventListener('click',e=>{
   const curCyl=e.target.closest('[data-curcyl]');
   if(curCyl)pcCurChoose(curCyl.dataset.for,curCyl.dataset.curcyl);
   const cyl=e.target.closest('[data-cyl]');
-  if(cyl){pcPick[cyl.dataset.for]=cyl.dataset.cyl;drawPc()}
+  if(cyl){pcPick[cyl.dataset.for]=cyl.dataset.cyl;calc();drawPc();save()}
   if(wipe)pcFill([wipe.dataset.wipe],()=>'');
   // the toggle is the page's own Spec / CL switch, so the colours change with it
-  if(apply&&apply.dataset.apply!==lens){$('lensBtn').click();drawPc();pcCommit()}
+  if(apply){
+    if(apply.dataset.apply!==lens)$('lensBtn').click();
+    mode(apply.dataset.mono==='1');drawPc();pcCommit();save();
+  }
 });
 $('pcUndo').addEventListener('click',()=>{pcCommit();if(pcAt){pcAt--;pcRestore()}});
 $('pcRedo').addEventListener('click',()=>{if(pcSnap()===pcHist[pcAt]&&pcAt<pcHist.length-1){pcAt++;pcRestore()}});
@@ -3136,7 +3172,7 @@ const CFG='rx-sync-cfg',BASE='rx-sync-base',REV='rx-sync-rev';
 const URL_='https://script.google.com/macros/s/AKfycbz92UpFFMC6DTU_4BE8FMkEELuuSH_vzxJqpUr4F8_xAyFweuNM5XoMYmodQmRZ8i1U/exec';
 const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.photos?.length||r.store?.glasses||r.store?.cl);
 const canon=v=>v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
-const sig=r=>empty(r)?'':canon({...r,lens:0,added:0});
+const sig=r=>empty(r)?'':canon({...r,lens:r.lens==='cl'?'cl':0,added:0});
 const dlg=$('syncDlg'),say=t=>{$('syncMsg').textContent=t};
 const saved=()=>{try{return JSON.parse(localStorage.getItem(CFG))?.key||''}catch(e){return''}};
 async function call(cfg,body){
@@ -3163,13 +3199,24 @@ function check(){
 }
 const recent=()=>peek&&Date.now()-peek.at<30000?peek.data:check();
 const describe=m=>m?`${new Date(m.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})} · ${m.name}`:'';
-const info=r=>{$('syncInfo').textContent=describe(r.meta)||(r.list.every(empty)?'Nothing saved yet':'Saved before this update, no date kept')};
+let newer=false; // someone saved since this device last loaded or saved
+function badges(){
+  const here=unsaved();
+  $('syncLoad').classList.toggle('warn',newer);
+  $('syncSave').classList.toggle('warn',here);
+  $('syncTop').classList.toggle('warn',newer||here);
+  $('syncTop').setAttribute('aria-label',newer||here?'Sync Menu, needs attention':'Sync Menu');
+}
+const info=r=>{
+  newer=!r.list.every(empty)&&String(r.rev)!==localStorage.getItem(REV);badges();
+  $('syncInfo').textContent=(newer?'New changes to load · ':'')+describe(r.meta)||(r.list.every(empty)?'Nothing saved yet':'Saved before this update, no date kept');
+};
 // has this device got edits that are not in the shared copy?
 function unsaved(){
   let base=[];try{base=JSON.parse(localStorage.getItem(BASE)||'[]')}catch(e){}
   return book.list.some((r,i)=>sig(r)!==(base[i]||''));
 }
-function mine(){$('syncMine').textContent=unsaved()?'This device has changes not yet saved':'No new changes on this device'}
+function mine(){$('syncMine').textContent=unsaved()?'This device has changes not yet saved':'No new changes on this device';badges()}
 let busy=false;
 function lock(on){
   busy=on;$('syncLoad').disabled=$('syncSave').disabled=on;document.querySelector('main').inert=on;
@@ -3183,6 +3230,7 @@ async function job(fn){
 function done(list,rev){
   localStorage.setItem(BASE,JSON.stringify(list.map(sig)));
   localStorage.setItem(REV,rev);
+  newer=false;badges();
 }
 const confirmThen=(title,text,fn)=>askThen(title,text,()=>job(fn));
 
@@ -3192,6 +3240,7 @@ async function load(remote){
   if(slot>=0&&slot<SLOTS)book.active=slot; // open the patient that was being written
   if(!writeBook())throw new Error('This browser is not saving');
   done(remote.list,remote.rev);
+  localStorage.setItem('rx-sync-fresh','1');
   switching=true;location.reload();
 }
 $('syncLoad').onclick=()=>job(async()=>{
@@ -3223,7 +3272,7 @@ async function upload(rev){
   await call(config(),{action:'put',rev,list:[...list,{meta}]});
   done(list,rev+1);peek=null;
   await photoStore.prune().catch(()=>{});
-  info({meta,list});mine();say('Saved as latest');
+  info({meta,list,rev:rev+1});mine();say('Saved as latest');
 }
 $('syncSave').onclick=()=>job(async()=>{
   say('Checking…');
@@ -3257,6 +3306,17 @@ $('syncKeyOk').onclick=()=>{
   say('');refresh();
 };
 $('syncX').onclick=()=>dlg.close();
+// look (never change anything) when the page opens, when you come back to it, and every minute
+function look(){
+  if(saved()&&!busy&&!document.hidden)latest().then(info).catch(()=>{});
+}
+if(localStorage.getItem('rx-sync-fresh')){
+  localStorage.removeItem('rx-sync-fresh');
+  save();localStorage.setItem(BASE,JSON.stringify(book.list.map(sig)));
+}
+badges();look();
+setInterval(badges,1500);setInterval(look,60000);
+document.addEventListener('visibilitychange',look);
 photoStore.fetch=async id=>(await call(config(),{action:'photoGet',id})).data;
 })();
 </script>
