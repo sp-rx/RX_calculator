@@ -1190,6 +1190,35 @@ html:root body #pcDlg .pcvec>.pcapply{margin:8px 0 4px}
 <style>
 .rxerr,html:root body :is(#guide,#duo,#quick,#anDlg) .rxnow .rxerr{display:none}
 </style>
+<style>
+html:root body #pcDlg .pcvec>h3{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:6px 8px 6px 12px;text-align:left}
+html:root body #pcDlg .pcvec>h3>span{flex:none}
+html:root body #pcDlg .pcvec>h3>.pcapply{display:flex;gap:6px;margin:0}
+html:root body #pcDlg .pcvec>h3>.pcapply button:is(#_#_,button){flex:none;position:static;width:auto;height:auto;min-height:32px;padding:2px 10px;border:1.5px solid var(--bg);border-radius:8px;background:transparent;color:var(--bg);line-height:1.2;white-space:nowrap}
+html:root body #pcDlg .pcvec>h3>.pcapply button:is(#_#_,button)[aria-pressed="true"]{background:var(--bg);color:var(--ink)}
+html:root body #pcDlg .pcvec>h3>button:not([data-apply]):is(#_#_#_#_,button){position:static!important;flex:none;align-self:center;top:auto!important;right:auto!important;transform:none!important;margin:0 0 0 auto!important}
+/* keep the two panel titles the same height, and let the buttons drop below the title on a narrow phone */
+html:root body #pcDlg .pcvec>h3{min-height:48px;flex-wrap:wrap}
+</style>
+<style>
+html:root body #manRx #manCopy{display:block;margin:0 0 12px auto;min-height:44px;padding:0 24px;border:2px solid var(--acc);border-radius:10px;background:var(--acc);color:var(--on);font-weight:700;font-size:var(--fl)!important}
+#copyDlg{width:min(92vw,480px);text-align:center}
+html:root body #copyDlg button{display:block;width:100%;margin:10px 0 0;padding:10px;min-height:48px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);font-size:var(--fl)!important}
+html:root body #copyDlg button:disabled{opacity:.45}
+#copyDlg small{display:block;margin-top:4px;white-space:pre-line;font-size:var(--fl)!important}
+</style>
+<style>
+#syncMain h3{margin:14px 0 0;text-align:left;font-size:var(--fl)!important}
+html:root body #syncDlg #syncMain .syncbox button{min-height:92px;margin:0}
+#syncMain .syncbox{margin:8px 0 6px}
+html:root body #syncDlg :is(#syncLoadOne){background:var(--card);color:var(--acc)}
+html:root body #syncDlg :is(#syncSaveOne){background:var(--acc);color:var(--on)}
+html:root body #syncDlg .syncbox button:active:not(:disabled):is(#_#_,button){background:var(--ink);border-color:var(--ink);color:var(--card)}
+#syncLoadOne,#syncSaveOne{position:relative;overflow:visible}
+#syncLoadOne.warn::after,#syncSaveOne.warn::after{content:"!";position:absolute;top:-11px;right:-9px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:2px solid var(--card);border-radius:50%;background:#d32f2f;color:#fff;font-weight:700;font-size:18px!important}
+html:root body #syncDlg #syncKey{min-height:48px}
+html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:0;border-radius:10px;color:var(--on);font-weight:700;font-size:var(--fl)!important}
+</style>
 </head>
 <body>
 <main>
@@ -1203,8 +1232,8 @@ html:root body #pcDlg .pcvec>.pcapply{margin:8px 0 4px}
   <button type="button" id="stampBtn" aria-live="polite">Date stamp</button>
   <button type="button" id="photoBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg> <span id="photoN">Photos</span></button>
 </div>
-<div class="colB hideF">
-<h2>Final prescription<button type="button" id="finalEye" aria-pressed="true">Show final prescription</button></h2>
+<div class="colB">
+<h2>Final prescription<button type="button" id="finalEye" aria-pressed="false">Hide</button></h2>
 <div id="sharp">Sharper Vision Starts Here</div>
 <div class="pctpanel">
 <div class="pctbar">
@@ -1304,6 +1333,7 @@ html:root body #pcDlg .pcvec>.pcapply{margin:8px 0 4px}
 <dialog id="manRx" aria-labelledby="manT">
   <button type="button" id="manX" aria-label="Close">✕</button>
   <h2 id="manT">Manual prescription</h2>
+<button type="button" id="manCopy" aria-haspopup="dialog">Copy</button>
 <div class="panel">
 <div class="two eq">
   <section class="card eye-l" data-group="ML"><h3>Left</h3></section>
@@ -1314,14 +1344,24 @@ html:root body #pcDlg .pcvec>.pcapply{margin:8px 0 4px}
 </div>
 </dialog>
 </main>
+<dialog id="copyDlg" aria-labelledby="copyT"><h2 id="copyT">Copy into Manual Rx</h2>
+<button type="button" data-copy="current"><b>Copy current</b><small></small></button>
+<button type="button" data-copy="calc"><b>Copy recommended</b><small></small></button>
+<button type="button" data-copy="full"><b>Copy full</b><small></small></button>
+<button type="button" id="copyNo">Cancel</button></dialog>
 <dialog id="photoDlg" aria-labelledby="photoT"><button type="button" id="photoX" aria-label="Close">✕</button><h2 id="photoT">Photos</h2>
 <div class="photoadd"><button type="button" id="photoTake">Take photo</button><button type="button" id="photoPick">Choose from library</button></div>
 <p id="photoMsg" role="status"></p><div id="photoGrid"></div>
 <div id="photoView" hidden><button type="button" id="photoShrink" aria-label="Back to thumbnails"><img id="photoBig" alt="Patient photo, full size"></button><p>Tap the photo to make it small again</p></div>
 <input type="file" id="photoCam" accept="image/*" capture="environment" hidden><input type="file" id="photoLib" accept="image/*" multiple hidden></dialog>
 <dialog id="syncDlg" aria-labelledby="syncT"><button type="button" id="syncX" aria-label="Close">✕</button><h2 id="syncT">Sync Menu</h2>
-<div id="syncPass" hidden><label for="syncKey">Sync password (first time only)</label><input id="syncKey" type="password" autocomplete="off" autocapitalize="off" data-nopad><button type="button" id="syncKeyOk">Save password</button></div>
-<div class="syncbox"><button type="button" id="syncLoad">Load latest sync<small id="syncInfo"></small></button><button type="button" id="syncSave">Update and save as latest<small id="syncMine"></small></button></div>
+<div id="syncPass" hidden><label for="syncKey">Enter the sync password to continue</label><input id="syncKey" type="password" autocomplete="off" autocapitalize="off" data-nopad><button type="button" id="syncKeyOk">Continue</button></div>
+<div id="syncMain" hidden>
+<h3>This customer: <span id="syncWho"></span></h3>
+<div class="syncbox"><button type="button" id="syncLoadOne">Load this customer<small></small></button><button type="button" id="syncSaveOne">Save this customer<small></small></button></div>
+<h3>All customers</h3>
+<div class="syncbox"><button type="button" id="syncLoad">Load all customers<small id="syncInfo"></small></button><button type="button" id="syncSave">Save all customers<small id="syncMine"></small></button></div>
+</div>
 <p id="syncMsg" role="status"></p></dialog>
 <dialog id="custDlg" aria-labelledby="custName"><h2 id="custName"></h2><p id="custInfo"></p><img id="custImg" alt="" hidden><p id="custQ">Continue with this customer?</p><div class="custbtns"><button type="button" id="custNo">No</button><button type="button" id="custYes">Yes, continue</button></div></dialog>
 <dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div id="ptMonths" role="group" aria-label="Month"></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
@@ -2786,7 +2826,7 @@ const drawSetsOnly=drawSets;
 drawSets=function(){drawSetsOnly();drawOne()};
 drawOne();
 
-// ---- Show / Hide the final prescription: hidden each time the page opens
+// ---- Show / Hide the final prescription: shown each time the page opens
 $('finalEye').addEventListener('click',()=>{
   const hide=document.querySelector('.colB').classList.toggle('hideF');
   $('finalEye').textContent=hide?'Show final prescription':'Hide';
@@ -2859,7 +2899,7 @@ function pcBuild(){
   const curRow=(l,e)=>`<div class="pcrow" data-cur="${l}"><b>${PC_LENS[l]}</b>${pcInputs(()=>`data-lens="${l}" data-eye="${e}"`,`pc_${l}_${e}`,`Current ${PC_LENS[l]} ${PC_EYE[e]}`)}</div>`+pcSeBox(`pcSe_${l}_${e}`)+(l==='cl'?pcCylRow(`pcCurCyl${e}`,'data-curcyl',e,`${PC_EYE[e]} current CL cyl`):'');
   const vec=(g,name)=>`<div class="pcrow" data-pc="${g}">${pcInputs(k=>`data-rx="${g}${k}"`,`pc${g}`,`Vector ${name}`)}</div>`+pcSeBox(`pcSe${g}`);
   $('pcBody').innerHTML='<div class="pceyes">'+eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],e,`${PC_EYE[e]} current`)}<div class="pchd">Current</div>${cols(true)}${curRow('glasses',e)}${curRow('cl',e)}<div class="pchd pcsep">Result</div><div id="pcOut${e}" aria-live="polite"></div>${pcCylRow(`pcCyl${e}`,'data-cyl',e,`${PC_EYE[e]} result CL cyl`)}</section>`).join('')+'</div>'
-    +`<section class="pccard pcvec">${head('Vector Both','B','Both vector')}${cols()}${vec('B','Both')}<div class="pcapply" role="group" aria-label="Use the binocular vector on"><button type="button" data-apply="glasses" data-mono="0">Apply on Spec</button><button type="button" data-apply="cl" data-mono="0">Apply to CL</button></div></section><section class="pccard pcvec"><h3>Vector Mono</h3><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div><div class="pcapply" role="group" aria-label="Use the monocular vector on"><button type="button" data-apply="glasses" data-mono="1">Apply on Spec</button><button type="button" data-apply="cl" data-mono="1">Apply to CL</button></div></section>`;
+    +`<section class="pccard pcvec"><h3><span>Vector Both</span><div class="pcapply" role="group" aria-label="Use the binocular vector on"><button type="button" data-apply="glasses" data-mono="0">Apply on Spec</button><button type="button" data-apply="cl" data-mono="0">Apply to CL</button></div>${pcX('B','Both vector')}</h3>${cols()}${vec('B','Both')}</section><section class="pccard pcvec"><h3><span>Vector Mono</span><div class="pcapply" role="group" aria-label="Use the monocular vector on"><button type="button" data-apply="glasses" data-mono="1">Apply on Spec</button><button type="button" data-apply="cl" data-mono="1">Apply to CL</button></div></h3><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div></section>`;
 }
 const PC_DASH='<span>—</span> <span class="inse">SE —</span>';
 const pcRed=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
@@ -3166,95 +3206,128 @@ count();
 })();
 </script>
 <script>
-// ---- Sync Menu: nothing is sent or received until one of its two buttons is tapped
+// ---- Sync Menu: nothing is sent or received until a button is tapped.
+// A customer is recognised by when their record was first made (added), never by which box they sit in.
 (()=>{
-const CFG='rx-sync-cfg',BASE='rx-sync-base',REV='rx-sync-rev';
+const CFG='rx-sync-cfg',SEEN='rx-sync-seen',FRESH='rx-sync-fresh';
 const URL_='https://script.google.com/macros/s/AKfycbz92UpFFMC6DTU_4BE8FMkEELuuSH_vzxJqpUr4F8_xAyFweuNM5XoMYmodQmRZ8i1U/exec';
 const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.photos?.length||r.store?.glasses||r.store?.cl);
 const canon=v=>v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
-const sig=r=>empty(r)?'':canon({...r,lens:r.lens==='cl'?'cl':0,added:0});
+const sig=r=>canon({...r,lens:r.lens==='cl'?'cl':0,added:0});
+const idOf=(r,i)=>String(r.added||'box'+i);
+const byId=list=>new Map(list.flatMap((r,i)=>empty(r)?[]:[[idOf(r,i),{r,i,sig:sig(r)}]]));
 const dlg=$('syncDlg'),say=t=>{$('syncMsg').textContent=t};
 const saved=()=>{try{return JSON.parse(localStorage.getItem(CFG))?.key||''}catch(e){return''}};
 async function call(cfg,body){
   const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...body}),signal:AbortSignal.timeout(60000)});
   const d=await res.json();
-  if(d.error==='key'){localStorage.removeItem(CFG);throw new Error('Wrong password. Close this, open Sync Menu and type it again')}
+  if(d.error==='key'){localStorage.removeItem(CFG);throw new Error('Wrong password')}
   if(d.error)throw new Error(d.error);
   return d;
 }
 const config=()=>{
-  if(!saved())throw new Error('No password yet. Close this and open Sync Menu again');
+  if(!saved())throw new Error('Enter the password in Sync Menu');
   return {url:URL_,key:saved()};
 };
-// the shared copy: up to SLOTS patients, then one extra entry saying when it was saved and who was on screen
+// the shared copy: up to SLOTS customers, plus one entry saying when it was saved
 async function latest(){
   const d=await call(config(),{action:'get'}),all=d.list||[];
   return {rev:d.rev,list:Array.from({length:SLOTS},(_,i)=>all[i]&&!all[i].meta?all[i]:null),meta:all.find(x=>x?.meta)?.meta};
 }
-let peek=null; // the check in progress or just done
+let peek=null,cloud=null; // the check in progress, and the last shared copy seen
 function check(){
   const p={at:Date.now(),data:latest()};
   p.data.catch(()=>{if(peek===p)peek=null});
   return (peek=p).data;
 }
 const recent=()=>peek&&Date.now()-peek.at<30000?peek.data:check();
+
+// What this device last had in common with the shared copy, per customer: c = shared side, l = this side
+const seen=()=>{try{return JSON.parse(localStorage.getItem(SEEN)||'{}')}catch(e){return{}}};
+const keep=v=>localStorage.setItem(SEEN,JSON.stringify(v));
+const mineMap=()=>byId(book.list);
+// changed on another device, and not already the same here
+const isNewer=(id,c,l,v)=>c.get(id)?.sig!==v[id]?.c&&c.get(id)?.sig!==l.get(id)?.sig;
+const isUnsaved=(id,l,v)=>l.get(id)?.sig!==v[id]?.l;
+const activeId=()=>empty(book.list[book.active])?null:idOf(book.list[book.active],book.active);
 const describe=m=>m?`${new Date(m.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})} · ${m.name}`:'';
-let newer=false; // someone saved since this device last loaded or saved
 function badges(){
-  const here=unsaved();
-  $('syncLoad').classList.toggle('warn',newer);
-  $('syncSave').classList.toggle('warn',here);
-  $('syncTop').classList.toggle('warn',newer||here);
+  const l=mineMap(),v=seen(),id=activeId(),c=cloud&&byId(cloud.list);
+  const ids=new Set([...l.keys(),...Object.keys(v),...(c?c.keys():[])]);
+  const newer=!!c&&[...ids].some(k=>isNewer(k,c,l,v)),here=[...ids].some(k=>isUnsaved(k,l,v));
+  const oneNew=!!c&&!!id&&isNewer(id,c,l,v),oneHere=!!id&&isUnsaved(id,l,v);
+  const mark=(el,on)=>$(el).classList.toggle('warn',on);
+  mark('syncLoad',newer);mark('syncSave',here);mark('syncLoadOne',oneNew);mark('syncSaveOne',oneHere);
+  mark('syncTop',newer||here);
   $('syncTop').setAttribute('aria-label',newer||here?'Sync Menu, needs attention':'Sync Menu');
+  $('syncWho').textContent=$('nm').value.trim()||'Patient '+(book.active+1);
+  $('syncMine').textContent=here?'This device has changes not yet saved':'No new changes on this device';
+  $('syncSaveOne').querySelector('small').textContent=!id?'Nothing entered yet':oneHere?'Has changes not yet saved':'No new changes';
+  $('syncLoadOne').querySelector('small').textContent=!c?'':!id||!c.has(id)?'Not in the shared copy':oneNew?'Newer on another device':l.get(id)?.sig===c.get(id).sig?'Same as the shared copy':'Shared copy is older';
+  $('syncInfo').textContent=c?(newer?'New changes to load · ':'')+(describe(cloud.meta)||(c.size?'Saved earlier':'Nothing saved yet')):'';
+  $('syncLoadOne').disabled=busy||!id;$('syncSaveOne').disabled=busy||!id;
+  $('syncLoad').disabled=$('syncSave').disabled=busy;
 }
-const info=r=>{
-  newer=!r.list.every(empty)&&String(r.rev)!==localStorage.getItem(REV);badges();
-  $('syncInfo').textContent=(newer?'New changes to load · ':'')+describe(r.meta)||(r.list.every(empty)?'Nothing saved yet':'Saved before this update, no date kept');
-};
-// has this device got edits that are not in the shared copy?
-function unsaved(){
-  let base=[];try{base=JSON.parse(localStorage.getItem(BASE)||'[]')}catch(e){}
-  return book.list.some((r,i)=>sig(r)!==(base[i]||''));
+// take in a shared copy: anything identical on both sides is now "seen"
+function info(remote){
+  cloud=remote;
+  const c=byId(remote.list),l=mineMap(),v=seen();
+  for(const [id,x] of l)if(c.get(id)?.sig===x.sig)v[id]={c:x.sig,l:x.sig};
+  for(const id of Object.keys(v))if(!c.has(id)&&!l.has(id))delete v[id];
+  keep(v);badges();
 }
-function mine(){$('syncMine').textContent=unsaved()?'This device has changes not yet saved':'No new changes on this device';badges()}
 let busy=false;
-function lock(on){
-  busy=on;$('syncLoad').disabled=$('syncSave').disabled=on;document.querySelector('main').inert=on;
-}
 async function job(fn){
   if(busy)return;
-  lock(true);
-  try{await fn()}catch(e){say('Not done: '+e.message)}
-  lock(false);
-}
-function done(list,rev){
-  localStorage.setItem(BASE,JSON.stringify(list.map(sig)));
-  localStorage.setItem(REV,rev);
-  newer=false;badges();
+  busy=true;document.querySelector('main').inert=true;badges();
+  try{await fn()}catch(e){say('Not done: '+e.message);refresh(false)}
+  busy=false;document.querySelector('main').inert=false;badges();
 }
 const confirmThen=(title,text,fn)=>askThen(title,text,()=>job(fn));
+const keepWorking=()=>{if(save()===false)throw new Error('This browser is not saving')};
 
-async function load(remote){
-  book.list=remote.list;
-  const slot=remote.meta?.slot;
-  if(slot>=0&&slot<SLOTS)book.active=slot; // open the patient that was being written
+// ---- loading
+function restart(ids){
   if(!writeBook())throw new Error('This browser is not saving');
-  done(remote.list,remote.rev);
-  localStorage.setItem('rx-sync-fresh','1');
+  localStorage.setItem(FRESH,JSON.stringify(ids));
   switching=true;location.reload();
 }
+function loadAll(remote){
+  book.list=remote.list;
+  const slot=remote.meta?.slot;
+  if(slot>=0&&slot<SLOTS)book.active=slot;
+  const c=byId(remote.list);
+  keep(Object.fromEntries([...c].map(([id,x])=>[id,{c:x.sig,l:x.sig}])));
+  restart([...c.keys()]);
+}
+function loadOne(remote,id){
+  const x=byId(remote.list).get(id),v=seen();
+  book.list[book.active]=x.r;
+  v[id]={c:x.sig,l:x.sig};keep(v);
+  restart([id]);
+}
 $('syncLoad').onclick=()=>job(async()=>{
-  say('Checking…');
-  if(save()===false)throw new Error('This browser is not saving');
+  say('Checking…');keepWorking();
   const remote=await recent();info(remote);say('');
-  if(remote.list.every(empty))return say('Nothing has been saved yet, so there is nothing to load');
-  if(!unsaved())return load(remote);
-  confirmThen('Replace what is on this device?','This device has changes that were not saved as latest. They will be lost.',()=>load(remote));
+  if(!byId(remote.list).size)return say('Nothing has been saved yet, so there is nothing to load');
+  const l=mineMap(),v=seen();
+  if(![...l.keys(),...Object.keys(v)].some(id=>isUnsaved(id,l,v)))return loadAll(remote);
+  confirmThen('Replace all customers on this device?','This device has changes that were not saved. They will be lost.',()=>loadAll(remote));
+});
+$('syncLoadOne').onclick=()=>job(async()=>{
+  say('Checking…');keepWorking();
+  const id=activeId(),remote=await recent();info(remote);say('');
+  const there=byId(remote.list).get(id),here=mineMap().get(id);
+  if(!there)return say('This customer is not in the shared copy yet');
+  if(there.sig===here.sig)return say('This customer is already up to date');
+  if(!isUnsaved(id,mineMap(),seen()))return loadOne(remote,id);
+  confirmThen('Replace this customer?','Changes to this customer on this device that were not saved will be lost.',()=>loadOne(remote,id));
 });
 
-async function upload(rev){
-  const list=book.list.slice(0,SLOTS),waiting=[];
-  for(const {id} of list.flatMap(r=>r?.photos||[])){
+// ---- saving
+async function photosUp(records){
+  const waiting=[];
+  for(const {id} of records.flatMap(r=>r?.photos||[])){
     const p=await photoStore.get(id);
     if(p&&!p.up)waiting.push(p);
   }
@@ -3267,52 +3340,89 @@ async function upload(rev){
     if(!d.photo)throw new Error('The Apps Script needs updating for photos');
     await photoStore.put({...p,up:true});
   }
+}
+async function put(rev,list,slot,name){
   say('Saving…');
-  const meta={at:Date.now(),slot:book.active,name:$('nm').value.trim()||'Patient '+(book.active+1)};
+  const meta={at:Date.now(),slot,name};
   await call(config(),{action:'put',rev,list:[...list,{meta}]});
-  done(list,rev+1);peek=null;
+  peek=null;cloud={rev:rev+1,list,meta};
+}
+const myName=()=>$('nm').value.trim()||'Patient '+(book.active+1);
+async function saveAll(rev){
+  const list=Array.from({length:SLOTS},(_,i)=>book.list[i]||null);
+  await photosUp(list);
+  await put(rev,list,book.active,myName());
+  keep(Object.fromEntries([...byId(list)].map(([id,x])=>[id,{c:x.sig,l:x.sig}])));
   await photoStore.prune().catch(()=>{});
-  info({meta,list,rev:rev+1});mine();say('Saved as latest');
+  say('All customers saved');
+}
+// only this customer is written; everyone else in the shared copy is left exactly as they are
+async function saveOne(remote,id){
+  const r=book.list[book.active],list=remote.list.slice(),found=byId(list).get(id);
+  let at=found?found.i:empty(list[book.active])?book.active:list.findIndex(empty);
+  if(at<0)throw new Error('The shared folder is full');
+  await photosUp([r]);
+  list[at]=r;
+  await put(remote.rev,list,at,myName());
+  const v=seen();v[id]={c:sig(r),l:sig(r)};keep(v);
+  say(myName()+' saved');
 }
 $('syncSave').onclick=()=>job(async()=>{
-  say('Checking…');
-  if(save()===false)throw new Error('This browser is not saving');
+  say('Checking…');keepWorking();
   const remote=await latest();info(remote);say('');
-  // someone else saved since this device last loaded or saved
-  const newer=String(remote.rev)!==localStorage.getItem(REV)&&!remote.list.every(empty);
-  if(!newer)return upload(remote.rev);
-  confirmThen('Replace the latest save?',`${describe(remote.meta)||'The shared copy'} has not been loaded on this device. Saving now replaces it with this device's patients.`,()=>upload(remote.rev));
+  const c=byId(remote.list),l=mineMap(),v=seen();
+  if(![...c.keys(),...Object.keys(v)].some(id=>isNewer(id,c,l,v)))return saveAll(remote.rev);
+  confirmThen('Replace all customers in the shared copy?','Another device saved changes that are not on this device. They will be overwritten.',()=>saveAll(remote.rev));
+});
+$('syncSaveOne').onclick=()=>job(async()=>{
+  say('Checking…');keepWorking();
+  const id=activeId(),remote=await latest();info(remote);say('');
+  if(!isNewer(id,byId(remote.list),mineMap(),seen()))return saveOne(remote,id);
+  confirmThen('Overwrite this customer?','Another device changed or removed this customer. Saving replaces that with what is on this device.',()=>saveOne(remote,id));
 });
 
-function refresh(){
+// ---- the window: only the password is shown until a correct one has been entered
+function refresh(look=true){
   const has=!!saved();
-  $('syncPass').hidden=has;
-  $('syncLoad').disabled=$('syncSave').disabled=busy||!has;
-  if(!has){$('syncInfo').textContent='';return}
-  $('syncInfo').textContent='Checking…';
-  check().then(info).catch(e=>{$('syncInfo').textContent='';$('syncPass').hidden=!!saved();say(e.message)});
+  $('syncPass').hidden=has;$('syncMain').hidden=!has;
+  if(!has||!look)return;
+  badges();
+  check().then(info).catch(e=>{say(e.message);refresh(false)});
 }
 $('syncTop').onclick=e=>{
   e.stopPropagation();
   dlg.showModal(); // open first, so the window appears whatever happens next
   say('');$('syncKey').value='';
-  try{save();mine()}catch(err){say(err.message)}
+  try{save();badges()}catch(err){say(err.message)}
   refresh();
 };
-$('syncKeyOk').onclick=()=>{
+$('syncKeyOk').onclick=async()=>{
   const key=$('syncKey').value.trim();
   if(!key)return;
-  localStorage.setItem(CFG,JSON.stringify({url:URL_,key}));
-  say('');refresh();
+  $('syncKeyOk').disabled=true;say('Checking the password…');
+  try{
+    await call({url:URL_,key},{action:'get'});
+    localStorage.setItem(CFG,JSON.stringify({url:URL_,key}));
+    say('');refresh();
+  }catch(e){say(e.message==='Wrong password'?'Wrong password, try again':'Could not check the password. Check the internet and try again')}
+  $('syncKeyOk').disabled=false;
 };
+$('syncKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('syncKeyOk').click()}});
 $('syncX').onclick=()=>dlg.close();
+
 // look (never change anything) when the page opens, when you come back to it, and every minute
 function look(){
   if(saved()&&!busy&&!document.hidden)latest().then(info).catch(()=>{});
 }
-if(localStorage.getItem('rx-sync-fresh')){
-  localStorage.removeItem('rx-sync-fresh');
-  save();localStorage.setItem(BASE,JSON.stringify(book.list.map(sig)));
+const fresh=localStorage.getItem(FRESH);
+if(fresh){
+  localStorage.removeItem(FRESH);
+  save();
+  try{
+    const v=seen(),l=mineMap();
+    JSON.parse(fresh).forEach(id=>{if(v[id]&&l.has(id))v[id].l=l.get(id).sig});
+    keep(v);
+  }catch(e){}
 }
 badges();look();
 setInterval(badges,1500);setInterval(look,60000);
@@ -3468,6 +3578,36 @@ $('fitCopy').addEventListener('click',e=>{
   new ResizeObserver(later).observe(right);
   new MutationObserver(later).observe(right.closest('.tri'),{childList:true,subtree:true,characterData:true});
   later();
+})();
+</script>
+<script>
+// Copy what the front page shows right now into Manual Rx. It is a one-off copy: later changes do not follow.
+(()=>{
+  const shown=(eye,w)=>document.querySelector(`#o${eye} [data-use="${eye}:${w}"] .cur span`)?.textContent.trim()||'';
+  // "−3.25 / −2.25 × 180" or "−6.50" into sphere, cylinder, axis
+  const parts=t=>{
+    const m=t.replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)(?: \/ ([+-]?\d+(?:\.\d+)?) × (\d+(?:\.\d+)?))?$/);
+    return m&&{s:m[1],c:m[2]||'0.00',a:m[3]||''};
+  };
+  $('manCopy').onclick=()=>{
+    calc();
+    $('copyDlg').querySelectorAll('[data-copy]').forEach(b=>{
+      const w=b.dataset.copy,list=[['R','R'],['L','L'],['A','Add']].map(([e,n])=>[n,shown(e,w)]);
+      if(w==='calc')b.firstElementChild.textContent=farManual===null?'Copy recommended':'Copy adjusted';
+      b.lastElementChild.textContent=list.map(([n,t])=>n+': '+(t||'—')).join('\n');
+      b.disabled=list.every(([,t])=>!parts(t));
+    });
+    $('copyDlg').showModal();
+  };
+  $('copyNo').onclick=()=>$('copyDlg').close();
+  $('copyDlg').addEventListener('click',e=>{
+    const b=e.target.closest('[data-copy]');if(!b)return;
+    const w=b.dataset.copy,values=[];
+    ['R','L'].forEach(eye=>{const v=parts(shown(eye,w));if(v)['s','c','a'].forEach(k=>values.push(['M'+eye+k,v[k]]))});
+    const add=parts(shown('A',w));if(add)values.push(['addM',add.s]);
+    values.forEach(([id,v])=>{const i=$(id);i.value=v;i.classList.remove('bad');delete i.dataset.dial});
+    $('copyDlg').close();changed();save();
+  });
 })();
 </script>
 </body>
