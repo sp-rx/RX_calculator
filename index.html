@@ -581,7 +581,7 @@ dialog[open]{display:flex;flex-direction:column}
 dialog[open]{overflow:visible!important}
 dialog .dlgin{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .dlgfoot{display:flex;flex:none;padding:8px;cursor:auto}
-dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX,dialog #pcX#pcX,dialog #setX#setX,dialog #fitDlgX#fitDlgX,dialog #photoX#photoX,dialog #syncX#syncX,dialog #fitTwoX#fitTwoX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
+dialog #closeInfo#closeInfo,dialog #curX#curX,dialog #manX#manX,dialog #duoX#duoX,dialog #quickX#quickX,dialog #anX#anX,dialog #ptX#ptX,dialog #padX#padX,dialog #pcX#pcX,dialog #setX#setX,dialog #fitDlgX#fitDlgX,dialog #photoX#photoX,dialog #syncX#syncX,dialog #orderX#orderX,dialog #noteX#noteX,dialog #loadX#loadX,dialog #vecX#vecX,dialog #rxX#rxX,dialog #fitTwoX#fitTwoX{position:static;float:none;flex:1;width:auto;height:calc(44px / var(--k));min-height:0;margin:0;padding:0;border:0;border-radius:10px;background:var(--ink);color:var(--card);font-weight:700;font-size:var(--fl)!important;cursor:pointer}
 .dlgin:focus{outline:none}
 /* drag bar at the top of every window: 36px high on screen */
 .dlgbar{flex:none;height:calc(36px / var(--k));display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -1108,18 +1108,18 @@ html:root body #fitDlg :is(.fitpd,.fitnums){column-gap:22px;row-gap:14px;margin-
 <style>
 #photoBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .photoadd{display:flex;gap:12px;margin:10px 0}
-html:root body #photoDlg .photoadd button{flex:1;min-height:48px}
-html:root body #photoDlg #photoTake{background:var(--acc);border-color:var(--acc);color:var(--on)}
+html:root body :is(#photoDlg,#orderDlg) .photoadd button{flex:1;min-height:48px}
+html:root body :is(#photoDlg,#orderDlg) #photoTake{background:var(--acc);border-color:var(--acc);color:var(--on)}
 #photoMsg{text-align:center;color:var(--mute);min-height:1.4em}
 #photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
-html:root body #photoDlg .shot>button:first-child{display:block;width:100%;padding:4px;min-height:130px}
-html:root body #photoDlg .shot>.shotDel{width:100%;margin-top:6px;min-height:40px;color:#c62828;border-color:#c62828}
+html:root body :is(#photoDlg,#orderDlg) .shot>button:first-child{display:block;width:100%;padding:4px;min-height:130px}
+html:root body :is(#photoDlg,#orderDlg) .shot>.shotDel{width:100%;margin-top:6px;min-height:40px;color:#c62828;border-color:#c62828}
 #photoGrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 #photoGrid small{display:block;color:var(--mute)}
 #photoView{text-align:center;color:var(--mute)}
-html:root body #photoDlg #photoShrink{display:block;margin:0 auto;padding:0;border:0;background:none;min-height:0;height:auto}
+html:root body :is(#photoDlg,#orderDlg) #photoShrink{display:block;margin:0 auto;padding:0;border:0;background:none;min-height:0;height:auto}
 #photoBig{display:block;max-width:min(50%,400px);max-height:35vh;margin:0 auto;border-radius:8px}
-html:root body #photoDlg #photoShrink{width:100%}
+html:root body :is(#photoDlg,#orderDlg) #photoShrink{width:100%}
 html:root body #ptList .pt img{display:block;width:100%;height:64px;object-fit:cover;border-radius:6px;margin:4px 0 0}
 </style>
 <style>
@@ -1202,10 +1202,24 @@ html:root body #pcDlg .pcvec>h3{min-height:48px;flex-wrap:wrap}
 </style>
 <style>
 html:root body #manRx #manCopy{display:block;margin:0 0 12px auto;min-height:44px;padding:0 24px;border:2px solid var(--acc);border-radius:10px;background:var(--acc);color:var(--on);font-weight:700;font-size:var(--fl)!important}
-#copyDlg{width:min(92vw,480px);text-align:center}
-html:root body #copyDlg button{display:block;width:100%;margin:10px 0 0;padding:10px;min-height:48px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);font-size:var(--fl)!important}
-html:root body #copyDlg button:disabled{opacity:.45}
-#copyDlg small{display:block;margin-top:4px;white-space:pre-line;font-size:var(--fl)!important}
+#copyDlg{width:min(94vw,680px);text-align:center}
+html:root body :is(#copyDlg,#rxDlg) button{display:block;width:100%;min-height:44px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;font-size:var(--fl)!important}
+html:root body :is(#copyDlg,#rxDlg) [data-copy]{background:var(--acc);color:var(--on)}
+html:root body :is(#copyDlg,#rxDlg) button:disabled{opacity:.45}
+.copyopt{margin-top:14px;cursor:pointer}
+.copyopt .tri{margin-top:6px}
+html:root body :is(#copyDlg,#rxDlg) .copyopt .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+html:root body :is(#copyDlg,#rxDlg) .copyopt .card{min-width:0;margin:0;padding:0 6px 8px;overflow:hidden}
+html:root body :is(#copyDlg,#rxDlg) .copyopt .card h3{margin:0 -6px 8px;padding:5px;border-radius:0;text-align:center;font-size:var(--fl)!important}
+html:root body :is(#copyDlg,#rxDlg) .copyadd h3{background:var(--ink);color:var(--card)}
+#copyDlg .copyopt .cur,#rxDlg .copyopt .cur{font-size:var(--fl)!important}
+#copyNo{margin-top:14px}
+/* Analyzer: Right and Left vector delta side by side, under the same eye headers */
+html:root body #anDlg #anDeltas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html:root body #anDlg #anDeltas .anout{display:block;min-width:0;text-align:center}
+html:root body #anDlg #anDeltas .ancapx{text-align:center;padding:5px;border-radius:8px 8px 0 0;margin-bottom:6px}
+html:root body #anDlg #anDeltas [data-delta="R"] .ancapx{background:var(--rhd);color:var(--hdink)}
+html:root body #anDlg #anDeltas [data-delta="L"] .ancapx{background:var(--lhd);color:var(--hdink)}
 </style>
 <style>
 #syncMain h3{margin:14px 0 0;text-align:left;font-size:var(--fl)!important}
@@ -1219,6 +1233,226 @@ html:root body #syncDlg .syncbox button:active:not(:disabled):is(#_#_,button){ba
 html:root body #syncDlg #syncKey{min-height:48px}
 html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:0;border-radius:10px;color:var(--on);font-weight:700;font-size:var(--fl)!important}
 </style>
+<style>
+main .top{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr) auto auto}
+html:root body main .top>#stampBtn{min-width:0}
+html:root body main .top>#photoBtn{width:auto;min-width:48px;height:44px;min-height:44px;margin:0;padding:0 10px;gap:4px}
+@media (max-width:699px){
+  main .top{grid-template-columns:minmax(0,1fr) auto auto}
+  html:root body main .top>#stampBtn{grid-column:2/3}
+}
+/* Manual Rx: Right and Left side by side, like the rest of the page */
+html:root body dialog#manRx .two{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+html:root body dialog#manRx section[data-group].one{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html:root body dialog#manRx section[data-group].one::before{grid-column:1/-1!important;grid-row:2!important;text-align:center!important}
+html:root body dialog#manRx section[data-group].one>button.rxone{grid-column:1/-1!important;grid-row:3!important}
+</style>
+<style>
+main .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto auto auto}
+html:root body #stampBtn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:auto;min-width:0;height:44px;min-height:44px;padding:0 8px;border:0;color:var(--mute);font-weight:700;white-space:nowrap}
+@media (max-width:699px){
+  main .top{grid-template-columns:minmax(0,1fr) auto auto}
+  main .top>:nth-child(1){grid-column:1/-1}
+  main .top>:nth-child(5){grid-column:1/3}
+}
+.panel{position:relative}
+html:root body .pctpanel{position:absolute;left:8px;right:8px;z-index:20;display:none!important;align-items:center;margin:0;padding:6px 48px 6px 0!important;border:2px solid var(--acc);border-radius:12px;background:var(--card);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+html:root body .pctpanel.open{display:flex!important}
+html:root body .pctpanel .pctbar{flex:1;border:0!important}
+html:root body .pctpanel .pctbar[hidden]{display:none!important}
+html:root body .pctpanel>.barx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:0;margin:0;padding:0}
+/* patient tabs: folder button mirrors the red X */
+#ptabs .pt{position:relative}
+html:root body #ptabs .pt>.arch{position:absolute;top:-10px;left:-8px;z-index:2;display:flex;align-items:center;justify-content:center;width:30px;height:30px;min-height:0;margin:0;padding:0;border:2px solid var(--card);border-radius:50%;background:var(--acc);color:var(--on)}
+html:root body #ptabs .pt>.arch[hidden]{display:none}
+/* Spec / CL words in PC entry are switches */
+html:root body #pcDlg :is(.pcrow,.pcres)>b[data-lensgo]{display:block;padding:6px 0;border:1.5px solid var(--line);border-radius:8px;text-align:center;cursor:pointer;background:var(--card);color:var(--ink)}
+html:root body #pcDlg :is(.pcrow,.pcres)>b[data-lensgo="glasses"][aria-pressed="true"]{background:#8a5a2b;border-color:#8a5a2b;color:#fff}
+html:root body #pcDlg :is(.pcrow,.pcres)>b[data-lensgo="cl"][aria-pressed="true"]{background:#0b6477;border-color:#0b6477;color:#fff}
+#finalLens{margin-left:.3em}
+html:root body main .addf .addgear{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:4px}
+html:root body main .addf .addgear .gearbtn{flex:none;margin:0;padding:0;width:28px;min-width:0;height:24px;min-height:0}
+</style>
+<style>
+#nm{text-transform:uppercase}
+#nm::placeholder{text-transform:none}
+#ptabs .pt>button:first-child,#ptList b,#custName{text-transform:uppercase}
+main .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto auto}
+html:root body #ptabs .pt>.arch{top:auto;bottom:-10px;left:auto;right:-8px}
+html:root body .fitrow.fitrow:has(>#orderBtn){grid-template-columns:repeat(2,minmax(0,1fr))}
+html:root body .fitrow>button.fitpanel:is(#_#_#_#_,#orderBtn){display:flex!important;flex-direction:row!important;justify-content:center;gap:10px;width:100%;margin:0!important;min-height:40px;height:auto;padding:4px 10px}
+html:root body .fitrow>button#orderBtn b{margin:0!important}
+.odgrid{display:flex;flex-direction:column;gap:4px;text-align:left}
+.odgrid label{margin-top:8px;font-weight:700;font-size:var(--fl)!important}
+html:root body #orderDlg textarea{box-sizing:border-box;width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:max(16px,var(--fl))!important;resize:vertical}
+html:root body #orderDlg #photoBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:14px;border:2px solid var(--acc);border-radius:10px;background:var(--acc);color:var(--on);font-weight:700}
+</style>
+<style>
+/* vector cards */
+html:root body main #vec [data-group].one:is(#_#_#_#_,[data-group]){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;column-gap:14px}
+html:root body main #vec [data-group].one:is(#_#_#_#_,[data-group])>*{grid-column:1/-1}
+html:root body main #vec [data-group].one:is(#_#_#_#_,[data-group])::before{display:none!important}
+html:root body main #vec [data-group].one>h3:is(#_#_#_#_,h3){grid-row:1}
+html:root body main #vec [data-group].one>.vcap.full:is(#_#_#_#_,div){grid-row:2}
+html:root body main #vec [data-group].one>button.rxone:is(#_#_#_#_,button){grid-row:3!important;grid-column:1!important;margin:0 0 0 8px!important;min-width:0}
+html:root body main #vec [data-group].one>.se:is(#_#_#_#_,div){grid-row:3;grid-column:2;display:block!important;margin:0 10px 0 0;white-space:nowrap}
+html:root body main #vec [data-group].one>.vcap.adjc:is(#_#_#_#_,div){grid-row:4}
+html:root body main #vec [data-group].one>.adj:is(#_#_#_#_,div){grid-row:5;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;margin:0 8px 8px;font-weight:700}
+.adj>span:first-child{display:flex;align-items:center;justify-content:center;gap:.25em;min-height:40px;border:1.5px dashed var(--line);border-radius:8px;white-space:pre}
+.adj>span:last-child{white-space:nowrap}
+.vcap{display:none}
+html:root body main #vec .vcap{display:block;margin:6px 10px 2px;color:var(--mute);font-weight:700}
+html:root body main #vec .ap{display:none!important}
+/* one text size for both delta rows, with SE a few px from the value, like Final (full) */
+html:root body main #vec [data-group].one:is(#_#_#_#_,[data-group]){grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr)!important;column-gap:8px}
+html:root body main #vec [data-group].one>button.rxone:is(#_#_#_#_,button){grid-column:2!important;width:auto!important;justify-self:end;margin:0!important;padding:0 10px}
+html:root body main #vec [data-group].one>.se:is(#_#_#_#_,div){grid-column:3;justify-self:start;margin:0;padding:0}
+html:root body main #vec [data-group].one>.adj:is(#_#_#_#_,div){display:flex!important;justify-content:center;gap:8px;margin:0 8px 8px}
+html:root body main #vec .adj>span:first-child{display:block;padding:8px 10px;min-width:0}
+html:root body main #vec [data-group].one :is(button.rxone,button.rxone *,.se,.se *,.adj,.adj *):is(#_#_#_#_,*){font-size:var(--fl)!important;font-weight:700;line-height:1.3}
+
+/* notes */
+.notebox{margin-top:8px}
+.notehead{display:flex;align-items:center;justify-content:space-between;min-height:34px;font-weight:700}
+html:root body .notehead button{min-height:32px;padding:0 12px;border:1.5px solid var(--acc);border-radius:8px;background:var(--card);color:var(--acc);font-weight:700}
+html:root body :is(#note,#noteFull){box-sizing:border-box;width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:inherit;line-height:1.4;font-size:max(16px,var(--fl))!important;resize:none}
+html:root body #note{box-sizing:border-box;padding:0 10px;border:6px solid var(--bg);outline:1.5px solid var(--line);outline-offset:-1px;height:calc(2.8em + 12px)!important;min-height:0!important}
+/* sync menu and prompts */
+#syncState{text-align:center;font-weight:700}
+#syncList,#idleList{margin:8px 0;padding-left:20px;text-align:left;max-height:34vh;overflow:auto}
+#syncList li,#idleList li{margin:4px 0}
+html:root body :is(#syncDlg,#idleDlg) .sbtn{display:block;width:100%;margin:10px 0 0;min-height:54px;padding:8px 12px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc);font-weight:700;font-size:var(--fl)!important}
+html:root body :is(#syncDlg,#idleDlg) .sbtn.solid{background:var(--acc);color:var(--on)}
+html:root body :is(#syncDlg,#idleDlg) .sbtn:disabled{opacity:.45}
+#idleDlg{width:min(94vw,560px);text-align:center}
+.verdiff{margin:6px 0 0;padding:8px;border:1.5px solid var(--line);border-radius:10px;text-align:left}
+</style>
+<style>
+html:root body #syncDlg #syncKey:is(#_#_,input){box-sizing:border-box;width:100%;min-height:54px;padding:8px 14px;border:2.5px solid var(--acc)!important;border-radius:10px;background:var(--card);color:var(--ink);font-size:max(18px,var(--fl))!important;text-align:left}
+html:root body #syncDlg #syncKey:is(#_#_,input):focus{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:2px}
+</style>
+<style>
+main .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+#verBar{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:10px;align-items:center;margin:6px 0 12px}
+html:root body #verBar button{min-height:44px;padding:0 18px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc);font-weight:700;white-space:nowrap;font-size:var(--fl)!important}
+html:root body #verBar #pSave{background:var(--acc);color:var(--on)}
+html:root body #verBar button:disabled{opacity:.4}
+#pStatus{margin:0;min-height:2.6em;display:flex;align-items:center;color:var(--mute);font-weight:700;line-height:1.3}
+#pStatus.warn{color:#c62828}
+@media (max-width:699px){#verBar{grid-template-columns:repeat(3,minmax(0,1fr))}#pStatus{grid-column:1/-1;justify-content:center}html:root body #verBar button{padding:0 4px;white-space:normal}}
+#ptabs .pt.unsaved>button:first-child::after{content:"●";position:absolute;left:5px;top:2px;color:#d32f2f}
+html:root body :is(#loadDlg,#idleDlg) .sbtn{display:block;width:100%;margin:10px 0 0;min-height:52px;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc);font-weight:700;font-size:var(--fl)!important}
+html:root body #idleDlg .sbtn.solid{background:var(--acc);color:var(--on)}
+#loadMsg{text-align:center}
+#orderDlg h3{text-align:left;margin:14px 0 0}
+/* binocular vector: the same compact card as a monocular one; headings sit on their numbers */
+html:root body main #vec [data-group="B"].one:is(#_#_#_#_,.one){width:calc(50% - 5px)!important;justify-self:center!important}
+@media (max-width:600px){html:root body main #vec [data-group="B"].one:is(#_#_#_#_,.one){width:100%!important}}
+html:root body main #vec .vcap{text-align:center;margin:4px 0 -4px}
+html:root body main #vec [data-group].one>button.rxone:is(#_#_#_#_,button),html:root body main #vec .adj>span:first-child{min-height:34px;padding-top:4px;padding-bottom:4px}
+</style>
+<style>
+.phwrap{display:block;position:relative}
+.phview{position:absolute;inset:0;display:none;align-items:center;gap:.6em;padding:0 12px;overflow:hidden;white-space:nowrap;pointer-events:none;color:var(--ink);font-size:var(--fl)!important}
+.phview span{font-size:inherit!important}
+.phwrap.show .phview{display:flex}
+html:root body .phwrap.show #ph{color:transparent!important;-webkit-text-fill-color:transparent}
+</style>
+<style>
+/* vector: no filled or outlined highlight behind the numbers */
+html:root body main #vec [data-group].one>button.rxone:is(#_#_#_#_,button):not(.bad),html:root body main #vec .adj>span:first-child:is(#_#_#_#_,span){background:transparent!important;border-color:transparent!important;box-shadow:none!important;cursor:pointer}
+html:root body main #mon{position:relative;column-gap:52px}
+html:root body main #mon>#swapV:is(#_#_#_#_,button){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:0;margin:0;padding:0;border:2px solid var(--acc);border-radius:50%;background:var(--card);color:var(--acc);font-size:22px!important}
+html:root body main #mon>#swapV:is(#_#_#_#_,button):disabled{opacity:.4}
+@media (max-width:600px){html:root body main #mon{row-gap:52px}}
+</style>
+<style>
+.chg{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin:-4px 0 -4px 6px;border-radius:50%;background:#d32f2f;vertical-align:middle;cursor:pointer;flex:none}
+.chg::after{content:"!";color:#fff;font:700 13px/1 system-ui,sans-serif}
+.chg.corner{position:absolute;left:2px;top:2px;margin:0;z-index:3}
+html:root body #ptabs .pt>.del{display:none!important}
+html:root body #ptabs .pt>.arch{top:-10px;bottom:auto;right:-8px;left:auto;font-size:20px!important;font-weight:700;line-height:1}
+html:root body main #mon>.monmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:6px}
+html:root body main #mon>.monmid>button:is(#_#_#_#_,button){position:static;transform:none;display:flex;align-items:center;justify-content:center;width:42px;height:36px;min-height:0;margin:0;padding:0;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc);font-weight:700;font-size:15px!important}
+html:root body main #mon>.monmid>#swapV:is(#_#_#_#_,button){font-size:22px!important}
+@media (max-width:600px){html:root body main #mon{row-gap:52px}html:root body main #mon>.monmid{flex-direction:row}}
+</style>
+<style>
+.panel>.tri:has(#oR){display:none!important}
+html:root body main #curBtn{display:none}
+#sum{display:flex;flex-direction:column;gap:10px}
+html:root body #sum .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;margin:0}
+.sh{padding:6px;border-radius:10px;text-align:center;font-weight:700;color:var(--hdink)}
+.sh.r{background:var(--rhd)}.sh.l{background:var(--lhd)}.sh.a{background:var(--ink);color:var(--card)}
+.sumrow{padding:6px;margin:0 -6px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.sumrow:active{background:var(--bg)}
+.sumt{display:flex;align-items:center;margin:0 4px 6px;font-weight:700;color:var(--acc)}
+.sumt::after{content:"›";margin-left:auto;font-size:22px;line-height:1}
+.sc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:6px;min-width:0;min-height:52px;padding:4px;border-radius:8px;background:var(--bg);font-weight:700;text-align:center}
+.sc>.v{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:6px}
+/* vector window */
+html:root body main #vecDlg{width:min(96vw,900px);max-width:96vw}
+#useSeg{margin-bottom:10px}
+html:root body #vecDlg .pctpanel{position:static;display:block!important;margin:12px 0 0;padding:4px!important;border:1.5px solid var(--line);box-shadow:none}
+html:root body #vecDlg .pctpanel>.barx{display:none}
+html:root body #note{height:calc(5.6em + 12px)!important}
+html:root body :is(#rxDlg) [data-rx][aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+:is(#copyDlg,#rxDlg) .copyopt{margin-top:14px}
+#rxDlg{width:min(94vw,680px);text-align:center}
+html:root body #rxDlg #rxKey{margin-top:14px}
+</style>
+<style>
+html:root body main #lensBtn{display:none}
+#lensSeg{display:inline-flex;margin-left:10px;border:1.5px solid var(--acc);border-radius:10px;overflow:hidden;letter-spacing:normal;text-transform:none}
+html:root body #lensSeg button{min-height:36px;margin:0;padding:0 12px;border:0;border-radius:0;background:var(--card);color:var(--acc);font-weight:700;white-space:nowrap}
+html:root body #lensSeg button[aria-pressed="true"]{background:var(--acc);color:var(--on)}
+@media (max-width:699px){.colB>h2{flex-wrap:wrap;gap:6px}html:root body #lensSeg button{padding:0 8px}}
+.ln{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:5px;width:100%}
+.ln>b{color:var(--mute);min-width:2.6em;text-align:right}
+/* vector window: look at either tab without choosing it */
+html:root body main #vecDlg[data-view="bin"] #vec>#bin:is(#_#_#_#_,div),html:root body main #vecDlg[data-view="mon"] #vec>#mon:is(#_#_#_#_,div){display:grid!important;visibility:visible!important}
+html:root body main #vecDlg[data-view="bin"] #vec>#mon:is(#_#_#_#_,div),html:root body main #vecDlg[data-view="mon"] #vec>#bin:is(#_#_#_#_,div){visibility:hidden!important}
+@media (max-width:699px){html:root body main #vecDlg[data-view="bin"] #vec>#mon:is(#_#_#_#_,div),html:root body main #vecDlg[data-view="mon"] #vec>#bin:is(#_#_#_#_,div){display:none!important}}
+html:root body main #vecDlg[data-view="mon"] #mon button:is(#_#_#_#_,button){opacity:1!important;pointer-events:auto!important}
+#vecChosen,#rxChosen{margin:0 0 10px;padding:8px;border-radius:10px;background:var(--bg);text-align:center;font-weight:700}
+html:root body input[type="checkbox"]:is(.pickbox,[data-prx],[data-chart]){appearance:auto;-webkit-appearance:checkbox;width:24px!important;height:24px!important;min-height:0;margin:0;padding:0;accent-color:var(--acc);cursor:pointer;flex:none}
+html:root body main #vec [data-group].one>.pickbox:is(#_#_#_#_,input){grid-column:1!important;justify-self:end}
+html:root body main #vec [data-group].one>.forfull:is(#_#_#_#_,input){grid-row:3}
+html:root body main #vec [data-group].one>.foradj:is(#_#_#_#_,input){grid-row:5;margin-bottom:8px}
+html:root body main #vec [data-group].one>.adj:is(#_#_#_#_,div){grid-column:2/-1!important;justify-content:flex-start}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer;font-size:var(--fl)!important}
+.chartpick{display:flex;justify-content:center;gap:28px;margin:4px 0}
+.copyopt>.pick{border:2px solid var(--acc);border-radius:10px}
+html:root body #vecDlg #sliderToggle{display:block;width:100%;min-height:44px;margin-top:12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--card);color:var(--acc);font-weight:700}
+</style>
+<style>
+/* ---------- sizing fixes ---------- */
+body{display:flow-root}
+@media (max-width:599px){
+  html:root body #ptabs#ptabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #ptabs#ptabs>.pt{grid-column:span 2}
+  html:root body #ptabs#ptabs>#ptOpen{min-width:0}
+  html:root body #ptabs#ptabs>#textBig{padding:0 2px;white-space:normal;line-height:1.1}
+}
+@media (max-width:359px){html:root body .one>button.rxone{white-space:normal!important}}
+/* phones: use the full screen width. Text size is unchanged */
+@media (max-width:699px){
+  html:root body main{width:calc(100% / var(--k));margin-left:calc((100% - 100% / var(--k)) / 2)}
+  html:root:root body dialog:is(#_#_#_,dialog):not(#pad):not(#askClear):not(#idleDlg){box-sizing:border-box;width:calc(96vw / var(--k))!important;max-width:calc(96vw / var(--k))!important;max-height:calc(96dvh / var(--k))}
+}
+/* one size for every window; only the number pad keeps its own */
+html:root:root body dialog:is(#_#_#_#_#_#_,dialog):not(#pad):not(#idleDlg):not(#askClear){box-sizing:border-box;width:calc(min(83.45vw,795.3px) / .75)!important;max-width:calc(min(83.45vw,795.3px) / .75)!important;height:calc(100.8dvh / .75)!important;max-height:calc(100.8dvh / .75)!important}
+@media (max-width:699px){html:root:root body dialog:is(#_#_#_#_#_#_,dialog):not(#pad):not(#idleDlg):not(#askClear){width:calc(96vw / var(--k))!important;max-width:calc(96vw / var(--k))!important}}
+/* contents sit in the middle of each window; "safe" keeps long ones starting at the top so they can scroll */
+/* brown lines mark the top and bottom of the area that holds items */
+.zline{display:block;flex:none;clear:both;align-self:stretch;height:0}
+.zline.za{margin:0 8px 28px}.zline.zb{margin:28px 8px 0}
+dialog#askClear[open]{justify-content:center}
+/* question boxes: number-pad width, only as tall as needed, short buttons side by side */
+html:root:root body dialog:is(#_#_#_#_#_#_,#idleDlg,#askClear){box-sizing:border-box;width:calc(clamp(300.3px,57.75vw,96vw) / .75)!important;max-width:calc(96vw / var(--k))!important;height:fit-content!important;max-height:calc(96dvh / var(--k))!important}
+html:root:root body :is(#_#_,#idleBtns,#askClear .askrow){display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+html:root:root body :is(#_#_#_,#idleBtns>button,#askClear .askrow>button){flex:0 0 auto!important;display:inline-block!important;width:auto!important;min-width:calc(90px / var(--k));margin:0!important;padding:0 18px}
+</style>
 </head>
 <body>
 <main>
@@ -1226,14 +1460,13 @@ html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:
 <h1>RX calculator</h1>
 <div class="top">
   <div><label for="nm">Name</label><input id="nm" autocomplete="off" placeholder="Patient name"></div>
+  <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
   <div><label for="ageBtn">Age</label><button type="button" id="ageBtn" aria-haspopup="dialog"><b id="ageVal">30</b><span id="ageInfo"></span></button><input id="age" type="hidden" value="30" data-padtitle="Age (years)"></div>
   <div><label for="genBtn">Gender</label><button type="button" id="genBtn">Select</button></div>
-  <div><label for="ph">WhatsApp number</label><input id="ph" inputmode="tel" autocomplete="off" placeholder="+60 12 345 6789"></div>
-  <button type="button" id="stampBtn" aria-live="polite">Date stamp</button>
-  <button type="button" id="photoBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg> <span id="photoN">Photos</span></button>
 </div>
+<div id="verBar"><button type="button" id="pSave">Save</button><button type="button" id="pLoad" aria-haspopup="dialog">Load</button><button type="button" id="pDrop">Delete all changes</button><p id="pStatus" role="status"></p></div>
 <div class="colB">
-<h2>Final prescription<button type="button" id="finalEye" aria-pressed="false">Hide</button></h2>
+<h2>Summary<span id="lensSeg" role="group" aria-label="Which lens to show"><button type="button" data-show="spec">Spec</button><button type="button" data-show="cl">CL</button><button type="button" data-show="both">Spec + CL</button></span><button type="button" id="finalEye" aria-pressed="false">Hide</button></h2>
 <div id="sharp">Sharper Vision Starts Here</div>
 <div class="pctpanel">
 <div class="pctbar">
@@ -1254,21 +1487,23 @@ html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:
   <section class="card out eye-l"><h3>Left</h3><div id="oL"></div></section>
   <section class="card out eye-r"><h3>Right</h3><div id="oR"></div></section>
 </div>
-<div class="fitrow"><div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div><button type="button" class="addf fitpanel" data-fitopen="new" aria-label="Final fitting details" title="Final fitting details"><b>Fitting details</b><svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="12" height="11" rx="4"/><rect x="18" y="4" width="12" height="11" rx="4"/><path d="M14 8q2-2 4 0"/><circle cx="8" cy="9.5" r="1.4" fill="currentColor"/><circle cx="24" cy="9.5" r="1.4" fill="currentColor"/><path d="M2 20h28v6H2zM7 20v3M12 20v3M17 20v3M22 20v3M27 20v3"/></svg></button></div>
+<div class="fitrow"><div class="addf" aria-live="polite"><b>Add</b><div id="oA"></div></div><button type="button" class="addf fitpanel" data-fitopen="new" aria-label="Final fitting details" title="Final fitting details"><b>Fitting details</b><svg viewBox="0 0 32 28" width="30" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="12" height="11" rx="4"/><rect x="18" y="4" width="12" height="11" rx="4"/><path d="M14 8q2-2 4 0"/><circle cx="8" cy="9.5" r="1.4" fill="currentColor"/><circle cx="24" cy="9.5" r="1.4" fill="currentColor"/><path d="M2 20h28v6H2zM7 20v3M12 20v3M17 20v3M22 20v3M27 20v3"/></svg></button><button type="button" class="addf fitpanel" id="orderBtn" aria-haspopup="dialog"><b>Order details</b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></button></div>
+<div class="notebox"><div class="notehead"><label for="note">Notes</label><button type="button" id="noteBig" aria-haspopup="dialog">Open larger</button></div><textarea id="note" rows="2" data-nopad placeholder="Type a note about this customer"></textarea></div>
 </div>
 </div>
 <div class="colA">
-<h2>Current prescription</h2>
+<h2>Extra</h2>
 <div class="curbar">
   <button id="curBtn" type="button">Current Rx</button>
   <button id="lensBtn" type="button" aria-pressed="false" aria-label="Glasses Rx (tap for contact lens)" title="Glasses Rx (tap for contact lens)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="3.6"/><circle cx="17.5" cy="14" r="3.6"/><path d="M10.1 13.2c1.2-.8 2.6-.8 3.8 0"/><path d="M3 14.2 4.6 7M21 14.2 19.4 7"/></svg><span>Spec</span></button>
   <button id="pcBtn" type="button" aria-label="PC keyboard entry" title="PC keyboard entry"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
   <button id="setBtn" type="button" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-  <button id="syncTop" type="button" aria-haspopup="dialog">Sync Menu</button>
+  
   <button id="clear" type="button" aria-label="Reset Rx" title="Reset Rx"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button>
 </div>
 
-<h2>Vector</h2>
+<dialog id="vecDlg" aria-labelledby="vecT"><button type="button" id="vecX" aria-label="Close">✕</button><h2 id="vecT">Vector Rx</h2>
+<p id="vecChosen" role="status"></p>
 <div class="tabs">
   <button id="bBin" aria-pressed="true">Binocular vector</button>
   <button id="bMon" aria-pressed="false">Monocular vector</button>
@@ -1279,11 +1514,14 @@ html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:
 <div id="mon" class="two" hidden>
   <section class="card eye-l" data-group="VL"><h3>Left</h3></section>
   <section class="card eye-r" data-group="VR"><h3>Right</h3></section>
+  <div class="monmid"><button type="button" data-copyto="L" aria-label="Copy Right vector to Left"></button><button type="button" id="swapV" aria-label="Swap Left and Right vectors" title="Swap Left / Right">⇄</button><button type="button" data-copyto="R" aria-label="Copy Left vector to Right"></button></div>
 </div>
 </div>
 <div class="addbar"><label for="addV">Add (D)</label><div class="in"><input id="addV" data-kind="d" placeholder="0.00" autocomplete="off" inputmode="text"></div><div id="addNote" class="sub" aria-live="polite"></div></div>
 </div>
-<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="anBtn">Analyzer</button><button id="copy">Copy to both eyes</button><button id="swapV">⇄ Swap Left / Right</button></div>
+<button type="button" id="sliderToggle" aria-expanded="false">Show sliders</button><div id="vecSliders" hidden></div>
+</dialog>
+<div class="vbar"><button id="dialBtn">Fan Chart</button><button id="duoBtn">Duochrome</button><button id="quickBtn">Quick chart</button><button id="anBtn">Analyzer</button><button id="copy" hidden>Copy to both eyes</button></div>
 
 </div>
 <dialog id="pcDlg" aria-labelledby="pcT"><button type="button" id="pcX" aria-label="Close">✕</button><h2 id="pcT">PC entry</h2><div id="pcBody"></div><div id="pcTools"><button type="button" id="pcUndo">Undo</button><button type="button" id="pcRedo">Redo</button><button type="button" id="pcZero">0.00 all</button><button type="button" id="pcWipe">Clear all</button><button type="button" id="pcBig" aria-pressed="false">Text ×1.5</button></div></dialog>
@@ -1333,7 +1571,7 @@ html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:
 <dialog id="manRx" aria-labelledby="manT">
   <button type="button" id="manX" aria-label="Close">✕</button>
   <h2 id="manT">Manual prescription</h2>
-<button type="button" id="manCopy" aria-haspopup="dialog">Copy</button>
+<button type="button" id="manCopy" aria-haspopup="dialog">Copy from…</button>
 <div class="panel">
 <div class="two eq">
   <section class="card eye-l" data-group="ML"><h3>Left</h3></section>
@@ -1345,24 +1583,27 @@ html:root body #syncDlg #syncKeyOk{min-height:52px;background:var(--acc);border:
 </dialog>
 </main>
 <dialog id="copyDlg" aria-labelledby="copyT"><h2 id="copyT">Copy into Manual Rx</h2>
-<button type="button" data-copy="current"><b>Copy current</b><small></small></button>
-<button type="button" data-copy="calc"><b>Copy recommended</b><small></small></button>
-<button type="button" data-copy="full"><b>Copy full</b><small></small></button>
+<div class="copyopt"><button type="button" data-copy="current">Copy current</button><div class="tri"></div></div>
+<div class="copyopt"><button type="button" data-copy="calc">Copy recommended</button><div class="tri"></div></div>
+<div class="copyopt"><button type="button" data-copy="full">Copy full</button><div class="tri"></div></div>
 <button type="button" id="copyNo">Cancel</button></dialog>
+<dialog id="orderDlg" aria-labelledby="orderT"><button type="button" id="orderX" aria-label="Close">✕</button><h2 id="orderT">Order details</h2>
+<div class="odgrid"><label for="od_frame">Frame sold</label><textarea id="od_frame" data-order="frame" data-nopad rows="2"></textarea><label for="od_lens">Lens sold</label><textarea id="od_lens" data-order="lens" data-nopad rows="2"></textarea><label for="od_cl">Contact lens sold</label><textarea id="od_cl" data-order="cl" data-nopad rows="2"></textarea><label for="od_purpose">Purpose of the new prescription</label><textarea id="od_purpose" data-order="purpose" data-nopad rows="2"></textarea><label for="od_talk">What was discussed with the customer</label><textarea id="od_talk" data-order="talk" data-nopad rows="4"></textarea><label for="od_other">Anything else</label><textarea id="od_other" data-order="other" data-nopad rows="3"></textarea></div>
+<button type="button" id="photoBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg> <span>Photos</span> <span id="photoN"></span></button></dialog>
+<dialog id="noteDlg" aria-labelledby="noteT"><button type="button" id="noteX" aria-label="Close">✕</button><h2 id="noteT">Notes</h2><textarea id="noteFull" rows="14" data-nopad></textarea></dialog>
+<dialog id="rxDlg" aria-labelledby="rxT"><button type="button" id="rxX" aria-label="Close">✕</button><h2 id="rxT">Prescribed Rx</h2>
+<p id="rxChosen" role="status"></p>
+<div class="copyopt"><label class="pick"><input type="checkbox" data-prx="calc"> Use Adjusted</label><div class="tri"></div></div><div class="copyopt"><label class="pick"><input type="checkbox" data-prx="full"> Use Final (full)</label><div class="tri"></div></div><div class="copyopt"><label class="pick"><input type="checkbox" data-prx="manual"> Use Manual Rx</label><div class="tri"></div></div><button type="button" id="rxKey">Key in Manual Rx</button></dialog>
 <dialog id="photoDlg" aria-labelledby="photoT"><button type="button" id="photoX" aria-label="Close">✕</button><h2 id="photoT">Photos</h2>
-<div class="photoadd"><button type="button" id="photoTake">Take photo</button><button type="button" id="photoPick">Choose from library</button></div>
+<div class="photoadd"><button type="button" id="photoTake">Take photo</button><button type="button" id="photoPick">Choose from library</button><button type="button" id="photoPaste">Paste photo</button></div>
 <p id="photoMsg" role="status"></p><div id="photoGrid"></div>
 <div id="photoView" hidden><button type="button" id="photoShrink" aria-label="Back to thumbnails"><img id="photoBig" alt="Patient photo, full size"></button><p>Tap the photo to make it small again</p></div>
 <input type="file" id="photoCam" accept="image/*" capture="environment" hidden><input type="file" id="photoLib" accept="image/*" multiple hidden></dialog>
-<dialog id="syncDlg" aria-labelledby="syncT"><button type="button" id="syncX" aria-label="Close">✕</button><h2 id="syncT">Sync Menu</h2>
-<div id="syncPass" hidden><label for="syncKey">Enter the sync password to continue</label><input id="syncKey" type="password" autocomplete="off" autocapitalize="off" data-nopad><button type="button" id="syncKeyOk">Continue</button></div>
-<div id="syncMain" hidden>
-<h3>This customer: <span id="syncWho"></span></h3>
-<div class="syncbox"><button type="button" id="syncLoadOne">Load this customer<small></small></button><button type="button" id="syncSaveOne">Save this customer<small></small></button></div>
-<h3>All customers</h3>
-<div class="syncbox"><button type="button" id="syncLoad">Load all customers<small id="syncInfo"></small></button><button type="button" id="syncSave">Save all customers<small id="syncMine"></small></button></div>
-</div>
+<dialog id="syncDlg" aria-labelledby="syncT"><button type="button" id="syncX" aria-label="Close">✕</button><h2 id="syncT">Sync password</h2>
+<div id="syncPass"><label for="syncKey">Enter the sync password to continue</label><input id="syncKey" type="password" autocomplete="off" autocapitalize="off" data-nopad><button type="button" id="syncKeyOk">Continue</button></div>
 <p id="syncMsg" role="status"></p></dialog>
+<dialog id="loadDlg" aria-labelledby="loadT"><button type="button" id="loadX" aria-label="Close">✕</button><h2 id="loadT">Saved versions</h2><p id="loadMsg" role="status"></p><div id="loadList"></div></dialog>
+<dialog id="idleDlg" aria-labelledby="idleT"><h2 id="idleT"></h2><ul id="idleList"></ul><div id="idleBtns"></div></dialog>
 <dialog id="custDlg" aria-labelledby="custName"><h2 id="custName"></h2><p id="custInfo"></p><img id="custImg" alt="" hidden><p id="custQ">Continue with this customer?</p><div class="custbtns"><button type="button" id="custNo">No</button><button type="button" id="custYes">Yes, continue</button></div></dialog>
 <dialog id="ptDlg" aria-labelledby="ptT"><button type="button" id="ptX" aria-label="Close">✕</button><h2 id="ptT">Patients</h2><input id="ptFind" type="search" placeholder="Search name or number" aria-label="Search patients" autocomplete="off"><div id="ptList"></div><div id="ptMonths" role="group" aria-label="Month"></div><p id="ptMsg" role="status"></p><input id="ptFile" type="file" accept=".json,application/json" hidden></dialog>
 <dialog id="setDlg" aria-labelledby="setT"><button type="button" id="setX" aria-label="Close">✕</button><h2 id="setT">Settings</h2><div id="settings" class="settings"><div class="row">
@@ -1392,6 +1633,7 @@ document.querySelectorAll('[data-group]').forEach(box=>{
   });
   if(/^[BV]/.test(g))['s','c','a'].forEach(k=>$(g+k).parentNode.insertAdjacentHTML('beforeend',`<span class="ap" id="ap${g}${k}" title="Adjustment Rx">${k==='a'?'0':'0.00'}</span>`));
   box.insertAdjacentHTML('beforeend',`<div class="se" id="se${g}"></div>`);
+  if(/^(B|VL|VR)$/.test(g))box.insertAdjacentHTML('beforeend',`<div class="vcap full">Full delta</div><div class="vcap adjc">Adjusted delta</div><div class="adj" id="adj${g}"><span>0.00 / 0.00 × 0</span><span>SE 0.00</span></div>`);
 });
 
 // ---- Quick chart: current Rx plus each cross cyl power (sph -P/2, cyl +P), so the SE is held unless it is adjusted
@@ -1469,7 +1711,7 @@ $('quick').addEventListener('click',e=>{
   if(!r.matches('input[type=radio]'))return;
   const k=qMono?r.closest('.qeye').dataset.eye:'B';
   qSel[k]=Number(r.dataset.p);
-  if(qSend(k))mode(qMono);
+  qSend(k);
 });
 const q15=a=>(Math.round(a/15)*15)%180||180;
 let qFor='';
@@ -1624,6 +1866,7 @@ function compromise(vs,vc,lim){
   }
   return{s:ss*tS/1000,c:sc*tC/1000,full:remS===0&&remC===0};
 }
+let adjOver={}; // Adjusted delta typed by hand, per vector box: {s,c,a,key}
 let farManual=null,addManual=null,farMax=0,addMax=0;
 const used={L:'calc',R:'calc',A:'calc'}; // which Rx is marked as used in each Final box
 const plusCyl=r=>r.err||!(r.c<0)?r:{...r,s:r.s+r.c,c:-r.c,a:(r.a+90)%180||180};
@@ -1641,6 +1884,7 @@ const penBtn=k=>`<button type="button" class="manedit" data-edit="${k}" aria-lab
 // Eye button: shows or hides the adjustment Rx in the vector boxes
 let showAp=false;
 const eyeBtn=()=>`<button type="button" class="eyebtn" data-apview aria-pressed="${showAp}" aria-label="${showAp?'Hide':'Show'} adjustment Rx" title="${showAp?'Hide':'Show'} adjustment Rx"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${showAp?'':'<path d="M4 4l16 16"/>'}</svg></button>`;
+const gearBtn=(which,name)=>`<button type="button" class="eyebtn gearbtn" data-gear="${which}" aria-label="${name} slider" title="${name} slider"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.3 2h3.4l.5 3 1.7.7 2.5-1.8 2.4 2.4-1.8 2.5.7 1.7 3 .5v3.4l-3 .5-.7 1.7 1.8 2.5-2.4 2.4-2.5-1.8-1.7.7-.5 3h-3.4l-.5-3-1.7-.7-2.5 1.8-2.4-2.4 1.8-2.5-.7-1.7-3-.5v-3.4l3-.5.7-1.7-1.8-2.5 2.4-2.4 2.5 1.8 1.7-.7z"/></svg></button>`;
 // Manual Rx row: shows what was typed in the Manual prescription window; tapping it opens that window
 function manRow(eye){
   const r=read('M'+eye),blank=['s','c','a'].every(k=>!$('M'+eye+k).value.trim());
@@ -1678,13 +1922,23 @@ function calc(){
   addMax=isFinite(vvN)?Math.abs(vvN):0;
   const recDA=Math.min(addMax,Math.max(2*lim,0.25)),DA=setBar($('pctA'),$('pctValA'),$('pctRecA'),$('pctAutoA'),addMax,recDA,addManual);
   const pctA=addMax?DA/addMax*100:100;
+  const adjKey=g=>['s','c','a'].map(k=>$(g+k).value.trim()).join('|')+'|'+farManual;
   ['B','VL','VR'].forEach(g=>{
-    const a=plusCyl(read(g)),has=!a.err&&(a.s||a.c),z=has?Math.abs(a.s)+0.48*Math.abs(a.c):0,r=has?compromise(a.s,a.c,pct>=100?Infinity:z*pct/100):null;
+    const a=plusCyl(read(g)),has=!a.err&&(a.s||a.c),z=has?Math.abs(a.s)+0.48*Math.abs(a.c):0;
+    let r=has?compromise(a.s,a.c,pct>=100?Infinity:z*pct/100):null;
     if(r&&!plusForm()&&r.c){r.s+=r.c;r.c=-r.c;a.a=(a.a+90)%180||180}
+    const own=adjOver[g]?.key===adjKey(g)?adjOver[g]:null;
+    if(own){r={s:own.s,c:own.c};a.a=own.a;a.err=false}
     const sE=$('ap'+g+'s'),cE=$('ap'+g+'c'),aE=$('ap'+g+'a');
     sE.textContent=r?sign(r.s):'0.00';sE.classList.toggle('neg',!!r&&r.s<0);
     cE.textContent=r?sign(r.c):'0.00';cE.classList.toggle('neg',!!r&&r.c<0);
     aE.textContent=r&&r.c?String(a.a):'0';
+    const adj=$('adj'+g);
+    if(adj){
+      const txt=a.err?'—':r?`${sign(r.s)} / ${sign(r.c)} × ${r.c?a.a:0}`:'0.00 / 0.00 × 0';
+      adj.firstElementChild.innerHTML=txt.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
+      adj.lastElementChild.innerHTML=a.err?'SE —':seText(r?r.s+r.c/2:0);
+    }
   });
   const seSum={};
   ['L','R'].forEach(eye=>{
@@ -1692,18 +1946,19 @@ function calc(){
     const err=(base&&base.err)||(add&&add.err);
     if(err){
       const dash=(w,label,extra='')=>`<div class="${useCls(eye,w)}" data-use="${eye}:${w}"><div class="sub">${label}${extra}</div><div class="cur rec"><span>—</span> <span class="inse">SE —</span></div></div>`;
-      out.innerHTML=dash('current','Current')+dash('calc',farManual===null?'Recommended':'Adjusted',eyeBtn())+manRow(eye)+dash('full','Final (full)');
+      out.innerHTML=dash('current','Current')+dash('calc',farManual===null?'Recommended':'Adjusted',gearBtn('F','Far'))+manRow(eye)+dash('full','Final (full)');
       return;
     }
     const v={M:base.M,J0:base.J0,J45:base.J45};
     if(add){v.M+=add.M;v.J0+=add.J0;v.J45+=add.J45}
     const sz=Math.abs(add.s)+0.48*Math.abs(add.c),rec=compromise(add.s,add.c,pct>=100?Infinity:sz*pct/100),t=2*add.a*Math.PI/180;
-    const vr={M:base.M+rec.s+rec.c/2,J0:base.J0-(rec.c/2)*Math.cos(t),J45:base.J45-(rec.c/2)*Math.sin(t)};
+    const vg=mono?'V'+eye:'B',own=adjOver[vg]?.key===['s','c','a'].map(k=>$(vg+k).value.trim()).join('|')+'|'+farManual?adjOver[vg]:null,u=own?2*own.a*Math.PI/180:t,p=own||rec;
+    const vr={M:base.M+p.s+p.c/2,J0:base.J0-(p.c/2)*Math.cos(u),J45:base.J45-(p.c/2)*Math.sin(u)};
     const none=!add.s&&!add.c;toRx(base);seSum[eye]={c:lastSE};toRx(vr,true,eye);seSum[eye].r=lastSE;toRx(v,true,eye);seSum[eye].f=lastSE;
     
     const red=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
     out.innerHTML=`<div class="${useCls(eye,'current')}" data-use="${eye}:current"><div class="sub">Current</div><div class="cur rec"><span>${red(toRx(base))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
-      <div class="${useCls(eye,'calc')}" data-use="${eye}:calc"><div class="sub">${farManual===null?'Recommended':'Adjusted'}${eyeBtn()}</div><div class="cur rec"><span>${red(toRx(vr,true,eye))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
+      <div class="${useCls(eye,'calc')}" data-use="${eye}:calc"><div class="sub">${farManual===null&&!own?'Recommended':'Adjusted'}${gearBtn('F','Far')}</div><div class="cur rec"><span>${red(toRx(vr,true,eye))}</span> <span class="inse">${seText(lastSE)}</span></div></div>
       ${manRow(eye)}
       <div class="${useCls(eye,'full')}" data-use="${eye}:full"><div class="sub">Final (full)</div><div class="cur rec"><span>${red(toRx(v,true,eye))}</span> <span class="inse">${seText(lastSE)}</span></div></div>`;
   });
@@ -1757,7 +2012,7 @@ function updateAdd(se,label,pct){
   const take=k=>k==='f'?vv:vv*pct/100; // Final = all of the vector Add; otherwise the Add slider's percentage
   const rec=k=>Math.max(0,c+take(k));
   out.innerHTML=`<div class="${useCls('A','current')}" data-use="A:current"><div class="sub">Current</div><div class="cur rec"><span>${fmt(c)}</span></div></div>
-    <div class="${useCls('A','calc')}" data-use="A:calc"><div class="sub">${label}</div><div class="cur rec"><span>${fmt(rec('r'))}</span></div></div>
+    <div class="${useCls('A','calc')}" data-use="A:calc"><div class="sub">${label}</div><div class="cur rec addgear"><span>${fmt(rec('r'))}</span>${gearBtn('A','Add')}</div></div>
     <div class="${useCls('A','manual')} manual" data-use="A:manual"><div class="sub"><span class="lbl">Manual Rx</span></div><div class="cur manbtn">${$('addM').value.trim()?`<span>${fmt(n('addM'))}</span>`:'<span class="mute">Tap to enter</span>'}${penBtn('A')}</div></div>
     <div class="${useCls('A','full')}" data-use="A:full"><div class="sub">Final (full)</div><div class="cur rec"><span>${fmt(rec('f'))}</span></div></div>
 `;
@@ -1791,7 +2046,7 @@ $('setX').onclick=()=>toggleSettings(false);
 let locked=false;
 $('lock').onclick=()=>{
   locked=!locked;
-  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','setBtn','closeInfo','curX','curBtn','manX','quickX','duoX','pcX'].includes(el.id)&&el.id!=='finalEye'&&!el.classList.contains('outside'))el.disabled=locked});
+  document.querySelectorAll('input,button,select').forEach(el=>{if(!['lock','setBtn','closeInfo','curX','curBtn','vecX','rxX','manX','quickX','duoX','pcX'].includes(el.id)&&el.id!=='finalEye'&&!el.classList.contains('outside'))el.disabled=locked});
   drawSets();
   $('lock').textContent=locked?'Unlock':'Lock';
 };
@@ -1846,7 +2101,6 @@ function wake(d){if(!d.on){d.on=true;syncMode(d)}}
 // Using a dial switches the page to the matching mode so its values are visible
 function syncMode(d){
   const want=d.g!=='B';
-  if((!$('mon').hidden)!==want)mode(want);
 }
 // The highlight sits at the exact axis, even between lines
 function draw(d){
@@ -1979,6 +2233,8 @@ const openManual=k=>{
   $('manT').textContent=`Manual ${k==='A'?'Add':(k==='L'?'Left':'Right')+' prescription'}`;
   $('manRx').showModal();const f=k==='A'?'addM':(k==='L'?'MLs':'MRs');setTimeout(()=>$(f).focus(),0)};
 document.addEventListener('click',e=>{
+  const gear=e.target.closest('[data-gear]');
+  if(gear){toggleBar(gear);return}
   if(e.target.closest('[data-apview]')){showAp=!showAp;document.body.classList.toggle('showap',showAp);calc();return}
   const ed=e.target.closest('[data-edit]');
   if(ed){openManual(ed.dataset.edit);return}
@@ -2106,7 +2362,7 @@ $('anDlg').addEventListener('change',e=>{
   drawAnalyzer();
 });
 const padNumeric=el=>!!el&&el.tagName==='INPUT'&&(el.type==='text')&&el.id!=='nm'&&el.id!=='ph'&&!el.dataset.nopad;
-const padAxis=el=>el.dataset.kind==='a'||/^(?:[LRB]|V[LR]|M[LR]|an[LR]|nw[LR])a$/.test(el.id);
+const padAxis=el=>el.dataset.kind==='a'||/^(?:[LRB]|V[LR]|X(?:B|VL|VR)|M[LR]|an[LR]|nw[LR])a$/.test(el.id);
 const padUnsigned=el=>padAxis(el)||/^fc/.test(el.id);
 function markNumeric(){
   document.querySelectorAll('input').forEach(el=>{
@@ -2121,7 +2377,7 @@ let padHist=[],padPos=0; // every change since the pad opened: Undo and Redo wal
 const padNum=s=>{const v=Number(String(s).trim().replace(',','.').replace('−','-'));return isFinite(v)?v:0};
 const padFmtV=(v,axis)=>axis?String(v):(v===0?'0.00':(v<0?'-':'')+Math.abs(v).toFixed(2));
 // Sph, Cyl and Axis that belong together: the pad edits all three
-const TRIO=/^(?:[LRB]|V[LR]|M[LR]|S[23][LR]|(?:an|nw)[LR]|m(?:\d|q)[LR])[sca]$/;
+const TRIO=/^(?:[LRB]|V[LR]|X(?:B|VL|VR)|M[LR]|S[23][LR]|(?:an|nw)[LR]|m(?:\d|q)[LR])[sca]$/;
 const PART={s:'Sph',c:'Cyl',a:'Axis'};
 const trioOf=el=>TRIO.test(el.id)?['s','c','a'].map(k=>$(el.id.slice(0,-1)+k)):[el];
 let padOrigs={},padCleans={}; // per box: the value when the pad opened, and an imported value to leave untouched
@@ -2281,7 +2537,7 @@ document.querySelectorAll('dialog').forEach(d=>{
   d.appendChild(box);
   let down=false;
   d.addEventListener('pointerdown',e=>{down=e.target===d});
-  d.addEventListener('click',e=>{if(e.target===d&&down)d.close();down=false});
+  d.addEventListener('click',e=>{if(e.target===d&&down)dismiss(d);down=false});
   // iPad Safari does not reliably send a click for a tap on the dimmed area, so touch is handled directly.
   // A tap (not a swipe) that starts and ends outside closes; preventDefault stops it also pressing what is underneath
   let tap=null;
@@ -2289,7 +2545,7 @@ document.querySelectorAll('dialog').forEach(d=>{
   d.addEventListener('touchcancel',()=>{tap=null});
   d.addEventListener('touchend',e=>{
     const t=e.changedTouches[0];
-    if(tap&&Math.hypot(t.clientX-tap.x,t.clientY-tap.y)<12){e.preventDefault();d.close()}
+    if(tap&&Math.hypot(t.clientX-tap.x,t.clientY-tap.y)<12){e.preventDefault();dismiss(d)}
     tap=null;
   });
 });
@@ -2315,7 +2571,7 @@ document.querySelectorAll('dialog:not(#pad)').forEach(d=>{
   d.addEventListener('close',()=>{x=y=0;from=null;put()});
 });
 // Close has its own footer under the scrolling contents (not sticky: iPad Safari misplaces sticky items in a scaled window)
-['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX','pcX','setX','fitDlgX','photoX','syncX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
+['closeInfo','curX','manX','duoX','quickX','anX','ptX','padX','pcX','setX','fitDlgX','photoX','syncX','orderX','noteX','loadX','vecX','rxX'].forEach(i=>{const b=$(i);b.textContent='Close';const dlg=b.closest('dialog');const f=document.createElement('div');f.className='dlgfoot';f.appendChild(b);dlg.appendChild(f)});
 const num=el=>Number(el.value.trim().replace(',','.').replace('−','-'));
 const dioptre=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(Math.abs(v*4-Math.round(v*4))>1e-9?3:2);
 const isEye=id=>/^(S[23])?[LR][sca]$/.test(id);
@@ -2332,9 +2588,10 @@ document.addEventListener('change',e=>{
   calc();
 });
 // Adjustment slider: moving it takes manual control, Auto returns to the age-based recommendation
-$('pct').addEventListener('input',()=>{farManual=Math.min(Number($('pct').value)*0.125,farMax);calc()});
+const onRec=sl=>Number(sl.value)===Math.round(parseFloat(sl.style.getPropertyValue('--rec'))/100*Number(sl.max));
+$('pct').addEventListener('input',()=>{farManual=onRec($('pct'))?null:Math.min(Number($('pct').value)*0.125,farMax);calc()});
 $('pctAuto').onclick=()=>{farManual=null;calc()};
-$('pctA').addEventListener('input',()=>{addManual=Math.min(Number($('pctA').value)*0.125,addMax);calc()});
+$('pctA').addEventListener('input',()=>{addManual=onRec($('pctA'))?null:Math.min(Number($('pctA').value)*0.125,addMax);calc()});
 $('pctAutoA').onclick=()=>{addManual=null;calc()};
 // Right eye starts first (on the left); Order swaps them
 const main=document.querySelector('main');
@@ -2385,13 +2642,15 @@ ask.addEventListener('click',e=>{
   if(b.dataset.a!=='yes')return;
   if(removeAt===null){clearOk=true;$('clear').click();clearOk=false}
   else{
+    const gone=book.list[removeAt];
+    if(gone?.added)try{localStorage.setItem('rx-deleted',JSON.stringify([...JSON.parse(localStorage.getItem('rx-deleted')||'[]'),String(gone.added)]))}catch(e){}
     book.list[removeAt]=null;writeBook();
     if(removeAt===book.active){switching=true;location.reload()}else{drawTabs();findPatient()}
   }
 });
 $('clear').onclick=()=>{
   IDS.forEach(id=>{const i=$(id);i.value='';i.classList.remove('bad');delete i.dataset.dial});
-  farManual=null;addManual=null;used.L=used.R=used.A='calc';
+  adjOver={};farManual=null;addManual=null;used.L=used.R=used.A='calc';
   Object.values(duoState).forEach(st=>st.on=false);
   store.glasses=null;store.cl=null;
   opened[2]=opened[3]=false;
@@ -2462,15 +2721,19 @@ const PKEY='rx-patients-v1',SLOTS=500,NW=['R','L'].flatMap(e=>['s','c','a'].map(
 let gender=''; // '', 'Male' or 'Female'
 let fitData={};
 let photos=[]; // [{id,t}] for this patient; the pictures themselves are kept in IndexedDB
+let order={}; // what was sold and discussed
+let note='';
+let archived=false; // taken off the tabs at the top, still kept in the folder
 let stamped=null; // date and time of this patient's test
 let book={active:0,cylPlus:false,list:Array(SLOTS).fill(null)},switching=false;
 function writeBook(){try{localStorage.setItem(PKEY,JSON.stringify(book));return true}catch(e){$('pwarn').hidden=false;return false}}
 function save(){
   if(switching)return;
   store[lens]=snap();
-  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl||Object.keys(fitData).length||photos.length;
+  const has=$('nm').value.trim()||$('ph').value.trim()||stamped||gender||store.glasses||store.cl||Object.keys(fitData).length||photos.length||Object.keys(order).length||!!note.trim();
   const added=has?book.list[book.active]?.added||Date.now():null;
-  book.list[book.active]={added,name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,...(!$('mon').hidden&&{mono:1}),...((pcPick.R||pcPick.L)&&{cp:{...pcPick}}),store,used,...(Object.keys(fitData).length&&{fit:fitData}),...(photos.length&&{photos}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
+  const savedAt=has&&book.list[book.active]?.savedAt;
+  book.list[book.active]={added,...(savedAt&&{savedAt}),name:$('nm').value,phone:$('ph').value,age:$('age').value,stamp:stamped,gender,dFar:farManual,dAdd:addManual,lens,...(Object.keys(adjOver).length&&{adj:adjOver}),...(archived&&{arch:1}),...(Object.keys(order).length&&{order}),...(note.trim()&&{note}),...(!$('mon').hidden&&{mono:1}),...((pcPick.R||pcPick.L)&&{cp:{...pcPick}}),store,used,...(Object.keys(fitData).length&&{fit:fitData}),...(photos.length&&{photos}),nw:Object.fromEntries(NW.map(id=>[id,$(id).value]))};
   book.cylPlus=cylPlus;
   drawTabs();
   return writeBook();
@@ -2478,7 +2741,7 @@ function save(){
 // Five latest patients on the page, then the folder; the window lists every slot
 const hasData=i=>{
   const on=i===book.active,r=book.list[i];
-  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||Object.keys((on?fitData:r?.fit)||{}).length||(on?photos:r?.photos)?.length||r?.store?.glasses||r?.store?.cl);
+  return !!((on?$('nm').value:r?.name||'').trim()||(on?$('ph').value:r?.phone||'').trim()||(on?stamped:r?.stamp)||(on?gender:r?.gender)||Object.keys((on?fitData:r?.fit)||{}).length||(on?photos:r?.photos)?.length||Object.keys((on?order:r?.order)||{}).length||(on?note:r?.note)||r?.store?.glasses||r?.store?.cl);
 };
 const slots=()=>Array.from({length:SLOTS},(_,i)=>i);
 function openList(){
@@ -2487,6 +2750,14 @@ function openList(){
   $('ptMonths').querySelector('[aria-pressed="true"]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 // A dashed tab starts a new patient in the first free box
+function archive(i){
+  if(save()===false)return;
+  if(i!==book.active){book.list[i].arch=1;writeBook();drawTabs();return}
+  archived=true;
+  // move on to another customer still on the tabs, or a blank one
+  const next=slots().find(k=>k!==i&&hasData(k)&&!book.list[k]?.arch)??slots().find(k=>k!==i&&!hasData(k));
+  if(next===undefined){save();drawTabs()}else openTab(next);
+}
 function newPatient(){
   if(!hasData(book.active)){$('nm').focus();return}
   const free=slots().find(i=>!hasData(i));
@@ -2530,13 +2801,25 @@ function drawTabs(){
   }
   // newest date stamp first, or when first keyed in if not stamped
   const when=i=>(i===book.active?stamped:book.list[i]?.stamp)||book.list[i]?.added||(i===book.active?Date.now():0);
-  const latest=slots().filter(hasData).sort((a,b)=>when(b)-when(a)).slice(0,5);
+  const latest=slots().filter(i=>hasData(i)&&!(i===book.active?archived:book.list[i]?.arch)).sort((a,b)=>when(b)-when(a)).slice(0,5);
   [...$('ptabs').children].slice(0,5).forEach((w,n)=>{
     const b=w.firstChild,i=latest[n],empty=i===undefined;
     b.dataset.i=empty?'':i;b.classList.toggle('empty',empty);
     b.textContent=b.title=empty?'New':nameOf(i);
     b.setAttribute('aria-pressed',empty?n===latest.length&&!hasData(book.active):i===book.active);
-    setX(w.lastChild,i,empty?'':nameOf(i));
+    setX(w.querySelector('.del'),i,empty?'':nameOf(i));
+    let arc=w.querySelector('.arch');
+    if(!arc){
+      arc=document.createElement('button');arc.type='button';arc.className='arch';
+      arc.textContent='+';
+      arc.onclick=()=>{const i=Number(arc.dataset.i);window.askBox(nameOf(i),['What would you like to do with this patient?'],[
+        ['Save to folder (archive)',true,()=>archive(i)],
+        ['Delete patient',false,()=>askRemove(i)],
+        ['Cancel',false,()=>{}]])};
+      w.append(arc);
+    }
+    arc.hidden=empty;
+    if(!empty){arc.dataset.i=i;arc.title='Archive or delete';arc.setAttribute('aria-label',`Archive or delete ${nameOf(i)}`)}
   });
   [...$('ptList').querySelectorAll('.pt')].forEach((w,i)=>{
     const b=w.firstChild,on=i===book.active,r=book.list[i];
@@ -2581,7 +2864,12 @@ function askContinue(i){
   $('custDlg').showModal();
 }
 $('custNo').onclick=()=>$('custDlg').close();
-$('custYes').onclick=()=>{$('custDlg').close();if(chosen===book.active)$('ptDlg').close();else openTab(chosen)};
+$('custYes').onclick=()=>{ // continuing with someone puts them back on the tabs
+  $('custDlg').close();
+  if(chosen===book.active){archived=false;save();drawTabs();$('ptDlg').close();return}
+  if(book.list[chosen]?.arch){delete book.list[chosen].arch;writeBook()}
+  openTab(chosen);
+};
 $('ptFind').addEventListener('input',findPatient);
 function openTab(i){
   if(i===book.active||save()===false)return;
@@ -2591,10 +2879,13 @@ function openTab(i){
 }
 function showGender(){$('genBtn').textContent=gender||'Select'}
 $('genBtn').onclick=()=>{gender=gender==='Male'?'Female':'Male';showGender();save()};
-function showStamp(){$('stampBtn').textContent=stamped?new Date(stamped).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'Date stamp'}
-$('stampBtn').onclick=()=>{stamped=stamped?null:Date.now();showStamp();save()};
+// The created date is filled in by itself when the name is first typed
+const createdAt=()=>stamped||book.list[book.active]?.added||null;
+function showStamp(){if(!$('stampBtn'))return;const t=createdAt();$('stampBtn').textContent=t?new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'2-digit',hour:'numeric',minute:'2-digit',hour12:true}):'—'}
+$('nm').addEventListener('input',()=>{if($('nm').value.trim()&&!stamped){stamped=createdAt()||Date.now();showStamp()}});
 function showLens(){
   document.documentElement.dataset.mode=lens;
+
   $('lensBtn').setAttribute('aria-pressed',lens==='cl');
   const SPEC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="14" r="3.6"/><circle cx="17.5" cy="14" r="3.6"/><path d="M10.1 13.2c1.2-.8 2.6-.8 3.8 0"/><path d="M3 14.2 4.6 7M21 14.2 19.4 7"/></svg>',CL='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',tip=lens==='cl'?'Contact lens Rx (tap for glasses)':'Glasses Rx (tap for contact lens)';
   $('lensBtn').innerHTML=(lens==='cl'?CL+'<span>CL</span>':SPEC+'<span>Spec</span>');
@@ -2643,6 +2934,7 @@ try{
   if(saved)book=saved;else if(old){book.list[0]=old;book.cylPlus=!!old.cylPlus}
   const o=book.list[book.active]||{};
   $('nm').value=o.name||'';$('ph').value=o.phone||'';$('age').value=o.age||30;
+  adjOver=o.adj||{};
   farManual=typeof o.dFar==='number'?o.dFar:null;addManual=typeof o.dAdd==='number'?o.dAdd:null;
   Object.assign(store,o.store||{});Object.assign(used,o.used||{});
   lens=o.lens==='cl'?'cl':'glasses';
@@ -2650,6 +2942,9 @@ try{
   cylPlus=!!book.cylPlus;
   NW.forEach(id=>{$(id).value=o.nw?.[id]||''});
   stamped=o.stamp||null;
+  archived=!!o.arch;
+  order=o.order||{};
+  note=o.note||'';
   gender=o.gender||'';
   fitData=o.fit||{};
   photos=o.photos||[];
@@ -2745,7 +3040,7 @@ function importRx(from){
   const before=rxState();
   pairs(from,to).forEach(([a,b])=>{const i=$(b);i.value=$(a).value;i.classList.remove('bad');delete i.dataset.dial});
   if(typeof to==='number')opened[to]=true;
-  if(to==='vec')mode(true); // left and right differ, so show the monocular vector
+  // (the chosen vector is only changed by ticking its box)
   changed();
   const after=rxState();
   if(JSON.stringify(before)!==JSON.stringify(after)){
@@ -2787,7 +3082,7 @@ document.querySelectorAll('dialog').forEach(d=>{
   ['ot','ob','ol','or'].forEach(side=>{
     const b=document.createElement('button');
     b.type='button';b.className='outside '+side;b.tabIndex=-1;b.setAttribute('aria-label','Close window');
-    b.addEventListener('click',e=>{e.preventDefault();d.close()});
+    b.addEventListener('click',e=>{e.preventDefault();dismiss(d)});
     d.appendChild(b);
   });
 });
@@ -2829,7 +3124,7 @@ drawOne();
 // ---- Show / Hide the final prescription: shown each time the page opens
 $('finalEye').addEventListener('click',()=>{
   const hide=document.querySelector('.colB').classList.toggle('hideF');
-  $('finalEye').textContent=hide?'Show final prescription':'Hide';
+  $('finalEye').textContent=hide?'Show summary':'Hide';
   $('finalEye').setAttribute('aria-pressed',hide);
 });
 
@@ -2899,7 +3194,7 @@ function pcBuild(){
   const curRow=(l,e)=>`<div class="pcrow" data-cur="${l}"><b>${PC_LENS[l]}</b>${pcInputs(()=>`data-lens="${l}" data-eye="${e}"`,`pc_${l}_${e}`,`Current ${PC_LENS[l]} ${PC_EYE[e]}`)}</div>`+pcSeBox(`pcSe_${l}_${e}`)+(l==='cl'?pcCylRow(`pcCurCyl${e}`,'data-curcyl',e,`${PC_EYE[e]} current CL cyl`):'');
   const vec=(g,name)=>`<div class="pcrow" data-pc="${g}">${pcInputs(k=>`data-rx="${g}${k}"`,`pc${g}`,`Vector ${name}`)}</div>`+pcSeBox(`pcSe${g}`);
   $('pcBody').innerHTML='<div class="pceyes">'+eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],e,`${PC_EYE[e]} current`)}<div class="pchd">Current</div>${cols(true)}${curRow('glasses',e)}${curRow('cl',e)}<div class="pchd pcsep">Result</div><div id="pcOut${e}" aria-live="polite"></div>${pcCylRow(`pcCyl${e}`,'data-cyl',e,`${PC_EYE[e]} result CL cyl`)}</section>`).join('')+'</div>'
-    +`<section class="pccard pcvec"><h3><span>Vector Both</span><div class="pcapply" role="group" aria-label="Use the binocular vector on"><button type="button" data-apply="glasses" data-mono="0">Apply on Spec</button><button type="button" data-apply="cl" data-mono="0">Apply to CL</button></div>${pcX('B','Both vector')}</h3>${cols()}${vec('B','Both')}</section><section class="pccard pcvec"><h3><span>Vector Mono</span><div class="pcapply" role="group" aria-label="Use the monocular vector on"><button type="button" data-apply="glasses" data-mono="1">Apply on Spec</button><button type="button" data-apply="cl" data-mono="1">Apply to CL</button></div></h3><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div></section>`;
+    +`<section class="pccard pcvec"><h3><span role="button" tabindex="0" data-usevec="0">Vector Both</span>${pcX('B','Both vector')}</h3>${cols()}${vec('B','Both')}</section><section class="pccard pcvec"><h3><span role="button" tabindex="0" data-usevec="1">Vector Mono</span></h3><div class="pceyes">${eyes.map(e=>`<section class="pccard eye-${e.toLowerCase()}">${head(PC_EYE[e],'V'+e,`${PC_EYE[e]} vector`)}${cols()}${vec('V'+e,PC_EYE[e])}</section>`).join('')}</div></section>`;
 }
 const PC_DASH='<span>—</span> <span class="inse">SE —</span>';
 const pcRed=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
@@ -2928,6 +3223,11 @@ function pcNums(e,want){
   return{s,c,a};
 }
 function drawPc(){
+  $('pcBody').querySelectorAll(':is(.pcrow,.pcres)>b').forEach(b=>{
+    const word=b.textContent.trim();if(word!=='CL'&&word!=='Spec')return; // the column-title row is not a switch
+    b.dataset.lensgo=b.textContent.trim()==='CL'?'cl':'glasses';
+    b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-pressed',b.dataset.lensgo===lens);
+  });
   if(!$('pcDlg').open)return;
   const mono=!$('mon').hidden;
   document.querySelectorAll('#pcBody input[data-lens]').forEach(i=>{
@@ -2975,11 +3275,9 @@ $('pcBody').addEventListener('input',e=>{
   const i=e.target,d=i.dataset,id=d.rx;
   i.classList.toggle('minus',pcMinus(i.value));
   if(d.lens){curType(d.lens,d.eye,d.k,i.value);calc()}
-  else if(/^B/.test(id)&&!$('mon').hidden)mode(false);
   else if(/^V/.test(id)&&$('mon').hidden){
     // carry the Both vector over, so the other eye does not lose it
     if(PC_K.some(k=>$('B'+k).value.trim()))['VL','VR'].forEach(g=>PC_K.forEach(k=>{if(g+k!==id)$(g+k).value=$('B'+k).value}));
-    mode(true);
   }
   pcButtons();
 });
@@ -3070,10 +3368,6 @@ $('pcBody').addEventListener('click',e=>{
   if(cyl){pcPick[cyl.dataset.for]=cyl.dataset.cyl;calc();drawPc();save()}
   if(wipe)pcFill([wipe.dataset.wipe],()=>'');
   // the toggle is the page's own Spec / CL switch, so the colours change with it
-  if(apply){
-    if(apply.dataset.apply!==lens)$('lensBtn').click();
-    mode(apply.dataset.mono==='1');drawPc();pcCommit();save();
-  }
 });
 $('pcUndo').addEventListener('click',()=>{pcCommit();if(pcAt){pcAt--;pcRestore()}});
 $('pcRedo').addEventListener('click',()=>{if(pcSnap()===pcHist[pcAt]&&pcAt<pcHist.length-1){pcAt++;pcRestore()}});
@@ -3113,9 +3407,9 @@ const photoStore=(()=>{
   };
 })();
 (()=>{
-const dlg=$('photoDlg'),grid=$('photoGrid'),msg=t=>{$('photoMsg').textContent=t};
+const dlg=$('orderDlg'),grid=$('photoGrid'),msg=t=>{$('photoMsg').textContent=t};
 let drawing=0;
-const count=()=>{$('photoN').textContent=photos.length?`Photos (${photos.length})`:'Photos'};
+const count=()=>{};
 async function load(id){
   let p=await photoStore.get(id);
   if(!p){
@@ -3142,7 +3436,7 @@ async function draw(){
       const p=await load(id);
       if(run!==drawing)return;
       img.src=p.data;
-      note.textContent=new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+(p.up?'':' · not synced');
+      note.textContent=new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+(p.up?'':' · not saved');
       b.onclick=()=>{$('photoBig').src=p.data;view(id)};
     }catch(e){
       if(run!==drawing)return;
@@ -3176,12 +3470,33 @@ async function add(input){
     await draw();
   }catch(e){await draw();msg('Photo not saved: '+e.message)}
 }
-$('photoBtn').onclick=()=>{dlg.showModal();draw()};
-$('photoX').onclick=()=>dlg.close();
+// move the gallery into the Order details window and fill it each time that window opens
+const home=dlg.querySelector('.odgrid').parentNode,title=document.createElement('h3');title.textContent='Photos';
+home.append(title,...['.photoadd','#photoMsg','#photoGrid','#photoView','#photoCam','#photoLib'].map(q=>$('photoDlg').querySelector(q)));
+$('photoBtn').remove();
+window.showPhotos=draw;
 $('photoTake').onclick=()=>$('photoCam').click();
 $('photoPick').onclick=()=>$('photoLib').click();
 ['photoCam','photoLib'].forEach(i=>$(i).addEventListener('change',e=>add(e.target)));
 $('photoShrink').onclick=()=>view(null);
+// Ctrl+V / ⌘V anywhere on the page, or in the Photos window, adds the copied picture to this customer
+document.addEventListener('paste',e=>{
+  const files=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean);
+  if(!files.length||document.querySelector('main').inert||[...document.querySelectorAll('dialog[open]')].some(d=>d!==dlg))return;
+  e.preventDefault();
+  if(!dlg.open)$('orderBtn').click();
+  add({files,value:''});
+});
+$('photoPaste').onclick=async()=>{
+  try{
+    const files=[];
+    for(const item of await navigator.clipboard.read()){
+      const type=item.types.find(t=>t.startsWith('image/'));
+      if(type)files.push(await item.getType(type));
+    }
+    if(files.length)await add({files,value:''});else msg('There is no picture copied');
+  }catch(e){msg('Could not read the clipboard. Press Ctrl+V (⌘V on a Mac) instead')}
+};
 function remove(id){
   askThen('Delete this photo?','Your other devices lose it once you save as latest and they load it.',()=>{
     photos=photos.filter(p=>p.id!==id);save();
@@ -3206,18 +3521,117 @@ count();
 })();
 </script>
 <script>
-// ---- Sync Menu: nothing is sent or received until a button is tapped.
-// A customer is recognised by when their record was first made (added), never by which box they sit in.
+// ---- One shared version.
+// Every device pulls the newest copy by itself. Saving puts ONLY this device's changes on top of the newest copy,
+// so a device that is out of date can never wipe other people's work.
 (()=>{
-const CFG='rx-sync-cfg',SEEN='rx-sync-seen',FRESH='rx-sync-fresh';
+const CFG='rx-sync-cfg',BASE='rx-base',STASH='rx-stash',FRESH='rx-fresh',UNDONE='rx-undone';
 const URL_='https://script.google.com/macros/s/AKfycbz92UpFFMC6DTU_4BE8FMkEELuuSH_vzxJqpUr4F8_xAyFweuNM5XoMYmodQmRZ8i1U/exec';
-const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.photos?.length||r.store?.glasses||r.store?.cl);
-const canon=v=>v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k])).join()+'}':JSON.stringify(v)??'null';
-const sig=r=>canon({...r,lens:r.lens==='cl'?'cl':0,added:0});
+const IDLE=window.RX_IDLE||60000,POLL=window.RX_POLL||20000;
+const empty=r=>!r||!((r.name||'').trim()||(r.phone||'').trim()||r.stamp||r.gender||r.fit||r.photos?.length||r.order||r.note||r.store?.glasses||r.store?.cl);
+// ---- what counts as a change, field by field. The red !, Save, Load and Delete all changes all use this.
+const txt=v=>v===null||v===undefined||v===false?'':String(v).trim();
+const num_=v=>Number(txt(v).replace(',','.').replace(/−/g,'-'));
+const minus=v=>String(v).replace(/-/g,'−');
+// Sph, Cyl, Axis as one value, so -1 and -1.00, plus and minus cylinder, blank and 0.00 all match
+function trio(o,g){
+  const raw=['s','c','a'].map(k=>txt(o?.[g+k]));
+  if(raw.every(v=>!v))return '';
+  let [s,c,a]=raw.map(v=>v?num_(v):0);
+  if(![s,c,a].every(isFinite))return raw.join('|');
+  if(c>0){s+=c;c=-c;a+=90}
+  if(!s&&!c)return '';
+  return `${s.toFixed(2)} / ${c.toFixed(2)} × ${c?((a%180)+180)%180||180:0}`;
+}
+const single=v=>{const t=txt(v);if(!t)return '';const n=num_(t);return isFinite(n)?(n?n.toFixed(2):''):t};
+const isVector=g=>/^(B|VL|VR)$/.test(g);
+function other(o,g,toCL){ // the same prescription in the other lens
+  if(!o||!trio(o,g))return '';
+  if(isVector(g))return trio(o,g);
+  const c=convertEye(o,g,toCL);return c?trio(c,g):'';
+}
+const LABEL={R:'Right current',L:'Left current',B:'Vector both',VR:'Vector right',VL:'Vector left',MR:'Manual right',ML:'Manual left',S2R:'2nd Rx right',S2L:'2nd Rx left',S3R:'3rd Rx right',S3L:'3rd Rx left',
+  addC:'Add',addV:'Vector add',addM:'Manual add',S2add:'2nd Rx add',S3add:'3rd Rx add',name:'Name',phone:'WhatsApp',age:'Age',gender:'Gender',lens:'Spec / CL',mono:'Vector used',arch:'In folder only',note:'Notes',photos:'Photos',dFar:'Far slider',dAdd:'Add slider',
+  frame:'Frame sold',cl:'Contact lens sold',purpose:'Purpose',talk:'Discussion',other:'Anything else'};
+// every field of a record: key -> {v: what is compared, t: what is shown}
+function fields(r){
+  const F={},put=(k,v,t=v)=>{if(v!=='')F[k]={v,t:String(t)}};
+  if(!r)return F;
+  put('name',txt(r.name).toUpperCase());put('phone',txt(r.phone).replace(/\s/g,''));put('age',txt(r.age));put('gender',txt(r.gender));
+  put('lens',r.lens==='cl'?'CL':'Spec');put('mono',r.mono?'Mono':'',);put('arch',r.arch?'Yes':'');put('note',txt(r.note));
+  if(r.photos?.length)put('photos',r.photos.map(p=>p.id).join(),r.photos.length+' photo(s)');
+  for(const k of ['dFar','dAdd'])if(typeof r[k]==='number')put(k,r[k].toFixed(3),r[k].toFixed(2)+' D');
+  const G=r.store?.glasses,C=r.store?.cl,ids=new Set([...Object.keys(G||{}),...Object.keys(C||{})]),groups=new Set();
+  for(const id of ids){
+    const m=id.match(/^(R|L|B|VL|VR|ML|MR|S2R|S2L|S3R|S3L)[sca]$/);
+    if(m){groups.add(m[1]);continue}
+    const g=single(G?.[id])||single(C?.[id]),c=single(C?.[id])||g;
+    if(g||c)put('a.'+id,g+'|'+c,(r.lens==='cl'?c:g)||'0.00');
+  }
+  for(const g of groups){
+    const spec=trio(G,g)||other(C,g,false),cl=trio(C,g)||other(G,g,true);
+    if(spec||cl)put('g.'+g,spec+'|'+cl,minus((r.lens==='cl'?cl:spec)||'0.00'));
+  }
+  for(const [k,v] of Object.entries(r.order||{}))put('order.'+k,txt(v));
+  for(const [k,v] of Object.entries(r.nw||{}))put('nw.'+k,txt(v));
+  for(const [k,v] of Object.entries(r.cp||{}))put('cp.'+k,txt(v),'−'+v);
+  for(const [k,v] of Object.entries(r.used||{}))if(v!=='calc')put('used.'+k,v,{current:'Current',full:'Final (full)',manual:'Manual Rx'}[v]||v);
+  const lensStore=r.store?.[r.lens==='cl'?'cl':'glasses'];
+  for(const [g,a] of Object.entries(r.adj||{})){ // counts only while it is the figure on screen
+    const key=['s','c','a'].map(k=>txt(lensStore?.[g+k])).join('|')+'|'+(r.dFar??null);
+    if(a.key===key)put('adj.'+g,[a.s,a.c,a.a].join(),minus(`${a.s.toFixed(2)} / ${a.c.toFixed(2)} × ${a.a}`));
+  }
+  for(const [t,o] of Object.entries(r.fit||{}))for(const [f,v] of Object.entries(o||{})){
+    const s=typeof v==='object'?JSON.stringify(v):txt(v);
+    if(s&&s!=='[]'&&s!=='{}'&&s!=='[""]')put(`fit.${t}.${f}`,s,Array.isArray(v)?v.join(' / '):typeof v==='object'?Object.values(v).join(' / '):s);
+  }
+  return F;
+}
+const sig=r=>r?JSON.stringify(Object.entries(fields(r)).map(([k,x])=>[k,x.v]).sort()):'';
+const labelOf=k=>{
+  const [a,b,c]=k.split('.');
+  if(a==='g'||a==='a')return LABEL[b]||b;
+  if(a==='order')return LABEL[b]||b[0].toUpperCase()+b.slice(1)+' sold';
+  if(a==='adj')return 'Adjusted delta '+({B:'both',VR:'right',VL:'left'}[b]||b);
+  if(a==='cp')return 'CL cyl choice '+b;
+  if(a==='used')return 'Marked Rx '+({R:'right',L:'left',A:'add'}[b]||b);
+  if(a==='fit')return `Fitting ${b}: ${c}`;
+  if(a==='nw')return 'Analyzer new Rx';
+  return LABEL[k]||k;
+};
+const differing=(was,now)=>{const a=fields(was),b=fields(now);return [...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>a[k]?.v!==b[k]?.v)};
+const sentence=(was,now,k)=>`${labelOf(k)}: ${fields(was)[k]?.t??'blank'} → ${fields(now)[k]?.t??'blank'}`;
+// copy just these fields from one record onto another
+function patch(to,from,keys){
+  const put=(t,f,k)=>{if(f?.[k]===undefined)delete t[k];else t[k]=JSON.parse(JSON.stringify(f[k]))};
+  for(const key of keys){
+    const [a,b,c]=key.split('.');
+    if(a==='g'||a==='a'){
+      const ids=a==='g'?['s','c','a'].map(k=>b+k):[b];
+      to.store={...(to.store||{})};
+      for(const l of ['glasses','cl']){
+        const t={...(to.store[l]||{})};
+        ids.forEach(id=>put(t,from.store?.[l],id));
+        to.store[l]=Object.values(t).some(Boolean)?t:null;
+      }
+    }else if(['order','nw','cp','used','adj'].includes(a)){
+      to[a]={...(to[a]||{})};put(to[a],from[a],b);
+    }else if(a==='fit'){
+      to.fit={...(to.fit||{})};to.fit[b]={...(to.fit[b]||{})};put(to.fit[b],from.fit?.[b],c);
+    }else put(to,from,a);
+  }
+  return to;
+}
 const idOf=(r,i)=>String(r.added||'box'+i);
 const byId=list=>new Map(list.flatMap((r,i)=>empty(r)?[]:[[idOf(r,i),{r,i,sig:sig(r)}]]));
-const dlg=$('syncDlg'),say=t=>{$('syncMsg').textContent=t};
-const saved=()=>{try{return JSON.parse(localStorage.getItem(CFG))?.key||''}catch(e){return''}};
+const read_=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const base=()=>read_(BASE,null);
+const entry=r=>({rec:r,c:sig(r),l:sig(r)});
+const dlg=$('syncDlg'),idle=$('idleDlg'),loadDlg=$('loadDlg'),say=t=>{note_=t;$('syncMsg').textContent=t;show()};
+let note_='';
+const DEL='rx-deleted';
+const saved=()=>read_(CFG,null)?.key||'';
 async function call(cfg,body){
   const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({key:cfg.key,...body}),signal:AbortSignal.timeout(60000)});
   const d=await res.json();
@@ -3225,105 +3639,90 @@ async function call(cfg,body){
   if(d.error)throw new Error(d.error);
   return d;
 }
-const config=()=>{
-  if(!saved())throw new Error('Enter the password in Sync Menu');
-  return {url:URL_,key:saved()};
-};
-// the shared copy: up to SLOTS customers, plus one entry saying when it was saved
+const config=()=>{if(!saved())throw new Error('The sync password is needed');return {url:URL_,key:saved()}};
+const pad=all=>Array.from({length:SLOTS},(_,i)=>all[i]&&!all[i].meta?all[i]:null);
 async function latest(){
   const d=await call(config(),{action:'get'}),all=d.list||[];
-  return {rev:d.rev,list:Array.from({length:SLOTS},(_,i)=>all[i]&&!all[i].meta?all[i]:null),meta:all.find(x=>x?.meta)?.meta};
+  return {rev:d.rev,list:pad(all),meta:all.find(x=>x?.meta)?.meta};
 }
-let peek=null,cloud=null; // the check in progress, and the last shared copy seen
-function check(){
-  const p={at:Date.now(),data:latest()};
-  p.data.catch(()=>{if(peek===p)peek=null});
-  return (peek=p).data;
-}
-const recent=()=>peek&&Date.now()-peek.at<30000?peek.data:check();
-
-// What this device last had in common with the shared copy, per customer: c = shared side, l = this side
-const seen=()=>{try{return JSON.parse(localStorage.getItem(SEEN)||'{}')}catch(e){return{}}};
-const keep=v=>localStorage.setItem(SEEN,JSON.stringify(v));
-const mineMap=()=>byId(book.list);
-// changed on another device, and not already the same here
-const isNewer=(id,c,l,v)=>c.get(id)?.sig!==v[id]?.c&&c.get(id)?.sig!==l.get(id)?.sig;
-const isUnsaved=(id,l,v)=>l.get(id)?.sig!==v[id]?.l;
-const activeId=()=>empty(book.list[book.active])?null:idOf(book.list[book.active],book.active);
 const describe=m=>m?`${new Date(m.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})} · ${m.name}`:'';
-function badges(){
-  const l=mineMap(),v=seen(),id=activeId(),c=cloud&&byId(cloud.list);
-  const ids=new Set([...l.keys(),...Object.keys(v),...(c?c.keys():[])]);
-  const newer=!!c&&[...ids].some(k=>isNewer(k,c,l,v)),here=[...ids].some(k=>isUnsaved(k,l,v));
-  const oneNew=!!c&&!!id&&isNewer(id,c,l,v),oneHere=!!id&&isUnsaved(id,l,v);
-  const mark=(el,on)=>$(el).classList.toggle('warn',on);
-  mark('syncLoad',newer);mark('syncSave',here);mark('syncLoadOne',oneNew);mark('syncSaveOne',oneHere);
-  mark('syncTop',newer||here);
-  $('syncTop').setAttribute('aria-label',newer||here?'Sync Menu, needs attention':'Sync Menu');
-  $('syncWho').textContent=$('nm').value.trim()||'Patient '+(book.active+1);
-  $('syncMine').textContent=here?'This device has changes not yet saved':'No new changes on this device';
-  $('syncSaveOne').querySelector('small').textContent=!id?'Nothing entered yet':oneHere?'Has changes not yet saved':'No new changes';
-  $('syncLoadOne').querySelector('small').textContent=!c?'':!id||!c.has(id)?'Not in the shared copy':oneNew?'Newer on another device':l.get(id)?.sig===c.get(id).sig?'Same as the shared copy':'Shared copy is older';
-  $('syncInfo').textContent=c?(newer?'New changes to load · ':'')+(describe(cloud.meta)||(c.size?'Saved earlier':'Nothing saved yet')):'';
-  $('syncLoadOne').disabled=busy||!id;$('syncSaveOne').disabled=busy||!id;
-  $('syncLoad').disabled=$('syncSave').disabled=busy;
-}
-// take in a shared copy: anything identical on both sides is now "seen"
-function info(remote){
-  cloud=remote;
-  const c=byId(remote.list),l=mineMap(),v=seen();
-  for(const [id,x] of l)if(c.get(id)?.sig===x.sig)v[id]={c:x.sig,l:x.sig};
-  for(const id of Object.keys(v))if(!c.has(id)&&!l.has(id))delete v[id];
-  keep(v);badges();
-}
-let busy=false;
-async function job(fn){
-  if(busy)return;
-  busy=true;document.querySelector('main').inert=true;badges();
-  try{await fn()}catch(e){say('Not done: '+e.message);refresh(false)}
-  busy=false;document.querySelector('main').inert=false;badges();
-}
-const confirmThen=(title,text,fn)=>askThen(title,text,()=>job(fn));
-const keepWorking=()=>{if(save()===false)throw new Error('This browser is not saving')};
 
-// ---- loading
-function restart(ids){
+// ---- what differs
+// this device's edits that are not saved yet
+function pending(){
+  const B=base()||{},L=byId(book.list),out=[];
+  for(const [id,x] of L)if(x.sig!==B[id]?.l)out.push({id,mine:x.r,was:B[id]?.rec||null});
+  for(const id of Object.keys(B))if(!L.has(id))out.push({id,mine:null,was:B[id].rec});
+  return out;
+}
+const who=r=>(r?.name||'').trim()||'Unnamed customer';
+// one plain sentence per customer: what is different in "now" compared with "was"
+function change(was,now){
+  if(!was)return `${who(now)}: new customer`;
+  if(!now)return `${who(was)}: deleted`;
+  const keys=differing(was,now);
+  return `${who(now)}: ${keys.slice(0,6).map(k=>sentence(was,now,k)).join(', ')||'details changed'}${keys.length>6?`, and ${keys.length-6} more`:''}`;
+}
+const lines=(ul,texts)=>ul.replaceChildren(...texts.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+
+// ---- putting records into this device's boxes
+function place(list,id,r,slot){
+  const at=byId(list).get(id);
+  if(at){list[at.i]=r;return at.i}
+  if(!r)return -1;
+  const free=i=>empty(list[i])&&i!==book.active;
+  let i=slot>=0&&free(slot)?slot:list.findIndex((x,k)=>free(k));
+  if(i<0)i=book.active;
+  list[i]=r;return i;
+}
+function redraw(activeChanged,ids){
   if(!writeBook())throw new Error('This browser is not saving');
-  localStorage.setItem(FRESH,JSON.stringify(ids));
-  switching=true;location.reload();
+  if(activeChanged){write(FRESH,ids);switching=true;location.reload()}else drawTabs();
 }
-function loadAll(remote){
-  book.list=remote.list;
-  const slot=remote.meta?.slot;
-  if(slot>=0&&slot<SLOTS)book.active=slot;
-  const c=byId(remote.list);
-  keep(Object.fromEntries([...c].map(([id,x])=>[id,{c:x.sig,l:x.sig}])));
-  restart([...c.keys()]);
+let clash=new Set(),meta=null;
+// take in the newest shared copy, without touching anything edited here
+function merge(remote){
+  meta=remote.meta;
+  let B=base();
+  const R=byId(remote.list);
+  if(!B){ // first time on this version: show the shared copy, keeping this device's old list aside
+    if(!R.size){write(BASE,{});return}
+    const L=byId(book.list),mine=[...L].filter(([id,x])=>x.sig!==R.get(id)?.sig).map(([id,x])=>({id,rec:x.r}));
+    if(mine.length)write(STASH,mine);
+    book.list=remote.list.slice();
+    write(BASE,Object.fromEntries([...R].map(([id,x])=>[id,entry(x.r)])));
+    if(mine.length)write(UNDONE,{title:'This device now shows the shared copy. Its own version of these is kept:',texts:mine.map(m=>who(m.rec))});
+    return redraw(true,[...R.keys()]);
+  }
+  const L=byId(book.list),act=empty(book.list[book.active])?null:idOf(book.list[book.active],book.active);
+  let touched=false,activeChanged=false;const ids=[];
+  clash=new Set();
+  for(const id of new Set([...L.keys(),...R.keys(),...Object.keys(B)])){
+    const l=L.get(id),r=R.get(id),b=B[id];
+    if((l?.sig||'')===(r?.sig||'')){if(r)B[id]=entry(r.r);else delete B[id];continue}
+    const here=(l?.sig||'')!==(b?.l||''),there=(r?.sig||'')!==(b?.c||'');
+    if(!there)continue;
+    if(here){clash.add(id);continue}
+    const i=place(book.list,id,r?r.r:null,r?.i);
+    if(r)B[id]=entry(r.r);else delete B[id];
+    touched=true;ids.push(id);if(id===act||i===book.active)activeChanged=true;
+  }
+  write(BASE,B);
+  if(touched)redraw(activeChanged,ids);
 }
-function loadOne(remote,id){
-  const x=byId(remote.list).get(id),v=seen();
-  book.list[book.active]=x.r;
-  v[id]={c:x.sig,l:x.sig};keep(v);
-  restart([id]);
-}
-$('syncLoad').onclick=()=>job(async()=>{
-  say('Checking…');keepWorking();
-  const remote=await recent();info(remote);say('');
-  if(!byId(remote.list).size)return say('Nothing has been saved yet, so there is nothing to load');
-  const l=mineMap(),v=seen();
-  if(![...l.keys(),...Object.keys(v)].some(id=>isUnsaved(id,l,v)))return loadAll(remote);
-  confirmThen('Replace all customers on this device?','This device has changes that were not saved. They will be lost.',()=>loadAll(remote));
-});
-$('syncLoadOne').onclick=()=>job(async()=>{
-  say('Checking…');keepWorking();
-  const id=activeId(),remote=await recent();info(remote);say('');
-  const there=byId(remote.list).get(id),here=mineMap().get(id);
-  if(!there)return say('This customer is not in the shared copy yet');
-  if(there.sig===here.sig)return say('This customer is already up to date');
-  if(!isUnsaved(id,mineMap(),seen()))return loadOne(remote,id);
-  confirmThen('Replace this customer?','Changes to this customer on this device that were not saved will be lost.',()=>loadOne(remote,id));
-});
 
+// ---- keeping up to date by itself
+let lastTouch=Date.now(),busy=false,online=true;
+['pointerdown','keydown','input','wheel','touchmove'].forEach(t=>document.addEventListener(t,()=>{lastTouch=Date.now()},{capture:true,passive:true}));
+const quiet=()=>!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&Date.now()-lastTouch>Math.min(3000,POLL);
+async function pull(){
+  if(!saved()||busy||document.hidden)return;
+  try{
+    const remote=await latest();online=true;
+    if(!busy&&quiet()){save();merge(remote);if(read_(DEL,[]).length)await job(sendDeletions)}else meta=remote.meta;
+  }catch(e){online=false}
+  show();
+}
 // ---- saving
 async function photosUp(records){
   const waiting=[];
@@ -3333,101 +3732,325 @@ async function photosUp(records){
   }
   for(const [n,p] of waiting.entries()){
     say(`Uploading photo ${n+1} of ${waiting.length}…`);
-    const d=await call(config(),{action:'photoPut',id:p.id,data:p.data}).catch(e=>{
-      // the old script answers a photo upload with the "another device" message
-      throw /Another device/.test(e.message)?new Error('Your Apps Script is still the old version. Paste the new one, then deploy it as a New version'):e;
-    });
+    const d=await call(config(),{action:'photoPut',id:p.id,data:p.data});
     if(!d.photo)throw new Error('The Apps Script needs updating for photos');
     await photoStore.put({...p,up:true});
   }
 }
-async function put(rev,list,slot,name){
-  say('Saving…');
-  const meta={at:Date.now(),slot,name};
-  await call(config(),{action:'put',rev,list:[...list,{meta}]});
-  peek=null;cloud={rev:rev+1,list,meta};
+async function put(rev,list,label){
+  await call(config(),{action:'put',rev,list:[...list,{meta:{at:Date.now(),name:label}}],note:label});
+  meta={at:Date.now(),name:label};
 }
 const myName=()=>$('nm').value.trim()||'Patient '+(book.active+1);
-async function saveAll(rev){
-  const list=Array.from({length:SLOTS},(_,i)=>book.list[i]||null);
-  await photosUp(list);
-  await put(rev,list,book.active,myName());
-  keep(Object.fromEntries([...byId(list)].map(([id,x])=>[id,{c:x.sig,l:x.sig}])));
+const activeId=()=>empty(book.list[book.active])?null:idOf(book.list[book.active],book.active);
+// Save writes this one customer onto the newest shared copy. Everyone else is left exactly as they are.
+// ids: which customers to write; choice: 'mine' once the person has agreed to replace a newer copy
+async function saveIds(ids,choice){
+  if(save()===false)throw new Error('This browser is not saving');
+  say('Saving…');
+  const remote=await latest();merge(remote);
+  const mine=pending().filter(m=>ids.includes(m.id));
+  if(!mine.length){say('');return}
+  const both=mine.filter(m=>clash.has(m.id));
+  if(both.length&&!choice){
+    say('');
+    ask('Also changed on another device',both.map(m=>change(m.was,m.mine)),[
+      ['Keep my version',true,()=>job(()=>saveIds(ids,'mine'))],
+      ['Take the other device’s version',false,()=>job(()=>discard(both.map(m=>m.id)))],
+      ['Cancel',false,()=>{}]]);
+    return;
+  }
+  const list=remote.list.slice(),now=Date.now();
+  await photosUp(mine.map(m=>m.mine));
+  for(const m of mine){
+    const found=byId(list).get(m.id);
+    if(m.mine)m.mine.savedAt=now;
+    if(found)list[found.i]=m.mine;
+    else if(m.mine){
+      const at=book.list.indexOf(m.mine),i=at>=0&&empty(list[at])?at:list.findIndex(empty);
+      if(i<0)throw new Error('The shared folder is full');
+      list[i]=m.mine;
+    }
+  }
+  await put(remote.rev,list,mine.length===1?who(mine[0].mine||mine[0].was):`${mine.length} customers`);
+  if(!writeBook())throw new Error('This browser is not saving');
+  const B=base();
+  for(const m of mine){if(m.mine)B[m.id]=entry(m.mine);else delete B[m.id]}
+  write(BASE,B);
+  write(DEL,read_(DEL,[]).filter(id=>!ids.includes(id)));
+  clash=new Set();say('');
   await photoStore.prune().catch(()=>{});
-  say('All customers saved');
 }
-// only this customer is written; everyone else in the shared copy is left exactly as they are
-async function saveOne(remote,id){
-  const r=book.list[book.active],list=remote.list.slice(),found=byId(list).get(id);
-  let at=found?found.i:empty(list[book.active])?book.active:list.findIndex(empty);
-  if(at<0)throw new Error('The shared folder is full');
-  await photosUp([r]);
-  list[at]=r;
-  await put(remote.rev,list,at,myName());
-  const v=seen();v[id]={c:sig(r),l:sig(r)};keep(v);
-  say(myName()+' saved');
+// a customer deleted with the red X is deleted everywhere
+async function sendDeletions(){
+  const B=base()||{},L=byId(book.list),ids=read_(DEL,[]).filter(id=>B[id]&&!L.has(id));
+  if(ids.length)await saveIds(ids,'mine');
 }
-$('syncSave').onclick=()=>job(async()=>{
-  say('Checking…');keepWorking();
-  const remote=await latest();info(remote);say('');
-  const c=byId(remote.list),l=mineMap(),v=seen();
-  if(![...c.keys(),...Object.keys(v)].some(id=>isNewer(id,c,l,v)))return saveAll(remote.rev);
-  confirmThen('Replace all customers in the shared copy?','Another device saved changes that are not on this device. They will be overwritten.',()=>saveAll(remote.rev));
-});
-$('syncSaveOne').onclick=()=>job(async()=>{
-  say('Checking…');keepWorking();
-  const id=activeId(),remote=await latest();info(remote);say('');
-  if(!isNewer(id,byId(remote.list),mineMap(),seen()))return saveOne(remote,id);
-  confirmThen('Overwrite this customer?','Another device changed or removed this customer. Saving replaces that with what is on this device.',()=>saveOne(remote,id));
-});
+async function job(fn){
+  if(busy)return;
+  busy=true;show();
+  try{await fn()}catch(e){
+    say('Not done: '+(/Another device/.test(e.message)?'someone saved at the same moment. Tap again':e.message));
+    if(!saved())askPassword();
+  }
+  busy=false;show();
+}
 
-// ---- the window: only the password is shown until a correct one has been entered
-function refresh(look=true){
-  const has=!!saved();
-  $('syncPass').hidden=has;$('syncMain').hidden=!has;
-  if(!has||!look)return;
-  badges();
-  check().then(info).catch(e=>{say(e.message);refresh(false)});
+// ---- removing what was not saved: those customers go back to the latest saved record
+async function discard(ids){
+  if(save()===false)throw new Error('This browser is not saving');
+  const mine=pending().filter(m=>!ids||ids.includes(m.id));if(!mine.length)return;
+  say('Getting the latest…');
+  const remote=await latest().catch(()=>null); // offline: go back to the last copy this device received
+  const R=remote&&byId(remote.list),B=base();
+  write(STASH,mine.map(m=>({id:m.id,rec:m.mine,was:m.was})));
+  write(UNDONE,{title:remote?'Back to the latest saved records. These changes were removed:':'No connection, so back to the last copy received. These changes were removed:',texts:mine.map(m=>change(m.was,m.mine))});
+  for(const m of mine){
+    const x=R&&R.get(m.id),r=R?x?.r||null:m.was;
+    place(book.list,m.id,r,x?x.i:-1);
+    if(r)B[m.id]=entry(r);else delete B[m.id];
+  }
+  write(BASE,B);clash=new Set();
+  if(remote)merge(remote); // and pick up anything newer from the other devices
+  redraw(true,mine.map(m=>m.id));
 }
-$('syncTop').onclick=e=>{
-  e.stopPropagation();
-  dlg.showModal(); // open first, so the window appears whatever happens next
-  say('');$('syncKey').value='';
-  try{save();badges()}catch(err){say(err.message)}
-  refresh();
+function bringBack(){
+  const kept=read_(STASH,[]);
+  for(const k of kept)place(book.list,k.id,k.rec,-1);
+  localStorage.removeItem(STASH);
+  redraw(true,[]);
+}
+// ---- a small question window
+function ask(title,texts,buttons){
+  $('idleT').textContent=title;lines($('idleList'),texts);
+  $('idleBtns').replaceChildren(...buttons.map(([label,solid,fn])=>{
+    const b=document.createElement('button');b.type='button';b.className='sbtn'+(solid?' solid':'');b.textContent=label;
+    b.onclick=()=>{idle.close();lastTouch=Date.now();fn()};return b;
+  }));
+  if(!idle.open)idle.showModal();
+}
+idle.addEventListener('cancel',e=>e.preventDefault());
+function idleCheck(){
+  if(!saved()||busy||idle.open||dlg.open||loadDlg.open||document.hidden||Date.now()-lastTouch<IDLE)return;
+  if(save()===false)return;
+  const mine=pending();if(!mine.length)return;
+  const ids=mine.map(m=>m.id);
+  ask('Changes detected, proceed to save?',mine.map(m=>change(m.was,m.mine)),[
+    ['Yes, save now',true,()=>job(()=>saveIds(ids))],
+    ['No, go back to the original',false,()=>job(()=>discard(ids))],
+    ['Not yet, keep editing',false,()=>{}]]);
+}
+
+// ---- this customer's saved versions
+const when=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+async function openLoad(){
+  const id=activeId(),list=$('loadList'),msg=t=>{$('loadMsg').textContent=t};
+  $('loadT').textContent='Saved versions of '+myName();list.replaceChildren();msg('Loading…');loadDlg.showModal();
+  try{
+    const d=await call(config(),{action:'patient',who:id}).catch(e=>{throw /Unknown request|Another device/.test(e.message)?new Error('Paste the new Apps Script and deploy it to see saved versions'):e});
+    const seenSig=new Set();
+    d.entries=d.entries.filter(v=>{const k=sig(v.record);if(seenSig.has(k))return false;seenSig.add(k);return true});
+    msg(d.entries.length?'Tap a date to load that version':'No saved versions yet. One is kept each time you press Save.');
+    list.replaceChildren(...d.entries.map((v,n)=>{
+      const b=document.createElement('button');b.type='button';b.className='sbtn';
+      b.textContent=when(v.at)+(n?'':' (latest)');
+      b.onclick=()=>{
+        const now=book.list[book.active];
+        ask('Load this version?',[sig(now)===sig(v.record)?'It is the same as what is on screen':'Loading changes '+change(now,v.record),'Press Save afterwards to keep it.'],[
+          ['Yes, load it',true,()=>job(async()=>{
+            book.list[book.active]={...v.record,added:now.added,savedAt:now.savedAt};
+            loadDlg.close();redraw(true,[]);
+          })],
+          ['Cancel',false,()=>{}]]);
+      };
+      return b;
+    }));
+  }catch(e){msg(e.message)}
+}
+function status(){
+  if(busy&&note_)return note_;
+  if(note_.startsWith('Not done'))return note_;
+  const id=activeId();
+  if(!id)return '';
+  const b=(base()||{})[id],r=book.list[book.active],at=b?.rec?.savedAt;
+  if(!b)return 'Not saved yet';
+  if(clash.has(id))return 'A newer version was saved on another device';
+  if(sig(r)!==b.l)return 'Unsaved changes'+(at?' · last saved '+when(at):'');
+  return (at?'Version: saved '+when(at):'Version: the shared copy')+(online?'':' · offline');
+}
+function show(){
+  const has=!!saved(),mine=has&&base()?pending():[],id=activeId(),dirty=new Set(mine.map(m=>m.id));
+  [...$('ptabs').children].forEach(w=>{
+    const i=w.querySelector?.('.arch')?.dataset.i;
+    if(w.classList.contains('pt'))w.classList.toggle('unsaved',i!==undefined&&!empty(book.list[i])&&dirty.has(idOf(book.list[i],Number(i))));
+  });
+  $('pStatus').textContent=status();
+  $('pStatus').classList.toggle('warn',!!id&&dirty.has(id));
+  $('pSave').disabled=busy||!id||(has&&!dirty.has(id));
+  $('pDrop').disabled=busy||!dirty.has(id);
+  $('pLoad').disabled=busy||!id;
+}
+function askPassword(){
+  if(dlg.open)return;
+  $('syncKey').value='';$('syncMsg').textContent='';dlg.showModal();
+}
+$('pSave').onclick=()=>{
+  if(!saved())return askPassword();
+  note_='';save();const id=activeId();if(id)job(()=>saveIds([id]));
 };
+$('pLoad').onclick=()=>{
+  if(!saved())return askPassword();
+  note_='';save();if(activeId())openLoad();
+};
+$('pDrop').onclick=()=>{
+  note_='';save();
+  const id=activeId(),m=pending().find(x=>x.id===id);if(!m)return;
+  ask('Delete all changes?',[change(m.was,m.mine),m.was?'This goes back to the last save.':'This customer has never been saved, so they will be removed.'],[
+    ['Yes, delete the changes',true,()=>job(()=>discard([id]))],
+    ['No, keep them',false,()=>{}]]);
+};
+$('syncX').onclick=()=>dlg.close();
+$('loadX').onclick=()=>loadDlg.close();
 $('syncKeyOk').onclick=async()=>{
   const key=$('syncKey').value.trim();
   if(!key)return;
-  $('syncKeyOk').disabled=true;say('Checking the password…');
+  const tell=t=>{$('syncMsg').textContent=t};
+  $('syncKeyOk').disabled=true;tell('Checking the password…');
   try{
     await call({url:URL_,key},{action:'get'});
-    localStorage.setItem(CFG,JSON.stringify({url:URL_,key}));
-    say('');refresh();
-  }catch(e){say(e.message==='Wrong password'?'Wrong password, try again':'Could not check the password. Check the internet and try again')}
+    write(CFG,{url:URL_,key});tell('');dlg.close();lastTouch=0;note_='';pull();
+  }catch(e){tell(e.message==='Wrong password'?'Wrong password, try again':'Could not check the password. Check the internet and try again')}
   $('syncKeyOk').disabled=false;
 };
 $('syncKey').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('syncKeyOk').click()}});
-$('syncX').onclick=()=>dlg.close();
 
-// look (never change anything) when the page opens, when you come back to it, and every minute
-function look(){
-  if(saved()&&!busy&&!document.hidden)latest().then(info).catch(()=>{});
+// ---- the red ! beside anything that differs from the saved version
+let fitTab='';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fitopen]');if(b)fitTab=b.dataset.fitopen},true);
+const all=q=>[...document.querySelectorAll(q)];
+const cell=(row,e)=>all(`#sum [data-c="${row}:${e}"]`),title=row=>all(`#sum [data-open="${row}"]>.sumt`);
+const labelFor=id=>all(`label[for="${id}"]`);
+const wipe=g=>all(`#pcDlg [data-wipe="${g}"]`).map(b=>b.parentElement);
+const group=g=>all(`#curRx section[data-group="${g}"]>h3, #manRx section[data-group="${g}"]>h3, #vec [data-group="${g}"]>h3`);
+function hosts(k){
+  const [a,b,c]=k.split('.');
+  if(a==='name')return labelFor('nm');
+  if(a==='phone')return labelFor('ph');
+  if(a==='age')return labelFor('ageBtn');
+  if(a==='gender')return labelFor('genBtn');
+  if(a==='lens')return [$('lensBtn')];
+  if(a==='mono')return title('vec').concat(all('#bBin,#bMon').filter(x=>x.id===($('mon').hidden?'bBin':'bMon')));
+  if(a==='note')return labelFor('note');
+  if(a==='photos')return [$('orderBtn'),...all('#orderDlg h3')];
+  if(a==='order')return [$('orderBtn'),...labelFor('od_'+b)];
+  if(a==='dFar'||a==='dAdd')return title('vec');
+  if(a==='adj')return [...title('vec'),...all(`#vec [data-group="${b}"]>.vcap.adjc`)];
+  if(a==='cp')return title('rx');
+  if(a==='used')return title('rx');
+  if(a==='nw')return [$('anBtn')];
+  if(a==='arch')return [];
+  if(a==='fit'){
+    const inside=$('fitDlg').open&&fitTab===b?[$('fitDlg').querySelector(`[data-fit="${c}"]`)?.closest('label')].filter(Boolean):[];
+    const buttons=all(`[data-fitopen="${b}"]`);
+    return [...(buttons.length?buttons:[$('curBtn')]),...inside];
+  }
+  if(a==='a'){
+    if(b==='addC')return cell('current','A');
+    if(b==='addV')return [...cell('vec','A'),...all('#vec~.addbar>label, #vec+.addbar>label')];
+    if(b==='addM')return [...title('rx'),...all('#manRx .addbar>label')];
+    return [$('curBtn')];
+  }
+  if(b==='R'||b==='L')return [...cell('current',b),...group(b),...wipe(b)];
+  if(b==='MR'||b==='ML')return [...title('rx'),...group(b),...all(`#manRx section[data-group="${b}"]>h3`)];
+  if(isVector(b))return [...title('vec'),...group(b),...wipe(b)];
+  return [$('curBtn')];
 }
-const fresh=localStorage.getItem(FRESH);
-if(fresh){
+function marks(){
+  const want=new Map(),id=activeId(),was=id&&(base()||{})[id]?.rec;
+  if(was){
+    const now=book.list[book.active];
+    for(const k of differing(was,now))for(const h of hosts(k))if(h){
+      if(!want.has(h))want.set(h,[]);
+      if(!want.get(h).includes(k))want.get(h).push(k);
+    }
+  }
+  for(const m of all('.chg'))if(!want.has(m.parentElement))m.remove();
+  for(const [h,keys] of want){
+    let m=h.querySelector(':scope>.chg');
+    if(!m){
+      m=document.createElement('span');m.className='chg';m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Changed, not saved. Show the saved value');
+      h.append(m);
+      if(h.tagName==='BUTTON'){m.classList.add('corner');if(getComputedStyle(h).position==='static')h.style.position='relative'}
+    }
+    m.dataset.k=keys.join(' ');
+  }
+}
+function showChange(keys){
+  const id=activeId(),was=(base()||{})[id]?.rec,now=book.list[book.active];
+  if(!was)return;
+  ask('Changed, not saved yet',keys.map(k=>`${labelOf(k)} — saved: ${fields(was)[k]?.t??'blank'}, now: ${fields(now)[k]?.t??'blank'}`),[
+    ['Save new value',true,()=>{if(!saved())return askPassword();job(()=>saveFields(keys))}],
+    ['Close',false,()=>{}]]);
+}
+['click','keydown'].forEach(t=>document.addEventListener(t,e=>{
+  const m=e.target.closest?.('.chg');
+  if(!m||(t==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  save();showChange(m.dataset.k.split(' '));
+},true));
+// save just these fields; anything else changed stays unsaved
+async function saveFields(keys){
+  if(save()===false)throw new Error('This browser is not saving');
+  say('Saving…');
+  const remote=await latest();merge(remote);
+  const id=activeId(),there=byId(remote.list).get(id);
+  if(!there||clash.has(id)){await saveIds([id]);return}
+  const local=book.list[book.active],next=patch(JSON.parse(JSON.stringify(there.r)),local,keys);
+  next.savedAt=Date.now();
+  await photosUp([next]);
+  const list=remote.list.slice();list[there.i]=next;
+  await put(remote.rev,list,who(next));
+  local.savedAt=next.savedAt;
+  if(!writeBook())throw new Error('This browser is not saving');
+  const B=base();B[id]=entry(next);write(BASE,B);say('');
+}
+// a value put back to what was saved: put the other lens back too, so the ! really goes away
+function settle(){
+  const id=activeId(),was=id&&(base()||{})[id]?.rec,now=book.list[book.active];
+  if(!was||busy)return;
+  const l=now.lens==='cl'?'cl':'glasses',o=l==='cl'?'glasses':'cl';
+  let changed=false;
+  for(const k of differing(was,now)){
+    const [a,g]=k.split('.');
+    if(a!=='g'||!was.store?.[l]||trio(was.store[l],g)!==trio(now.store?.[l],g))continue;
+    store[o]={...(store[o]||{})};
+    ['s','c','a'].forEach(x=>{store[o][g+x]=was.store?.[o]?.[g+x]||''});
+    changed=true;
+  }
+  if(changed)save();
+}
+window.askBox=ask;
+window.rxDiff={differing,sentence};
+// ---- when the page opens
+const fresh=read_(FRESH,null);
+{
+  // saving an untouched customer may tidy the record: that is not a change made by anyone
+  const B=base(),r=book.list[book.active];
+  const id=empty(r)?null:idOf(r,book.active),same=id&&B?.[id]&&(sig(r)===B[id].l||fresh?.includes(id));
   localStorage.removeItem(FRESH);
   save();
-  try{
-    const v=seen(),l=mineMap();
-    JSON.parse(fresh).forEach(id=>{if(v[id]&&l.has(id))v[id].l=l.get(id).sig});
-    keep(v);
-  }catch(e){}
+  if(same){const now=byId(book.list).get(id);if(now){B[id].l=now.sig;write(BASE,B)}}
 }
-badges();look();
-setInterval(badges,1500);setInterval(look,60000);
-document.addEventListener('visibilitychange',look);
+const undone=read_(UNDONE,null);
+if(undone){
+  localStorage.removeItem(UNDONE);
+  ask(undone.title,undone.texts,[['OK',true,()=>{}],['Bring my changes back',false,bringBack]]);
+}
 photoStore.fetch=async id=>(await call(config(),{action:'photoGet',id})).data;
+if(!saved())askPassword();else{lastTouch=0;pull()}
+show();
+setInterval(pull,POLL);setInterval(()=>{if(!document.querySelector('#pad[open]')){settle();marks();show()}},400);setInterval(idleCheck,Math.min(5000,IDLE/2));setInterval(show,1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 })();
 </script>
 <script>
@@ -3589,25 +4212,433 @@ $('fitCopy').addEventListener('click',e=>{
     const m=t.replace(/−/g,'-').match(/^([+-]?\d+(?:\.\d+)?)(?: \/ ([+-]?\d+(?:\.\d+)?) × (\d+(?:\.\d+)?))?$/);
     return m&&{s:m[1],c:m[2]||'0.00',a:m[3]||''};
   };
+  // the same Right | Left | Add cards as the rest of the page, in the same eye order
+  const html=(eye,w)=>document.querySelector(`#o${eye} [data-use="${eye}:${w}"] .cur span`)?.innerHTML||'—';
+  const card=(cls,title,body)=>`<div class="card ${cls}"><h3>${title}</h3><div class="cur">${body}</div></div>`;
   $('manCopy').onclick=()=>{
     calc();
+    // follow whichever eye the front page is showing first
+    const a=document.querySelector('#sum [data-c="current:R"]').getBoundingClientRect(),z=document.querySelector('#sum [data-c="current:L"]').getBoundingClientRect(),rightFirst=a.left<z.left||a.top<z.top;
     $('copyDlg').querySelectorAll('[data-copy]').forEach(b=>{
-      const w=b.dataset.copy,list=[['R','R'],['L','L'],['A','Add']].map(([e,n])=>[n,shown(e,w)]);
-      if(w==='calc')b.firstElementChild.textContent=farManual===null?'Copy recommended':'Copy adjusted';
-      b.lastElementChild.textContent=list.map(([n,t])=>n+': '+(t||'—')).join('\n');
-      b.disabled=list.every(([,t])=>!parts(t));
+      const w=b.dataset.copy;
+      if(w==='calc')b.textContent=farManual===null?'Copy recommended':'Copy adjusted';
+      b.nextElementSibling.innerHTML=`<div class="two">${(rightFirst?['R','L']:['L','R']).map(e=>card(e==='R'?'eye-r':'eye-l',e==='R'?'Right':'Left',html(e,w))).join('')}</div>${card('copyadd','Add',html('A',w))}`;
+      b.disabled=['R','L','A'].every(e=>!parts(shown(e,w)));
     });
     $('copyDlg').showModal();
   };
   $('copyNo').onclick=()=>$('copyDlg').close();
   $('copyDlg').addEventListener('click',e=>{
-    const b=e.target.closest('[data-copy]');if(!b)return;
+    const b=e.target.closest('.copyopt')?.querySelector('[data-copy]');if(!b||b.disabled)return;
     const w=b.dataset.copy,values=[];
     ['R','L'].forEach(eye=>{const v=parts(shown(eye,w));if(v)['s','c','a'].forEach(k=>values.push(['M'+eye+k,v[k]]))});
     const add=parts(shown('A',w));if(add)values.push(['addM',add.s]);
     values.forEach(([id,v])=>{const i=$(id);i.value=v;i.classList.remove('bad');delete i.dataset.dial});
     $('copyDlg').close();changed();save();
   });
+})();
+</script>
+<script>
+(()=>{
+  // Spec / CL words in PC entry
+  const go=e=>{
+    const b=e.target.closest('[data-lensgo]');if(!b)return;
+    if(b.dataset.lensgo!==lens)$('lensBtn').click();
+    drawPc();pcCommit();save();
+  };
+  $('pcBody').addEventListener('click',go);
+  $('pcBody').addEventListener('click',e=>{
+    const t=e.target.closest('[data-usevec]');if(!t)return;
+    mode(t.dataset.usevec==='1');drawPc();pcCommit();save();
+  });
+  $('pcBody').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target.dataset.lensgo){e.preventDefault();go(e)}}});
+})();
+// The Far and Add sliders, opened from the gear in a Recommended box
+const toggleBar=(()=>{
+  const box=document.querySelector('.pctpanel'),bars={F:$('pct').closest('.pctbar'),A:$('pctA').closest('.pctbar')};
+  const panel=$('oR').closest('.panel');
+  let open='';
+  const shut=document.createElement('button');shut.type='button';shut.className='barx';shut.textContent='✕';shut.setAttribute('aria-label','Close slider');
+  box.append(shut);panel.append(box);
+  const close=()=>{open='';box.classList.remove('open')};
+  shut.onclick=close;
+  document.addEventListener('pointerdown',e=>{if(open&&!box.contains(e.target)&&!e.target.closest('[data-gear]'))close()});
+  return gear=>{
+    const which=gear.dataset.gear;
+    if(open===which)return close();
+    open=which;
+    for(const k in bars)bars[k].hidden=k!==which;
+    box.classList.add('open');
+    // just under the Recommended box that was tapped, never over it
+    const row=gear.closest('.pr');
+    const r=panel.getBoundingClientRect(),k=r.height/panel.offsetHeight||1;
+    box.style.top=(row.getBoundingClientRect().bottom-r.top)/k+6+'px';
+  };
+})();
+</script>
+<script>
+// ---- Order details
+(()=>{
+  const dlg=$('orderDlg'),fields=[...dlg.querySelectorAll('[data-order]')];
+  $('orderBtn').onclick=()=>{fields.forEach(f=>{f.value=order[f.dataset.order]||''});dlg.showModal();showPhotos()};
+  $('orderX').onclick=()=>dlg.close();
+  dlg.addEventListener('input',e=>{
+    const k=e.target.dataset.order;if(!k)return;
+    const next={...order};if(e.target.value.trim())next[k]=e.target.value;else delete next[k];
+    order=next;save();
+  });
+})();
+// ---- Name in capitals; WhatsApp number as country code, space, 4 digits, space, the rest
+(()=>{
+  // re-writes a box while keeping the cursor after the same character
+  const rewrite=(el,format)=>{
+    const before=el.value,after=format(before);if(after===before)return;
+    const at=el.selectionStart,typed=before.slice(0,at).replace(/\s/g,'').length;
+    el.value=after;
+    if(document.activeElement!==el)return;
+    let i=0;for(let n=0;i<after.length&&n<typed;i++)if(!/\s/.test(after[i]))n++;
+    el.setSelectionRange(i,i);
+  };
+  // the stored number has no spaces; the gaps are only drawn on screen
+  const phone=v=>v.replace(/[^\d+]/g,'');
+  const name=v=>v.toUpperCase();
+  // capture: runs before anything reads or saves the box
+  $('nm').addEventListener('input',()=>rewrite($('nm'),name),true);
+  $('ph').addEventListener('input',()=>rewrite($('ph'),phone),true);
+  $('ph').addEventListener('change',()=>{rewrite($('ph'),phone);save()});
+  rewrite($('nm'),name);rewrite($('ph'),phone);drawTabs();
+  // gaps after the country code and after the next 4 digits, shown while the box is not being typed in
+  const groups=v=>{
+    const n=v.startsWith('+')?(/^\+[17]/.test(v)?2:/^\+(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/.test(v)?3:4):v.startsWith('60')?2:0;
+    return [v.slice(0,n),v.slice(n,n+4),v.slice(n+4)].filter(Boolean);
+  };
+  const box=$('ph'),wrap=document.createElement('span'),view=document.createElement('span');
+  wrap.className='phwrap';view.className='phview';view.setAttribute('aria-hidden','true');
+  box.before(wrap);wrap.append(box,view);
+  const draw=()=>{
+    view.replaceChildren(...groups(box.value).map(t=>{const g=document.createElement('span');g.textContent=t;return g}));
+    wrap.classList.toggle('show',!!box.value&&document.activeElement!==box);
+  };
+  ['focus','blur','input','change'].forEach(t=>box.addEventListener(t,draw));
+  setInterval(draw,500);draw();
+})();
+</script>
+<script>
+// ---- Notes: two lines on the page, with a larger window for longer ones
+(()=>{
+  const small=$('note'),big=$('noteFull'),dlg=$('noteDlg');
+  const more=()=>{$('noteBig').style.visibility=small.scrollHeight>small.clientHeight+2?'visible':'hidden'};
+  const take=(v,other)=>{note=v;other.value=v;save();more()};
+  small.addEventListener('input',()=>take(small.value,big));
+  big.addEventListener('input',()=>take(big.value,small));
+  $('noteBig').onclick=()=>{big.value=note;dlg.showModal()};
+  $('noteX').onclick=()=>dlg.close();
+  small.value=big.value=note;
+  new ResizeObserver(more).observe(small);more();
+})();
+</script>
+<script>
+// ---- keying in the Adjusted delta
+(()=>{
+  const store_=document.createElement('div');store_.hidden=true;document.body.append(store_);
+  for(const g of ['B','VL','VR']){
+    for(const k of ['s','c','a']){const i=document.createElement('input');i.type='text';i.id='X'+g+k;i.setAttribute('aria-label',`Adjusted delta ${k==='s'?'sphere':k==='c'?'cylinder':'axis'}`);store_.append(i)}
+    const box=$('adj'+g).firstElementChild;
+    box.setAttribute('role','button');box.tabIndex=0;box.setAttribute('aria-label','Key in the Adjusted delta');
+    const open=e=>{
+      e.preventDefault();e.stopPropagation();
+      // start from what is showing now
+      for(const k of ['s','c','a']){const t=$('ap'+g+k).textContent.replace('−','-');$('X'+g+k).value=Number(t)?t:''}
+      openPad($('X'+g+'s'),box);
+    };
+    box.addEventListener('click',open);
+    box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')open(e)});
+    store_.addEventListener('input',e=>{
+      if(!e.target.id.startsWith('X'+g)||e.target.id.length!==g.length+2)return;
+      const raw=['s','c','a'].map(k=>$('X'+g+k).value.trim().replace(',','.').replace('−','-'));
+      const [s,c,a]=raw.map(v=>Number(v||0));
+      if(raw.every(v=>!v))delete adjOver[g]; // cleared: back to the automatic value
+      else if([s,c,a].every(isFinite))adjOver[g]={s,c,a:Math.min(180,Math.max(0,Math.round(a))),key:['s','c','a'].map(k=>$(g+k).value.trim()).join('|')+'|'+farManual};
+      calc();save();
+    });
+  }
+})();
+</script>
+<script>
+// ---- copy one monocular vector to the other eye; each arrow points at the card it fills
+(()=>{
+  const card=e=>$('mon').querySelector(`[data-group="V${e}"]`);
+  const buttons=[...document.querySelectorAll('[data-copyto]')];
+  const arrows=()=>buttons.forEach(b=>{
+    const e=b.dataset.copyto,f=e==='L'?'R':'L',x=card(e).getBoundingClientRect(),y=card(f).getBoundingClientRect();
+    const arrow=Math.abs(x.left-y.left)>5?(x.left<y.left?'←':'→'):(x.top<y.top?'↑':'↓');
+    const t=arrow+e;if(b.textContent!==t)b.textContent=t;
+    b.title=`Copy to ${e==='L'?'Left':'Right'}`;
+  });
+  buttons.forEach(b=>b.onclick=()=>{
+    const to='V'+b.dataset.copyto,from=to==='VL'?'VR':'VL';
+    ['s','c','a'].forEach(k=>{$(to+k).value=$(from+k).value});
+    $(to+'a').dataset.dial=$(from+'a').dataset.dial||'';
+    ['s','c','a'].forEach(k=>['input','change'].forEach(t=>$(to+k).dispatchEvent(new Event(t,{bubbles:true}))));
+    calc();save();
+  });
+  setInterval(arrows,500);arrows();
+})();
+</script>
+<script>
+// ---- Summary: Current Rx, Vector Rx and Prescribed Rx. It reads the figures the calculator already works out.
+(()=>{
+  const panel=$('oR').closest('.panel'),old=$('oR').closest('.tri'),pair=$('oR').closest('.two');
+  const eyes=[...pair.children].map(c=>c.querySelector('#oR')?'R':'L');
+  const head=(cls,t)=>`<div class="sh ${cls}">${t}</div>`,cell=(r,e)=>`<div class="sc" data-c="${r}:${e}"><span class="v"></span></div>`;
+  const line=r=>`<div class="sumrow" data-open="${r}" role="button" tabindex="0"><p class="sumt"><span class="v"></span></p><div class="tri"><div class="two">${eyes.map(e=>cell(r,e)).join('')}</div>${cell(r,'A')}</div></div>`;
+  const sum=document.createElement('div');sum.id='sum';
+  sum.innerHTML=`<div class="tri sumhead"><div class="two">${eyes.map(e=>head(e==='R'?'r':'l',e==='R'?'Right':'Left')).join('')}</div>${head('a','Add')}</div>`+['cur','vec','rx'].map(line).join('').replaceAll('data-c="cur:','data-c="current:');
+  old.before(sum);
+
+  const shown=(e,w)=>{const c=document.querySelector(`#o${e==='A'?'A':e} [data-use="${e}:${w}"] .cur`)?.cloneNode(true);if(!c)return '—';c.querySelectorAll('button,.chg').forEach(x=>x.remove());return c.innerHTML.trim()};
+  const number=h=>{const d=document.createElement('i');d.innerHTML=h;return parseFloat((d.querySelector('span')||d).textContent.replace('−','-'))};
+  const signed=v=>isFinite(v)?`<span${v<0?' class="neg"':''}>${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(2)}</span>`:'—';
+  const vecKind=e=>used[e]==='full'?'full':'calc';
+  const otherLens=()=>lens==='cl'?'glasses':'cl';
+  const red_=t=>t.replace(/−[\d.]+/g,'<span class="neg">$&</span>');
+  const signedText=v=>isFinite(v)?signed(v):'—';
+  // the same figures for the lens that is not active, worked out the way the page does it once switched
+  const otherFig=(w,e)=>{
+    const l=otherLens(),val=id=>curGet(l,id).trim(),add=()=>Number(val('addC').replace('−','-')||0);
+    if(e==='A'){
+      if(w==='current')return signedText(add());
+      if(w==='manual')return val('addM')?signedText(Number(val('addM'))):'Tap to enter';
+      const inc=w==='current'?0:w==='full'?Number($('addV').value.replace('−','-')||0):number(shown('A','calc'))-number(shown('A','current'));
+      return signedText(add()+inc);
+    }
+    const typed=g=>{
+      const raw=['s','c','a'].map(k=>val(g+k));
+      if(raw.every(v=>!v))return null;
+      const [s,c,a]=raw.map(v=>Number((v||'0').replace('−','-')));
+      return [s,c,a].every(isFinite)?{s,c,a}:null;
+    };
+    const line=(r)=>`<span>${red_(rxText(r.s,r.c,r.a))}</span> <span class="inse">${seText(r.s+r.c/2)}</span>`;
+    if(w==='current')return line(typed(e)||{s:0,c:0,a:0});
+    if(w==='manual'){const m=typed('M'+e);return m?line(m):'Tap to enter'}
+    const g=!$('mon').hidden?'V'+e:'B';
+    let v;
+    if(w==='full'){const r=read(g);if(r.err)return '—';v=r}
+    else{const [s,c,a]=['s','c','a'].map(k=>Number($('ap'+g+k).textContent.replace('−','-'))||0);v={s,c,a}}
+    const base=pcBase(l,e);if(base.err)return '—';
+    const t=2*v.a*Math.PI/180;
+    const sum_={M:base.M+v.s+v.c/2,J0:base.J0-(v.c/2)*Math.cos(t),J45:base.J45-(v.c/2)*Math.sin(t)};
+    const keep=lens;lens=l; // rounding follows the lens being worked out
+    const text=toRx(sum_,true,e),se=lastSE;lens=keep;
+    return `<span>${red_(text)}</span> <span class="inse">${seText(se)}</span>`;
+  };
+  let both=false;try{both=localStorage.getItem('rx-show-both')==='1'}catch(err){}
+  // one line, or a Spec line and a CL line
+  const pairUp=(mine,theirs)=>{
+    if(!both)return mine;
+    const L=(name,h)=>`<div class="ln"><b>${name}</b> ${h}</div>`;
+    return lens==='cl'?L('Spec',theirs())+L('CL',mine):L('Spec',mine)+L('CL',theirs());
+  };
+  const vector=e=>{
+    const mono=!$('mon').hidden;
+    if(e==='A')return vecKind('A')==='full'?signed(Number($('addV').value.replace('−','-'))||0):signed(number(shown('A','calc'))-number(shown('A','current')));
+    const g=mono?'V'+e:'B';
+    if(vecKind(e)==='calc'){const d=$('adj'+g);return d.firstElementChild.innerHTML+' <span class="inse">'+d.lastElementChild.innerHTML+'</span>'}
+    const r=read(g);
+    return r.err?'<span>—</span> <span class="inse">SE —</span>':`<span>${rxText(r.s,r.c,r.a).replace(/−[\d.]+/g,'<span class="neg">$&</span>')}</span> <span class="inse">${seText(r.M)}</span>`;
+  };
+  const NAME={calc:'Adjusted',full:'Full',manual:'Manual',current:'Current'};
+  const same=f=>{const v=['R','L','A'].map(f);return v.every(x=>x===v[0])?v[0]:'Mixed'};
+  const set=(el,html)=>{html=html.replace(/× /g,'×\u00a0');if(el.dataset.h!==html){el.dataset.h=html;el.innerHTML=html}};
+  function draw(){
+    set(sum.querySelector('[data-open="cur"]>.sumt>.v'),'Current Rx');
+    set(sum.querySelector('[data-open="vec"]>.sumt>.v'),`Vector Rx · ${$('mon').hidden?'Binocular':'Monocular'} · ${same(e=>NAME[vecKind(e)])}`);
+    set(sum.querySelector('[data-open="rx"]>.sumt>.v'),`Prescribed Rx · ${same(e=>NAME[used[e]])}`);
+    for(const e of ['R','L','A']){
+      set(sum.querySelector(`[data-c="current:${e}"]>.v`),pairUp(shown(e,'current'),()=>otherFig('current',e)));
+      set(sum.querySelector(`[data-c="vec:${e}"]>.v`),vector(e));
+      set(sum.querySelector(`[data-c="rx:${e}"]>.v`),pairUp(shown(e,used[e]),()=>otherFig(used[e],e)));
+    }
+    // what has been chosen, ticked and said in words
+    const kind=same(e=>used[e]),mono=!$('mon').hidden;
+    document.querySelectorAll('[data-pick]').forEach(c=>{c.checked=kind===c.dataset.pick&&mono===(c.dataset.mono==='1')});
+    const said=kind==='calc'||kind==='full'?`Chosen: ${mono?'Monocular':'Binocular'} vector, ${NAME[kind]} delta`:`Chosen: ${NAME[kind]||kind} Rx (no vector box ticked)`;
+    for(const id of ['vecChosen','rxChosen'])if($(id).textContent!==said)$(id).textContent=said;
+    document.querySelectorAll('#rxDlg [data-prx]').forEach(c=>{c.checked=kind===c.dataset.prx});
+    document.querySelectorAll('#lensSeg [data-show]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.show===(both?'both':lens==='cl'?'cl':'spec')));
+    seeTabs();
+  }
+  let due=0;const later=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})};
+  const watch=new MutationObserver(later);
+  [old,$('vecDlg')].forEach(n=>watch.observe(n,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class','aria-pressed']}));
+  document.addEventListener('input',later);document.addEventListener('click',()=>setTimeout(draw));
+  setInterval(draw,500);
+
+  // choosing what is prescribed
+  const use=w=>{used.R=used.L=used.A=w;calc();save();draw()};
+  const card=(cls,t,h)=>`<div class="card ${cls}"><h3>${t}</h3><div class="cur">${h}</div></div>`;
+  const drawRx=()=>$('rxDlg').querySelectorAll('[data-prx]').forEach(b=>{
+    // same eye order as the Summary is showing
+    const x=sum.querySelector('[data-c="current:R"]').getBoundingClientRect(),y=sum.querySelector('[data-c="current:L"]').getBoundingClientRect();
+    const seen=x.left<y.left||x.top<y.top?['R','L']:['L','R'];
+    const w=b.dataset.prx;
+    b.closest('.copyopt').querySelector('.tri').innerHTML=`<div class="two">${seen.map(e=>card(e==='R'?'eye-r':'eye-l',e==='R'?'Right':'Left',shown(e,w))).join('')}</div>${card('copyadd','Add',shown('A',w))}`;
+  });
+  const keyIn=()=>{$('rxDlg').close();use('manual');document.querySelector('#oR [data-edit="R"]').click()};
+  $('rxDlg').addEventListener('click',e=>{
+    const b=e.target.closest('.copyopt')?.querySelector('[data-prx]');if(!b||b.disabled)return;
+    const w=b.dataset.prx,none=['MRs','MRc','MRa','MLs','MLc','MLa','addM'].every(i=>!$(i).value.trim());
+    if(w==='manual'&&none)return keyIn();
+    use(w);drawRx();
+  });
+  $('rxKey').onclick=keyIn;$('rxX').onclick=()=>$('rxDlg').close();
+
+  // opening each row
+  const open={cur:()=>$('curBtn').onclick(),vec:()=>{view=!$('mon').hidden?'mon':'bin';$('vecDlg').showModal();calc();seeTabs()},rx:()=>{calc();drawRx();$('rxDlg').showModal()}};
+  sum.addEventListener('click',e=>{const r=e.target.closest('[data-open]');if(r&&!e.target.closest('.chg'))open[r.dataset.open]()});
+  sum.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open]')){e.preventDefault();open[e.target.dataset.open]()}});
+
+  // vector window: which to use, and the Far and Add sliders that make the Adjusted figure
+  $('vecX').onclick=()=>$('vecDlg').close();
+  // tabs only change what is on view; ticking a box is what chooses
+  let view='bin';
+  function seeTabs(){
+    if($('vecDlg').dataset.view!==view)$('vecDlg').dataset.view=view;
+    for(const [id,v] of [['bBin','bin'],['bMon','mon']])if($(id).getAttribute('aria-pressed')!==String(view===v))$(id).setAttribute('aria-pressed',view===v);
+  }
+  $('bBin').onclick=()=>{view='bin';seeTabs()};
+  $('bMon').onclick=()=>{view='mon';seeTabs()};
+  const choose=(w,mono)=>{mode(mono);use(w)};
+  const box_=(w,mono,text)=>{const c=document.createElement('input');c.type='checkbox';c.className='pickbox';c.dataset.pick=w;c.dataset.mono=mono?'1':'0';c.setAttribute('aria-label',text);return c};
+  for(const g of ['B','VL','VR']){
+    const card=$('vec').querySelector(`[data-group="${g}"]`),mono=g!=='B';
+    const full=box_('full',mono,'Use the Full delta'),adj=box_('calc',mono,'Use the Adjusted delta');
+    full.classList.add('forfull');adj.classList.add('foradj');card.append(full,adj);
+  }
+  $('vecDlg').addEventListener('change',e=>{const c=e.target.closest('[data-pick]');if(c){choose(c.dataset.pick,c.dataset.mono==='1');draw()}});
+  $('sliderToggle').onclick=()=>{const hide=!$('vecSliders').hidden;$('vecSliders').hidden=hide;$('sliderToggle').textContent=hide?'Show sliders':'Hide sliders';$('sliderToggle').setAttribute('aria-expanded',!hide)};
+  // Fan chart and Duochrome: the same two boxes, showing whether their vector is the one in use
+  for(const id of ['guide','duo']){
+    const dlg=$(id),row=document.createElement('div');row.className='chartpick';
+    const onMono=()=>![...dlg.querySelectorAll('h3')].some(h=>h.offsetParent&&h.textContent.trim().startsWith('Both'));
+    for(const [w,t] of [['full','Use Full'],['calc','Use Adjusted']]){
+      const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.dataset.chart=w;l.className='pick';l.append(c,' '+t);row.append(l);
+    }
+    dlg.querySelector('.rxnow').after(row);
+    const tick=()=>{if(dlg.open)row.querySelectorAll('[data-chart]').forEach(c=>{c.checked=same(e=>used[e])===c.dataset.chart&&!$('mon').hidden===onMono()})};
+    row.addEventListener('change',e=>{choose(e.target.dataset.chart,onMono());tick()});
+    setInterval(tick,300);
+  }
+  // Spec, CL or both, beside the Summary heading
+  $('lensSeg').addEventListener('click',e=>{
+    const b=e.target.closest('[data-show]');if(!b)return;
+    const want=b.dataset.show;both=want==='both';
+    try{localStorage.setItem('rx-show-both',both?'1':'')}catch(err){}
+    if(!both&&(want==='cl')!==(lens==='cl'))$('lensBtn').click();
+    calc();save();draw();
+  });
+  const box=document.querySelector('.pctpanel');
+  box.querySelectorAll('.pctbar').forEach(b=>{b.hidden=false});
+  $('vecSliders').append(box);
+  calc();draw();
+})();
+</script>
+<script>
+(()=>{
+  const ids=['curRx','vecDlg','rxDlg','manRx','guide','duo','quick','anDlg','pcDlg','fitDlg','orderDlg','noteDlg'].filter(id=>$(id));
+  let before=null;
+  const now=()=>book.list[book.active];
+  const anyOpen=()=>ids.some(id=>$(id).open);
+  const undoTo=(slot,was)=>{book.list[slot]=was;if(writeBook()){switching=true;location.reload()}};
+  // asks about what has changed; false when there is nothing to ask
+  const question=yes=>{
+    save();
+    const was=before.rec,slot=before.slot;
+    if(slot!==book.active||!was)return false;
+    const keys=rxDiff.differing(was,now());if(!keys.length)return false;
+    askBox('Update changes?',keys.map(k=>rxDiff.sentence(was,now(),k)),[
+      ['Yes',true,()=>{before=null;yes()}],
+      ['No',false,()=>{before=null;undoTo(slot,was)}]]);
+    return true;
+  };
+  // closing by hand: the window stays open behind the question
+  window.dismiss=d=>{
+    const last=ids.includes(d.id)&&!ids.some(id=>id!==d.id&&$(id).open);
+    if(last&&before&&question(()=>d.close()))return;
+    d.close();
+  };
+  // in case a window is closed some other way
+  const check=()=>{
+    if(!before||anyOpen()||$('idleDlg').open)return;
+    if(!question(()=>{}))before=null;
+  };
+  document.addEventListener('click',e=>{
+    const d=e.target.closest('.dlgfoot>button')?.closest('dialog');
+    if(d&&ids.includes(d.id)){e.stopImmediatePropagation();dismiss(d)}
+  },true);
+  ids.forEach(id=>$(id).addEventListener('cancel',e=>{e.preventDefault();dismiss($(id))}));
+  const watch=new MutationObserver(list=>{
+    if(list.some(m=>m.target.open)&&!before){save();before={slot:book.active,rec:now()?JSON.parse(JSON.stringify(now())):null}}
+    setTimeout(check,60);
+  });
+  ids.forEach(id=>watch.observe($(id),{attributes:true,attributeFilter:['open']}));
+})();
+</script>
+<script>
+// The page is drawn smaller with transform:scale, which leaves its full height behind: take the unused part back
+(()=>{const m=document.querySelector('main');
+const trim=()=>{const k=new DOMMatrix(getComputedStyle(m).transform).a;m.style.marginBottom=-Math.floor(m.offsetHeight*(1-k))+'px'};
+new ResizeObserver(trim).observe(m);addEventListener('resize',trim);trim()})();
+</script>
+<script>
+// Each window is centred as if everything that can be shown is showing, so nothing jumps when it opens
+(()=>{
+const line=c=>{const e=document.createElement('div');e.className='zline '+c;e.setAttribute('aria-hidden','true');return e};
+document.querySelectorAll('dialog:not(#pad):not(#idleDlg):not(#askClear)').forEach(d=>{
+  const box=d.querySelector(':scope>.dlgin'),host=box||d,a=line('za'),b=line('zb');
+  host.prepend(a);host.append(b);
+  const shade=(el,from,to)=>{const t='rgba(163,116,73,.13)';
+    el.style.backgroundImage=`linear-gradient(${t} ${from}px,transparent ${from}px,transparent ${to}px,${t} ${to}px)`;
+    el.style.backgroundRepeat='no-repeat';el.style.backgroundAttachment='local';
+    el.style.backgroundSize=`100% ${el.scrollHeight}px`;
+  };
+  if(!box){new MutationObserver(()=>{if(d.open)shade(d,a.offsetTop,b.offsetTop)}).observe(d,{attributes:true,attributeFilter:['open']});return}
+  const height=()=>b.offsetTop+b.offsetHeight-a.offsetTop;
+  // the tallest the contents can get
+  const fullHeight=()=>{
+    const undo=[],set=(o,k,v)=>{const was=o[k];undo.push(()=>{o[k]=was});o[k]=v};
+    for(const c of ['hideB','hideE'])if(d.classList.contains(c)){d.classList.remove(c);undo.push(()=>d.classList.add(c))}
+    d.querySelectorAll('#vecSliders,.setbody,#fitCopy').forEach(e=>set(e,'hidden',false));
+    d.querySelectorAll('.setopen').forEach(e=>set(e,'hidden',true));
+    let h=height();
+    if(d.id==='quick')for(const mono of [false,true]){ // Binocular and Monocular controls
+      d.querySelectorAll('#qBoth').forEach(e=>set(e.style,'display',mono?'none':''));
+      d.querySelectorAll('.qeye .qctl').forEach(e=>set(e.style,'display',mono?'':'none'));
+      h=Math.max(h,height());
+    }
+    if(d.id==='vecDlg'){const was=d.getAttribute('data-view');
+      for(const v of ['bin','mon']){d.setAttribute('data-view',v);h=Math.max(h,height())}
+      was===null?d.removeAttribute('data-view'):d.setAttribute('data-view',was);
+    }
+    undo.reverse().forEach(f=>f());
+    return h;
+  };
+  const watch={subtree:true,childList:true,attributes:true,characterData:true};
+  const fit=()=>{
+    if(!d.open)return;
+    const top=box.scrollTop;
+    box.style.paddingTop='';b.style.marginTop='';
+    const s=getComputedStyle(box),room=box.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom);
+    const full=fullHeight(),now=height();
+    box.style.paddingTop=parseFloat(s.paddingTop)+Math.max(0,Math.floor((room-full)/2))+'px';
+    b.style.marginTop=28+Math.max(0,full-now)+'px'; // holds the place of what is hidden
+    shade(box,a.offsetTop-box.offsetTop,b.offsetTop-box.offsetTop);
+    box.scrollTop=top;
+    seen.takeRecords(); // ignore the changes made just now
+  };
+  const seen=new MutationObserver(fit);seen.observe(d,watch);
+  addEventListener('resize',fit);d.addEventListener('load',fit,true);
+});
 })();
 </script>
 </body>
